@@ -215,6 +215,16 @@ class MarketContext:
 
 
 @dataclass(frozen=True)
+class PropertySaleCompPage:
+    result_id: Optional[str]
+    status: Optional[str]
+    sale_comp_key_ids: Tuple[int, ...]
+    sale_comps: Tuple[Mapping[str, Any], ...]
+    sale_comp_count: int
+    provenance: Optional[RecordProvenance] = None
+
+
+@dataclass(frozen=True)
 class OwnerSearchPage:
     result_id: Optional[str]
     status: Optional[str]

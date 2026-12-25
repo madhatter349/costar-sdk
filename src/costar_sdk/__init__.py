@@ -58,6 +58,7 @@ from .models import (
     OwnershipSnapshot,
     Pin,
     PropertyBatch,
+    PropertySaleCompPage,
     PropertyListPage,
     PropertySummary,
     SaleCompListPage,
@@ -111,7 +112,7 @@ __all__ = [
     "PropertySummary", "PropertyListPage", "PropertyBatch", "CountResult",
     "OwnerRef", "Pin", "Monitor", "MonitorPlan", "MonitorOutcome",
     "ChangeSet", "FieldChange", "diff_properties", "HistoryLog",
-    "BatchResult", "BulkChangesPage", "ExportResult", "parse_xlsx",
+    "BatchResult", "BulkChangesPage", "ExportResult", "parse_xlsx", "PropertySaleCompPage",
     "FieldProvenance", "RecordProvenance", "FreshnessPolicy",
     "whatsapp_message", "hub_events", "delivery_bundle",
 ]

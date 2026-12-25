@@ -128,6 +128,17 @@ class BatchAndChangesTest(unittest.TestCase):
         self.assertEqual(body["request"]["fromDate"], "2026-12-18")
         self.assertEqual(body["request"]["changeType"], 0)
 
+    def test_bulk_property_sale_comps_contract(self):
+        payload = {"resultId": "r", "status": "OK", "saleCompKeyIds": [7],
+                   "saleComps": [{"BuildingAddress": "1 Main", "SalePrice": "$1"}],
+                   "saleCompCount": 1}
+        t = FixtureTransport({("POST", "/home/api/v1/search/properties/sale-comps/by-ids"): payload})
+        c = CoStarClient(t)
+        page = c.search_property_sale_comps([1, 2], from_date="2025-12-25", page_size=100)
+        self.assertEqual(page.sale_comp_count, 1)
+        self.assertEqual(page.sale_comps[0]["SalePrice"], "$1")
+        self.assertEqual(t.calls[0].body["propertyIds"], [1, 2])
+
     def test_verified_list_and_by_ids_limits(self):
         transport = FixtureTransport.from_directory(FIXTURES)
         client = CoStarClient(transport)

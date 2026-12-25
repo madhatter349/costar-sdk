@@ -22,6 +22,7 @@ from .models import (
     OwnerSearchPage,
     PropertyBatch,
     PropertyListPage,
+    PropertySaleCompPage,
     PropertySummary,
     SaleCompListPage,
     SaleCompSearchPage,
@@ -546,6 +547,43 @@ class CoStarClient:
             is_mf_owner_included=bool(data.get("isMFOwnerIncluded")),
             provenance=self._record_provenance(response, (
                 "resultId", "status", "formattedPropertyOwners", "propertyOwnerData",
+            )),
+        )
+
+    def search_property_sale_comps(
+        self,
+        property_ids: Sequence[int],
+        *,
+        from_date: str,
+        page_size: int = PAGE_SIZE_MAX,
+        page_number: int = 1,
+        preferences: Optional[Mapping[str, Any]] = None,
+    ) -> PropertySaleCompPage:
+        """Bulk sale-comp intelligence for many subject properties in one call."""
+        ids = [int(i) for i in property_ids]
+        if not ids:
+            raise ValidationError("property_ids must be non-empty")
+        assert_bounds(page_size=page_size)
+        body = {
+            "propertyIds": ids,
+            "pageNumber": int(page_number),
+            "pageSize": int(page_size),
+            "fromDate": from_date,
+            "preferences": dict(preferences or DEFAULT_PREFERENCES),
+        }
+        response = self._request(
+            "POST", "/home/api/v1/search/properties/sale-comps/by-ids", body)
+        data = response.data
+        if not isinstance(data, Mapping) or not isinstance(data.get("saleComps"), list):
+            raise SchemaDrift("property sale comps response missing saleComps")
+        return PropertySaleCompPage(
+            result_id=data.get("resultId"),
+            status=data.get("status"),
+            sale_comp_key_ids=tuple(int(i) for i in (data.get("saleCompKeyIds") or ())),
+            sale_comps=tuple(data.get("saleComps") or ()),
+            sale_comp_count=int(data.get("saleCompCount") or 0),
+            provenance=self._record_provenance(response, (
+                "status", "saleCompKeyIds", "saleComps", "saleCompCount",
             )),
         )
 
