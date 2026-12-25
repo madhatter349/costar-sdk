@@ -15,6 +15,29 @@ from .provenance import isoformat
 
 MAX_WHATSAPP_CHARS = 3400
 
+# Fields that change the origination thesis first: ownership, financing, sale,
+# construction, delivery, units and building facts. Rent/occupancy/space churn
+# stays in the same alert but is ordered after these when space is tight.
+ALERT_PRIORITY_FIELDS = frozenset({
+    "removed", "true_owner", "recorded_owner", "property_manager",
+    "developer_name", "loan_type", "origination_amount", "origination_date",
+    "originator", "maturity_date", "interest_rate", "interest_rate_type",
+    "sale_status", "sale_price", "last_sale_price", "last_sale_date",
+    "sale_method", "sales_company", "construction_status",
+    "construction_begin_date", "month_built", "year_built",
+    "year_built_renovated", "units", "building_status", "building_class",
+    "stories", "land_acres",
+})
+
+
+def _alert_rank(item: ChangeSet) -> tuple:
+    """New properties first, then high-signal field changes, then the rest."""
+    if item.kind == "new":
+        return (0, 0, 0)
+    fields = {change.field for change in item.changes}
+    high = sum(1 for field in fields if field in ALERT_PRIORITY_FIELDS)
+    return (0 if high else 1, -high, -len(fields))
+
 
 def property_link(property_id: Any) -> str:
     return "https://product.costar.com/redir/Default.aspx?ProductMode=Property&eid=%s" % property_id
@@ -42,7 +65,8 @@ def whatsapp_message(
     if not change_sets:
         lines.append("No property changes.")
         return "\n".join(lines)
-    for item in change_sets[:8]:
+    ordered = sorted(change_sets, key=lambda item: (_alert_rank(item), item.property_id))
+    for item in ordered[:8]:
         if item.kind == "new":
             lines.append("• 🆕 *%s*" % _address(item))
             lines.append("   %s" % property_link(item.property_id))

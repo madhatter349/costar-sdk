@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from costar_sdk import (
     ChangeSet,
+    FieldChange,
     FieldProvenance,
     FreshnessPolicy,
     HistoryLog,
@@ -143,6 +144,18 @@ class DeliveryTest(unittest.TestCase):
         self.assertIn("units: 120 → 121", text)
         self.assertIn("product.costar.com/redir", text)
         self.assertNotIn("email", text.lower())
+
+    def test_whatsapp_orders_high_signal_changes_first(self):
+        rent = ChangeSet(
+            property_id=2, observed_at=NOW, address="2 Rent St",
+            changes=(FieldChange("average_asking_per_unit", 1000, 1001),),
+        )
+        owner = ChangeSet(
+            property_id=1, observed_at=NOW, address="1 Owner St",
+            changes=(FieldChange("true_owner", "A", "B"),),
+        )
+        text = whatsapp_message([rent, owner])
+        self.assertLess(text.index("1 Owner St"), text.index("2 Rent St"))
 
     def test_new_event_and_truncation(self):
         new = new_change_set(prop())
