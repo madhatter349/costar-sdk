@@ -47,6 +47,7 @@ def property_criteria(
     has_loan: Optional[bool] = None,
     listing_type: int = 0,
     min_units: Optional[int] = None,
+    max_units: Optional[int] = None,
     year_built_min: Optional[int] = None,
     year_built_max: Optional[int] = None,
     condos: Optional[bool] = None,
@@ -61,15 +62,20 @@ def property_criteria(
         prop["Building"] = building
     if has_loan is not None:
         prop["Loan"] = {"HasLoan": bool(has_loan)}
-    if min_units is not None or year_built_min is not None or year_built_max is not None \
-            or condos is not None or cooperative is not None:
+    if min_units is not None or max_units is not None or year_built_min is not None \
+            or year_built_max is not None or condos is not None or cooperative is not None:
         multi: dict = {}
         if condos is not None:
             multi["Condos"] = 1 if condos else 0
         if cooperative is not None:
             multi["Cooperative"] = 1 if cooperative else 0
-        if min_units is not None:
-            multi["TotalUnits"] = {"Minimum": int(min_units)}
+        if min_units is not None or max_units is not None:
+            units: dict = {}
+            if min_units is not None:
+                units["Minimum"] = int(min_units)
+            if max_units is not None:
+                units["Maximum"] = int(max_units)
+            multi["TotalUnits"] = units
         if multi:
             building["Multifamily"] = multi
         year: dict = {}

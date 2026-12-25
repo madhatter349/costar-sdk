@@ -97,6 +97,13 @@ class BatchAndChangesTest(unittest.TestCase):
         self.assertNotIn("Condos", b["Multifamily"])
         self.assertEqual(c["ListingType"], 0)
 
+    def test_units_range_criteria_shape(self):
+        c = property_criteria(min_units=25, max_units=49)
+        self.assertEqual(
+            c["Property"]["Building"]["Multifamily"]["TotalUnits"],
+            {"Minimum": 25, "Maximum": 49},
+        )
+
     def test_batch_maps_shuffled_ids_to_request_order(self):
         transport = BatchTransport()
         client = CoStarClient(transport)
