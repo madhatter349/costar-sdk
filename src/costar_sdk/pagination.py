@@ -8,6 +8,8 @@ from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence, Tuple
 
 PAGE_SIZE_MAX = 100                 # default/verified cap for non-list endpoints
 PROPERTY_PAGE_SIZE_MAX = 2000       # live-verified search/properties/list pageSize
+OWNER_PAGE_SIZE_MAX = 2000          # live-verified search/properties/owners pageSize
+SALE_COMP_PAGE_SIZE_MAX = 2000      # live-verified sale-comps/by-ids pageSize
 BY_IDS_MAX = 2000                   # live-verified list/by-ids max
 BATCH_MAX_SUBREQUESTS = 10          # live-verified __batch__ subrequest cap
 PINS_CAP = 2000

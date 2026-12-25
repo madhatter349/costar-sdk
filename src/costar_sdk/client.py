@@ -33,9 +33,11 @@ from .normalize import normalize_pins, normalize_properties, normalize_property
 from .pagination import (
     BATCH_MAX_SUBREQUESTS,
     BY_IDS_MAX,
+    OWNER_PAGE_SIZE_MAX,
     PAGE_SIZE_MAX,
     PINS_CAP,
     PROPERTY_PAGE_SIZE_MAX,
+    SALE_COMP_PAGE_SIZE_MAX,
     PageInfo,
     assert_bounds,
     page_info,
@@ -512,14 +514,14 @@ class CoStarClient:
         self,
         criteria: Mapping[str, Any],
         *,
-        page_size: int = PAGE_SIZE_MAX,
+        page_size: int = OWNER_PAGE_SIZE_MAX,
         page_number: int = 1,
         owner_super_type: int = 0,
         sort_field: str = "NumUnits",
         sort_order: int = 1,
         product_mode: int = 11,
     ) -> OwnerSearchPage:
-        assert_bounds(page_size=page_size)
+        assert_bounds(page_size=page_size, page_size_max=OWNER_PAGE_SIZE_MAX)
         if page_number < 1:
             raise ValidationError("page_number must be >= 1")
         body = {
@@ -555,7 +557,7 @@ class CoStarClient:
         property_ids: Sequence[int],
         *,
         from_date: str,
-        page_size: int = PAGE_SIZE_MAX,
+        page_size: int = SALE_COMP_PAGE_SIZE_MAX,
         page_number: int = 1,
         preferences: Optional[Mapping[str, Any]] = None,
     ) -> PropertySaleCompPage:
@@ -563,7 +565,7 @@ class CoStarClient:
         ids = [int(i) for i in property_ids]
         if not ids:
             raise ValidationError("property_ids must be non-empty")
-        assert_bounds(page_size=page_size)
+        assert_bounds(page_size=page_size, page_size_max=SALE_COMP_PAGE_SIZE_MAX)
         body = {
             "propertyIds": ids,
             "pageNumber": int(page_number),
