@@ -10,7 +10,7 @@ from costar_sdk import (
     Request,
     Response,
 )
-from costar_sdk.criteria import property_criteria
+from costar_sdk.criteria import bounding_box, property_criteria
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -36,6 +36,17 @@ class BatchTransport:
 
 
 class BatchAndChangesTest(unittest.TestCase):
+    def test_units_and_year_criteria_shape(self):
+        c = property_criteria(
+            bbox=bounding_box((71.428864, -179.625856), (18.9249, -66.940119)),
+            min_units=25, year_built_min=2016, year_built_max=2032,
+        )
+        b = c["Property"]["Building"]
+        self.assertEqual(b["Multifamily"], {"TotalUnits": {"Minimum": 25}})
+        self.assertEqual(b["YearBuilt"], {"Minimum": "2016", "Maximum": "2032"})
+        self.assertNotIn("Condos", b["Multifamily"])
+        self.assertEqual(c["ListingType"], 0)
+
     def test_batch_maps_shuffled_ids_to_request_order(self):
         transport = BatchTransport()
         client = CoStarClient(transport)
