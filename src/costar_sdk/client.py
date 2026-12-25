@@ -9,6 +9,8 @@ from .cache import TTLCache, cache_key
 from .criteria import DEFAULT_PREFERENCES, deep_merge
 from .errors import SchemaDrift, ValidationError
 from .models import (
+    BatchResult,
+    BulkChangesPage,
     CompanySearchPage,
     ConstructionSnapshot,
     CountResult,
@@ -27,9 +29,11 @@ from .models import (
 )
 from .normalize import normalize_pins, normalize_properties, normalize_property
 from .pagination import (
+    BATCH_MAX_SUBREQUESTS,
     BY_IDS_MAX,
     PAGE_SIZE_MAX,
     PINS_CAP,
+    PROPERTY_PAGE_SIZE_MAX,
     PageInfo,
     assert_bounds,
     page_info,
@@ -150,13 +154,13 @@ class CoStarClient:
         self,
         criteria: Mapping[str, Any],
         *,
-        page_size: int = PAGE_SIZE_MAX,
+        page_size: int = PROPERTY_PAGE_SIZE_MAX,
         page_number: int = 1,
         preferences: Optional[Mapping[str, Any]] = None,
         include_count: bool = True,
         include_pins: bool = True,
     ) -> PropertyListPage:
-        assert_bounds(page_size=page_size)
+        assert_bounds(page_size=page_size, page_size_max=PROPERTY_PAGE_SIZE_MAX)
         if page_number < 1:
             raise ValidationError("page_number must be >= 1")
         body = {
@@ -217,6 +221,96 @@ class CoStarClient:
             properties=properties,
             result_id=data.get("resultId"),
             provenance=self._record_provenance(response, ("properties", "resultId")),
+        )
+
+    # -- bulk batch ----------------------------------------------------
+    def batch(self, requests: Sequence[Request]) -> BatchResult:
+        """Send up to 10 subrequests in one observed /__batch__ HTTP call.
+
+        Response items can arrive in any order; the result aligns them to the
+        caller's request order. The browser bridge adds the observed
+        ``orpc-batch: buffered`` header.
+        """
+        if not requests or len(requests) > BATCH_MAX_SUBREQUESTS:
+            raise ValidationError(
+                "batch must contain 1..%d subrequests" % BATCH_MAX_SUBREQUESTS)
+        payload = []
+        for index, request in enumerate(requests, 1):
+            item = {
+                "method": request.method.upper(),
+                "url": request.path,
+            }
+            if request.body is not None:
+                item["body"] = request.body
+            payload.append({
+                "id": str(index), "kind": "request", "json": item,
+            })
+        response = self._request("POST", "/home/api/v1/__batch__", payload)
+        data = response.data
+        if not isinstance(data, list):
+            raise SchemaDrift("__batch__ response is not a list")
+        mapped: Dict[str, Any] = {}
+        raw: Dict[str, Mapping[str, Any]] = {}
+        for item in data:
+            if not isinstance(item, Mapping):
+                raise SchemaDrift("__batch__ item is not an object")
+            key = str(item.get("id"))
+            mapped[key] = (item.get("json") or {}).get("body")
+            raw[key] = item
+        expected = [str(i) for i in range(1, len(requests) + 1)]
+        if any(key not in mapped for key in expected):
+            raise SchemaDrift("__batch__ response missing subrequest ids")
+        return BatchResult(
+            status=response.status,
+            items=tuple(mapped[key] for key in expected),
+            raw=tuple(raw[key] for key in expected),
+            provenance=self._record_provenance(response, ("__batch__",)),
+        )
+
+    # -- bulk changes --------------------------------------------------
+    def search_property_changes(
+        self,
+        criteria: Mapping[str, Any],
+        *,
+        from_date: str,
+        page_size: int = PAGE_SIZE_MAX,
+        page_number: int = 1,
+        change_type: int = 0,
+    ) -> BulkChangesPage:
+        """Bulk list-view change feed; status is OK, NoResults, or TooMany."""
+        assert_bounds(page_size=page_size)
+        if page_number < 1:
+            raise ValidationError("page_number must be >= 1")
+        body = {
+            "request": {
+                "criteria": dict(criteria),
+                "changeType": int(change_type),
+                "fromDate": from_date,
+                "pageNumber": int(page_number),
+                "pageSize": int(page_size),
+            },
+            "alerts": {"alertedFirst": False, "alertedPropertyIds": []},
+        }
+        response = self._request("POST", "/home/api/v1/search/changes/list", body)
+        data = response.data
+        if not isinstance(data, Mapping) or "changesKeys" not in data:
+            raise SchemaDrift("search/changes/list response missing changesKeys")
+        search_result = data.get("searchResult") or {}
+        raw_pins = list(search_result.get("Pins") or [])
+        pins = normalize_pins(raw_pins)
+        return BulkChangesPage(
+            status=str(data.get("status") or ""),
+            change_keys=tuple(str(k) for k in (data.get("changesKeys") or ())),
+            changes=tuple(data.get("changesData") or ()),
+            property_ids=tuple(int(i) for i in (data.get("propertyIds") or ())),
+            property_count=int(data.get("PropertyCount") or 0),
+            space_count=int(data.get("SpaceCount") or 0),
+            pins=tuple(pins),
+            result_id=data.get("resultId"),
+            provenance=self._record_provenance(response, (
+                "status", "changesKeys", "changesData", "propertyIds",
+                "PropertyCount", "searchResult", "resultId",
+            )),
         )
 
     # -- per-property detail ------------------------------------------

@@ -43,6 +43,8 @@ from .history import (
     stable,
 )
 from .models import (
+    BatchResult,
+    BulkChangesPage,
     ChangesPage,
     CompanySearchPage,
     ConstructionSnapshot,
@@ -64,10 +66,12 @@ from .models import (
 from .monitor import Monitor, MonitorOutcome, MonitorPlan
 from .normalize import PROPERTY_FIELD_MAP, normalize_pin, normalize_property
 from .pagination import (
+    BATCH_MAX_SUBREQUESTS,
     BY_IDS_MAX,
     EXPORT_LIMIT,
     PAGE_SIZE_MAX,
     PINS_CAP,
+    PROPERTY_PAGE_SIZE_MAX,
     PageInfo,
     assert_bounds,
     by_ids_for_page,
@@ -105,6 +109,7 @@ __all__ = [
     "PropertySummary", "PropertyListPage", "PropertyBatch", "CountResult",
     "OwnerRef", "Pin", "Monitor", "MonitorPlan", "MonitorOutcome",
     "ChangeSet", "FieldChange", "diff_properties", "HistoryLog",
+    "BatchResult", "BulkChangesPage",
     "FieldProvenance", "RecordProvenance", "FreshnessPolicy",
     "whatsapp_message", "hub_events", "delivery_bundle",
 ]

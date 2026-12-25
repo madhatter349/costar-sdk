@@ -6,8 +6,10 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable, Iterator, Mapping, Optional, Sequence, Tuple
 
 
-PAGE_SIZE_MAX = 100
-BY_IDS_MAX = 100
+PAGE_SIZE_MAX = 100                 # default/verified cap for non-list endpoints
+PROPERTY_PAGE_SIZE_MAX = 2000       # live-verified search/properties/list pageSize
+BY_IDS_MAX = 2000                   # live-verified list/by-ids max
+BATCH_MAX_SUBREQUESTS = 10          # live-verified __batch__ subrequest cap
 PINS_CAP = 2000
 EXPORT_LIMIT = 500
 
@@ -59,7 +61,7 @@ def page_info(
     pins_cap: int = PINS_CAP,
 ) -> PageInfo:
     capped = pins_returned >= pins_cap
-    exhaustive = True
+    exhaustive = not capped
     if count is not None:
         exhaustive = (not capped) and pins_returned >= count
     return PageInfo(
@@ -110,8 +112,13 @@ def by_ids_for_page(
     return ids
 
 
-def assert_bounds(page_size: Optional[int] = None, ids: Optional[Sequence[Any]] = None) -> None:
-    if page_size is not None and not (1 <= page_size <= PAGE_SIZE_MAX):
-        raise ValueError("page_size must be 1..%d" % PAGE_SIZE_MAX)
+def assert_bounds(
+    page_size: Optional[int] = None,
+    ids: Optional[Sequence[Any]] = None,
+    *,
+    page_size_max: int = PAGE_SIZE_MAX,
+) -> None:
+    if page_size is not None and not (1 <= page_size <= page_size_max):
+        raise ValueError("page_size must be 1..%d" % page_size_max)
     if ids is not None and len(ids) > BY_IDS_MAX:
         raise ValueError("ids max is %d" % BY_IDS_MAX)

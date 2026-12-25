@@ -155,6 +155,32 @@ class ConstructionSnapshot:
 
 
 @dataclass(frozen=True)
+class BatchResult:
+    """One __batch__ HTTP call, with items aligned to the caller's request order."""
+    status: int
+    items: Tuple[Any, ...]
+    raw: Tuple[Mapping[str, Any], ...]
+    provenance: Optional[RecordProvenance] = None
+
+    def __len__(self) -> int:
+        return len(self.items)
+
+
+@dataclass(frozen=True)
+class BulkChangesPage:
+    """The list-view /search/changes/list bulk change feed."""
+    status: str
+    change_keys: Tuple[str, ...]
+    changes: Tuple[Mapping[str, Any], ...]
+    property_ids: Tuple[int, ...]
+    property_count: int
+    space_count: int
+    pins: Tuple[Pin, ...]
+    result_id: Optional[str]
+    provenance: Optional[RecordProvenance] = None
+
+
+@dataclass(frozen=True)
 class ChangesPage:
     property_id: int
     status: Optional[str]

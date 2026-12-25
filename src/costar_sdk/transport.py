@@ -95,6 +95,7 @@ class BridgeTransport:
         auto_refresh: bool = True,
         request_path: str = "/web",
         refresh_path: str = "/web/refresh",
+        batch_referrer: Optional[str] = None,
     ):
         self.base_url = base_url.rstrip("/")
         self.token = token
@@ -102,6 +103,7 @@ class BridgeTransport:
         self.auto_refresh = auto_refresh
         self.request_path = request_path
         self.refresh_path = refresh_path
+        self.batch_referrer = batch_referrer
         self._context_ready = not auto_refresh
 
     def _headers(self) -> dict:
@@ -153,6 +155,8 @@ class BridgeTransport:
             "path": request.path,
             "body": request.body,
         }
+        if self.batch_referrer and request.path == "/home/api/v1/__batch__":
+            payload["referrer"] = self.batch_referrer
         started = time.monotonic()
         try:
             out = self._post(self.request_path, payload)
