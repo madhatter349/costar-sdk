@@ -34,6 +34,7 @@ class Request:
     path: str
     body: Any = None
     query: Mapping[str, Any] = field(default_factory=dict)
+    binary: bool = False
 
     def endpoint(self) -> str:
         return "%s %s" % (self.method.upper(), self.path)
@@ -157,6 +158,8 @@ class BridgeTransport:
         }
         if self.batch_referrer and request.path == "/home/api/v1/__batch__":
             payload["referrer"] = self.batch_referrer
+        if request.binary:
+            payload["binary"] = True
         started = time.monotonic()
         try:
             out = self._post(self.request_path, payload)

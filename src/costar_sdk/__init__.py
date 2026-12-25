@@ -48,6 +48,7 @@ from .models import (
     ChangesPage,
     CompanySearchPage,
     ConstructionSnapshot,
+    ExportResult,
     CountResult,
     FinancingSnapshot,
     GeoHierarchy,
@@ -92,6 +93,7 @@ from .provenance import (
     utcnow,
 )
 from .registry import CapabilityRegistry, REGISTRY_PATH
+from .xlsx import parse_xlsx
 from .transport import (
     BridgeTransport,
     FixtureTransport,
@@ -109,7 +111,7 @@ __all__ = [
     "PropertySummary", "PropertyListPage", "PropertyBatch", "CountResult",
     "OwnerRef", "Pin", "Monitor", "MonitorPlan", "MonitorOutcome",
     "ChangeSet", "FieldChange", "diff_properties", "HistoryLog",
-    "BatchResult", "BulkChangesPage",
+    "BatchResult", "BulkChangesPage", "ExportResult", "parse_xlsx",
     "FieldProvenance", "RecordProvenance", "FreshnessPolicy",
     "whatsapp_message", "hub_events", "delivery_bundle",
 ]

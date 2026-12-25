@@ -11,6 +11,7 @@ from .errors import SchemaDrift, ValidationError
 from .models import (
     BatchResult,
     BulkChangesPage,
+    ExportResult,
     CompanySearchPage,
     ConstructionSnapshot,
     CountResult,
@@ -61,7 +62,13 @@ class CoStarClient:
         self._pins: Dict[int, Mapping[str, Any]] = {}
 
     # -- transport -----------------------------------------------------
-    def _request(self, method: str, path: str, body: Any = None) -> Response:
+    def _request(self, method: str, path: str, body: Any = None, *,
+                 binary: bool = False) -> Response:
+        if binary:
+            response = self.transport.request(
+                Request(method.upper(), path, body, binary=True))
+            response.raise_for_status()
+            return response
         key = cache_key(method, path, body)
         if self.cache is not None:
             entry = self.cache.get(key)
@@ -265,6 +272,43 @@ class CoStarClient:
             items=tuple(mapped[key] for key in expected),
             raw=tuple(raw[key] for key in expected),
             provenance=self._record_provenance(response, ("__batch__",)),
+        )
+
+    # -- bulk export ---------------------------------------------------
+    def export_properties(
+        self,
+        entity_ids: Sequence[int],
+        field_ids: Sequence[str],
+        *,
+        file_type: int = 2,
+        product_id: int = 1,
+        export_mode_id: int = 1,
+        product_mode: int = 11,
+    ) -> ExportResult:
+        """Create one supported XLSX export (observed 500-property limit)."""
+        ids = [int(i) for i in entity_ids]
+        if not ids or len(ids) > 500:
+            raise ValidationError("export entity_ids must contain 1..500 values")
+        body = {
+            "entityIds": ids,
+            "fieldIds": [str(f) for f in field_ids],
+            "fileType": int(file_type),
+            "productId": int(product_id),
+            "exportModeId": int(export_mode_id),
+            "productMode": int(product_mode),
+        }
+        response = self._request(
+            "POST", "/home/api/v1/exports/create", body, binary=True)
+        import base64
+        try:
+            content = base64.b64decode(response.text or "", validate=False)
+        except Exception as exc:
+            raise SchemaDrift("export response was not valid base64") from exc
+        if not content.startswith(b"PK"):
+            raise SchemaDrift("export response was not an XLSX zip")
+        return ExportResult(
+            content=content, status=response.status,
+            provenance=self._record_provenance(response, ("export",)),
         )
 
     # -- bulk changes --------------------------------------------------

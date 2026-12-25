@@ -155,6 +155,19 @@ class ConstructionSnapshot:
 
 
 @dataclass(frozen=True)
+class ExportResult:
+    """Binary XLSX returned by an observed /exports/create call."""
+    content: bytes
+    content_type: str = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    status: int = 200
+    provenance: Optional[RecordProvenance] = None
+
+    @property
+    def size(self) -> int:
+        return len(self.content)
+
+
+@dataclass(frozen=True)
 class BatchResult:
     """One __batch__ HTTP call, with items aligned to the caller's request order."""
     status: int

@@ -1,5 +1,8 @@
+import base64
+import io
 import pathlib
 import unittest
+import zipfile
 
 from costar_sdk import (
     BATCH_MAX_SUBREQUESTS,
@@ -35,7 +38,38 @@ class BatchTransport:
         )
 
 
+class ExportTransport:
+    def __init__(self): self.calls=[]
+    def request(self, request):
+        self.calls.append(request)
+        return Response(status=200, data=None, text=base64.b64encode(b"PK\x03\x04demo").decode(), request=request)
+
+
 class BatchAndChangesTest(unittest.TestCase):
+    def test_parse_xlsx_reads_shared_strings(self):
+        from costar_sdk import parse_xlsx
+        shared = b'<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>PropertyID</t></si><si><t>Owner Name</t></si><si><t>A</t></si></sst>'
+        sheet = b'<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row><row r="2"><c r="A2"><v>123</v></c><c r="B2" t="s"><v>2</v></c></row></sheetData></worksheet>'
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("xl/sharedStrings.xml", shared)
+            z.writestr("xl/worksheets/sheet1.xml", sheet)
+        headers, rows = parse_xlsx(buf.getvalue())
+        self.assertEqual(headers, ["PropertyID", "Owner Name"])
+        self.assertEqual(rows[0]["PropertyID"], "123")
+        self.assertEqual(rows[0]["Owner Name"], "A")
+
+    def test_export_request_is_binary_and_decodes_xlsx(self):
+        t = ExportTransport(); c = CoStarClient(t)
+        r = c.export_properties([1, 2], ["2", "40"])
+        self.assertEqual(r.content, b"PK\x03\x04demo")
+        self.assertEqual(r.status, 200)
+        self.assertTrue(t.calls[0].binary)
+        self.assertEqual(t.calls[0].body["entityIds"], [1, 2])
+        self.assertEqual(t.calls[0].body["fieldIds"], ["2", "40"])
+        with self.assertRaises(Exception):
+            c.export_properties(list(range(501)), ["2"])
+
     def test_units_and_year_criteria_shape(self):
         c = property_criteria(
             bbox=bounding_box((71.428864, -179.625856), (18.9249, -66.940119)),
