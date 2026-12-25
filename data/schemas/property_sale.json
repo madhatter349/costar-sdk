@@ -1,0 +1,88 @@
+{
+  "name": "property_sale",
+  "endpoint": "POST /home/api/v1/properties/sale",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "hasForSale": {
+        "type": "boolean"
+      },
+      "forSalePropertyCountLabel": {
+        "type": "string"
+      },
+      "hasComp": {
+        "type": "boolean"
+      },
+      "lastSaleComp": {
+        "type": "string"
+      },
+      "lastCapRate": {
+        "type": "string"
+      },
+      "lastSaleType": {
+        "type": "string"
+      },
+      "lastSaleDate": {
+        "type": "string"
+      },
+      "lastSalePropertyCountLabel": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "forSalePropertyCountLabel",
+      "hasComp",
+      "hasForSale",
+      "lastSalePropertyCountLabel",
+      "propertyId"
+    ]
+  },
+  "source": "V1 batch"
+}

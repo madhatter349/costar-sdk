@@ -1,0 +1,76 @@
+{
+  "name": "property_location",
+  "endpoint": "GET /home/api/v1/properties/:id/location",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "deliveryAddress": {
+        "type": "string"
+      },
+      "postalCode": {
+        "type": "string"
+      },
+      "submarket": {
+        "type": "string"
+      },
+      "cluster": {
+        "type": "string"
+      },
+      "locationType": {
+        "type": "string"
+      },
+      "county": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "city": {
+        "type": "string"
+      },
+      "subDivision": {
+        "type": "string"
+      },
+      "market": {
+        "type": "string"
+      },
+      "cbsa": {
+        "type": "string"
+      },
+      "dma": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "countryCode": {
+        "type": "string"
+      },
+      "buildingName": {
+        "type": "string"
+      },
+      "secondaryDeliveryAddress": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cbsa",
+      "city",
+      "cluster",
+      "country",
+      "countryCode",
+      "county",
+      "deliveryAddress",
+      "dma",
+      "locationType",
+      "market",
+      "postalCode",
+      "state",
+      "subDivision",
+      "submarket"
+    ]
+  },
+  "source": "V1 batch"
+}

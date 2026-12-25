@@ -1,0 +1,32 @@
+{
+  "Items": [
+    {
+      "Id": 0,
+      "Name": "<string>",
+      "BoundingBox": {
+        "UpperLeft": {
+          "Latitude": 0,
+          "Longitude": 0
+        },
+        "LowerRight": {
+          "Latitude": 0,
+          "Longitude": 0
+        }
+      }
+    },
+    {
+      "Id": 0,
+      "Name": "<string>",
+      "BoundingBox": {
+        "UpperLeft": {
+          "Latitude": 0,
+          "Longitude": 0
+        },
+        "LowerRight": {
+          "Latitude": 0,
+          "Longitude": 0
+        }
+      }
+    }
+  ]
+}

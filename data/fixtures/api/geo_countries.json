@@ -1,0 +1,46 @@
+{
+  "Items": [
+    {
+      "Id": 0,
+      "Name": "<string>",
+      "BoundingBox": {
+        "UpperLeft": {
+          "Latitude": 0,
+          "Longitude": 0
+        },
+        "LowerRight": {
+          "Latitude": 0,
+          "Longitude": 0
+        }
+      },
+      "Elements": {
+        "CountryCode": "<string>",
+        "ContinentId": "<string>",
+        "SubcontinentId": "<string>"
+      },
+      "twoCharCountryCode": "<string>",
+      "threeCharCountryCode": "<string>"
+    },
+    {
+      "Id": 0,
+      "Name": "<string>",
+      "BoundingBox": {
+        "UpperLeft": {
+          "Latitude": 0,
+          "Longitude": 0
+        },
+        "LowerRight": {
+          "Latitude": 0,
+          "Longitude": 0
+        }
+      },
+      "Elements": {
+        "CountryCode": "<string>",
+        "ContinentId": "<string>",
+        "SubcontinentId": "<string>"
+      },
+      "twoCharCountryCode": "<string>",
+      "threeCharCountryCode": "<string>"
+    }
+  ]
+}

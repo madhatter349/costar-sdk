@@ -1,0 +1,108 @@
+{
+  "note": "Offline Linux recovery contract fixture from Mac Chrome 159 evidence; no live Linux test was run.",
+  "home_ip": "24.44.21.56",
+  "session": {
+    "owner": "browser",
+    "cookie_transplant": false,
+    "login_in_mcp": false
+  },
+  "data_plane": {
+    "base": "/home/api/v1",
+    "legacy_bff2_requests_mac_159": 0,
+    "legacy_bff2_count_ignored_criteria": true
+  },
+  "browser_recommendation": {
+    "identity": "native stable Chrome on Linux",
+    "ua_platform": "Linux (no Mac spoof)",
+    "webgl": "native Linux renderer (no Apple/SwiftShader spoof)",
+    "webdriver": false,
+    "tls": "native Linux"
+  },
+  "browser_evidence": {
+    "mac_159": {
+      "user_agent": "Chrome/159.0.0.0 macOS",
+      "platform": "MacIntel",
+      "webdriver": false,
+      "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+    },
+    "linux_149": {
+      "user_agent": "Chrome/149.0.0.0 Linux",
+      "platform": "Linux",
+      "webdriver": true,
+      "webgl": "ANGLE (Google, Vulkan 1.3.0 SwiftShader)"
+    },
+    "linux_159": {
+      "user_agent": "Macintosh spoof",
+      "platform": "MacIntel spoof",
+      "webdriver": false,
+      "tls": "Linux"
+    }
+  },
+  "required_request_context": {
+    "headers": [
+      "csappfeaturescontrol",
+      "csformattingprefs",
+      "csbuild"
+    ],
+    "referer": "https://product.costar.com/search/multi-family/list-view/properties",
+    "origin": "https://product.costar.com"
+  },
+  "minimal_recovery_probe": [
+    "Load the current list-view search route in the native Linux Chrome at the home IP.",
+    "Wait for the app itself to call /home/api/v1/search/properties/list or /count.",
+    "Harvest the signed headers and search Referer from that app call.",
+    "Make one read-only POST /home/api/v1/search/properties/count with the current criteria.",
+    "Only on 200, make one POST /home/api/v1/search/properties/list with pageSize 100. Stop on 403."
+  ],
+  "request_fixture": {
+    "endpoint": "POST /home/api/v1/search/properties/count",
+    "criteria": {
+      "BoundingBox": {
+        "UpperLeft": {
+          "Latitude": 40.758161,
+          "Longitude": -74.0082262
+        },
+        "LowerRight": {
+          "Latitude": 40.743452,
+          "Longitude": -73.9840799
+        }
+      },
+      "Geography": {
+        "Filter": {
+          "FilterType": 142,
+          "Ids": [
+            5447
+          ]
+        }
+      },
+      "Property": {
+        "PropertyTypes": [
+          11
+        ]
+      },
+      "ListingType": 0
+    }
+  },
+  "expected_response_keys": {
+    "count": [
+      "PropertyCount",
+      "UnitCount",
+      "ShoppingCenterCount",
+      "SpaceCount"
+    ],
+    "list": [
+      "searchResult",
+      "properties",
+      "resultId"
+    ],
+    "by_ids": [
+      "properties",
+      "resultId"
+    ]
+  },
+  "limits": {
+    "page_size_max_observed": 100,
+    "pins_cap_observed": 2000
+  },
+  "recovery_stop_rule": "Any 403 means stop immediately and report; do not retry, fall back to /bff2, or replay cookies."
+}

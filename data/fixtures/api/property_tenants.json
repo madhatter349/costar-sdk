@@ -1,0 +1,37 @@
+{
+  "totalTenants": 0,
+  "numberOfAnchorTenants": 0,
+  "tenants": [
+    {
+      "tenantId": 0,
+      "tenantKey": "<string>",
+      "tenantName": "<string>",
+      "areaOccupied": {
+        "display": "<string>",
+        "fullDisplay": "<string>"
+      },
+      "isAnchor": false,
+      "industryType": "<string>",
+      "storeType": "<string>",
+      "floorNames": {
+        "display": [
+          "<string>"
+        ],
+        "raw": [
+          0
+        ]
+      },
+      "leaseCompSource": 0,
+      "isMoving": true,
+      "spaceUse": {
+        "display": [
+          "<string>"
+        ],
+        "raw": [
+          0
+        ]
+      }
+    }
+  ],
+  "headingAreaOccupied": "<string>"
+}

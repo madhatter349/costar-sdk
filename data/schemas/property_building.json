@@ -1,0 +1,364 @@
+{
+  "name": "property_building",
+  "endpoint": "POST /home/api/v1/properties/building",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyTypeId": {
+        "type": "integer"
+      },
+      "propertyDescription": {
+        "type": "string"
+      },
+      "building": {
+        "type": "object",
+        "properties": {
+          "buildingArea": {
+            "type": "string"
+          },
+          "typicalFloor": {
+            "type": "string"
+          },
+          "buildingClass": {
+            "type": "string"
+          },
+          "rooms": {
+            "type": "string"
+          },
+          "units": {
+            "type": "string"
+          },
+          "driveIns": {
+            "type": "string"
+          },
+          "railSpots": {
+            "type": "string"
+          },
+          "levelators": {
+            "type": "string"
+          },
+          "hotelBrand": {
+            "type": "string"
+          },
+          "hotelChain": {
+            "type": "string"
+          },
+          "elevators": {
+            "type": "string"
+          },
+          "stories": {
+            "type": "string"
+          },
+          "sprinklers": {
+            "type": "string"
+          },
+          "tenancy": {
+            "type": "string"
+          },
+          "construction": {
+            "type": "string"
+          },
+          "yearBuilt": {
+            "type": "string"
+          },
+          "yearRenovated": {
+            "type": "string"
+          },
+          "propertyMix": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "area": {
+                  "type": "string"
+                },
+                "percentage": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "area",
+                "name",
+                "percentage"
+              ]
+            }
+          },
+          "buildings": {
+            "type": "string"
+          },
+          "marketSegment": {
+            "type": "string"
+          },
+          "apartmentRentType": {
+            "type": "string"
+          },
+          "affordableRentSubtype": {
+            "type": "string"
+          },
+          "numberOfBeds": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "retailLocation": {
+            "type": "string"
+          },
+          "breeamRating": {
+            "type": "string"
+          },
+          "constructionBeginDate": {
+            "type": "string"
+          },
+          "affordableUnits": {
+            "type": "string"
+          },
+          "unitsPerLargeLandAreaUnits": {
+            "type": "string"
+          },
+          "buildingHeight": {
+            "type": "string"
+          },
+          "averageUnitSize": {
+            "type": "string"
+          },
+          "parkingDescription": {
+            "type": "object",
+            "properties": {
+              "parkingRatio": {
+                "type": "string"
+              },
+              "parkingType": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "spaces": {
+                      "type": "string"
+                    },
+                    "cost": {
+                      "type": "string"
+                    },
+                    "numSpaces": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "cost",
+                    "numSpaces",
+                    "spaces",
+                    "type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "parkingRatio",
+              "parkingType"
+            ]
+          },
+          "ownerOccupied": {
+            "type": "string"
+          },
+          "metering": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "affordableRentSubtype",
+          "apartmentRentType",
+          "breeamRating",
+          "buildingArea",
+          "buildingClass",
+          "buildings",
+          "construction",
+          "driveIns",
+          "elevators",
+          "hotelBrand",
+          "hotelChain",
+          "levelators",
+          "location",
+          "marketSegment",
+          "numberOfBeds",
+          "propertyMix",
+          "railSpots",
+          "retailLocation",
+          "rooms",
+          "stories",
+          "tenancy",
+          "typicalFloor",
+          "units",
+          "yearBuilt",
+          "yearRenovated"
+        ]
+      },
+      "land": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "expenses": {
+        "type": "object",
+        "properties": {
+          "operatingExpenses": {
+            "type": "string"
+          },
+          "taxes": {
+            "type": "string"
+          },
+          "totalExpenses": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operatingExpenses",
+          "taxes",
+          "totalExpenses"
+        ]
+      },
+      "walkScore": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          },
+          "tier": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "tier",
+          "value"
+        ]
+      },
+      "transitScore": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          },
+          "tier": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "tier",
+          "value"
+        ]
+      },
+      "carScore": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          },
+          "tier": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "tier",
+          "value"
+        ]
+      },
+      "bikeScore": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          },
+          "tier": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "tier",
+          "value"
+        ]
+      },
+      "institutionName": {
+        "type": "string"
+      },
+      "propertySubtype": {
+        "type": "string"
+      },
+      "propertyType": {
+        "type": "string"
+      },
+      "countryCode": {
+        "type": "string"
+      },
+      "constructionEvents": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "eventType": {
+              "type": "string"
+            },
+            "eventDate": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "eventDate",
+            "eventType"
+          ]
+        }
+      }
+    },
+    "required": [
+      "bikeScore",
+      "building",
+      "carScore",
+      "constructionEvents",
+      "countryCode",
+      "expenses",
+      "institutionName",
+      "land",
+      "propertyDescription",
+      "propertySubtype",
+      "propertyType",
+      "propertyTypeId",
+      "transitScore",
+      "walkScore"
+    ]
+  },
+  "source": "V1 batch"
+}

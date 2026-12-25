@@ -1,0 +1,409 @@
+{
+  "name": "search_sale_comps_placards",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/sale-comps/placards",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "BoundingBox": {
+            "type": "object",
+            "properties": {
+              "UpperLeft": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              },
+              "LowerRight": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              }
+            },
+            "required": [
+              "LowerRight",
+              "UpperLeft"
+            ]
+          },
+          "Sale": {
+            "type": "object",
+            "properties": {
+              "SaleComp": {
+                "type": "object",
+                "properties": {
+                  "ReturnPortfoliosAsIndividuals": {
+                    "type": "boolean"
+                  },
+                  "ExcludeNonArmsLength": {
+                    "type": "boolean"
+                  },
+                  "SaleStatuses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "SoldDate": {
+                    "type": "object",
+                    "properties": {
+                      "Minimum": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Minimum"
+                    ]
+                  }
+                },
+                "required": [
+                  "ExcludeNonArmsLength",
+                  "ReturnPortfoliosAsIndividuals",
+                  "SaleStatuses",
+                  "SoldDate"
+                ]
+              }
+            },
+            "required": [
+              "SaleComp"
+            ]
+          },
+          "ListingType": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "BoundingBox",
+          "ListingType",
+          "Sale"
+        ]
+      },
+      "preferences": {
+        "type": "object",
+        "properties": {
+          "RateBasis": {
+            "type": "string"
+          },
+          "CurrencyCode": {
+            "type": "string"
+          },
+          "BuildingAreaUnit": {
+            "type": "string"
+          },
+          "secondaryAreaUnit": {
+            "type": "string"
+          },
+          "AreaUom": {
+            "type": "string"
+          },
+          "lengthUnit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "AreaUom",
+          "BuildingAreaUnit",
+          "CurrencyCode",
+          "RateBasis",
+          "lengthUnit",
+          "secondaryAreaUnit"
+        ]
+      },
+      "pageSize": {
+        "type": "integer"
+      },
+      "pageNumber": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "criteria",
+      "pageNumber",
+      "pageSize",
+      "preferences"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "searchResult": {
+        "type": "object",
+        "properties": {
+          "Pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "i": {
+                  "type": "integer"
+                },
+                "cc": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pt": {
+                  "type": "integer"
+                },
+                "c": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "pbb": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  ]
+                },
+                "a": {
+                  "type": "integer"
+                },
+                "pp": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "i": {
+                        "type": "integer"
+                      },
+                      "c": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "cc": {
+                        "type": "string"
+                      },
+                      "pl": {
+                        "type": "integer"
+                      },
+                      "pt": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "c",
+                      "cc",
+                      "i",
+                      "pl",
+                      "pt"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "c",
+                "cc",
+                "i",
+                "pbb"
+              ]
+            }
+          },
+          "resultGuid": {
+            "type": "string"
+          },
+          "countriesInSearch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasMultiCountryResults": {
+            "type": "boolean"
+          },
+          "numOfRegistersOfScotland": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "Pins",
+          "countriesInSearch",
+          "hasMultiCountryResults",
+          "numOfRegistersOfScotland",
+          "resultGuid"
+        ]
+      },
+      "placards": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "PropertyAddressLineOne": {
+              "type": "string"
+            },
+            "PropertyAddressLineTwo": {
+              "type": "string"
+            },
+            "PropertyTypeDetail": {
+              "type": "string"
+            },
+            "SaleCompBasicInfo": {
+              "type": "string"
+            },
+            "SaleCompAdditionalInfo": {
+              "type": "string"
+            },
+            "IsPortfolio": {
+              "type": "boolean"
+            },
+            "PortfolioName": {
+              "type": "string"
+            },
+            "PortfolioPropertySummary": {
+              "type": "string"
+            },
+            "PortfolioAreaSummary": {
+              "type": "string"
+            },
+            "SaleCompSupplementalInfo": {
+              "type": "string"
+            },
+            "PricePerArea": {
+              "type": "string"
+            },
+            "SaleCompsBookletHeader": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "Photo": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "PropertyId": {
+              "type": "integer"
+            },
+            "IsPowerListing": {
+              "type": "boolean"
+            },
+            "viewMode": {
+              "type": "string"
+            },
+            "searchMode": {
+              "type": "string"
+            },
+            "isExcluded": {
+              "type": "boolean"
+            },
+            "SaleCompKeyId": {
+              "type": "integer"
+            },
+            "BuildingRating": {
+              "type": "integer"
+            },
+            "photoCount": {
+              "type": "integer"
+            },
+            "CompEntityId": {
+              "type": "integer"
+            },
+            "IsAllCondos": {
+              "type": "boolean"
+            },
+            "PropertyType": {
+              "type": "integer"
+            },
+            "IsAllProperties": {
+              "type": "boolean"
+            },
+            "IndividualCompId": {
+              "type": "integer"
+            },
+            "PropertyName": {
+              "type": "string"
+            },
+            "hospitalityName": {
+              "type": "string"
+            },
+            "hotelBrandlogo": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "hotelScale": {
+              "type": "integer"
+            },
+            "hospitalityDetails": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "IsAllCondos",
+            "IsAllProperties",
+            "IsPortfolio",
+            "IsPowerListing",
+            "Photo",
+            "PortfolioAreaSummary",
+            "PortfolioPropertySummary",
+            "PropertyAddressLineOne",
+            "PropertyAddressLineTwo",
+            "PropertyId",
+            "PropertyType",
+            "PropertyTypeDetail",
+            "SaleCompAdditionalInfo",
+            "SaleCompBasicInfo",
+            "SaleCompKeyId",
+            "SaleCompSupplementalInfo",
+            "SaleCompsBookletHeader",
+            "id",
+            "index",
+            "isExcluded",
+            "photoCount",
+            "searchMode",
+            "viewMode"
+          ]
+        }
+      }
+    },
+    "required": [
+      "placards",
+      "searchResult"
+    ]
+  },
+  "source": "V2"
+}

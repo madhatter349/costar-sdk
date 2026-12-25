@@ -1,0 +1,105 @@
+{
+  "name": "property_space",
+  "endpoint": "POST /home/api/v1/properties/space",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "totalSpacesCount": {
+        "type": "integer"
+      },
+      "spaces": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "floor": {
+              "type": "string"
+            },
+            "sfAvailable": {
+              "type": "string"
+            },
+            "spaceUse": {
+              "type": "string"
+            },
+            "rent": {
+              "type": "string"
+            },
+            "serviceType": {
+              "type": "string"
+            },
+            "spaceForLeaseId": {
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "floor",
+            "rent",
+            "sfAvailable",
+            "spaceForLeaseId",
+            "spaceUse",
+            "title"
+          ]
+        }
+      },
+      "allSpaceForLeaseIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    },
+    "required": [
+      "allSpaceForLeaseIds",
+      "spaces",
+      "totalSpacesCount"
+    ]
+  },
+  "source": "V1 batch"
+}

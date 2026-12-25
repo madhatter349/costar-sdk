@@ -1,0 +1,44 @@
+{
+  "range": {
+    "populationGrowth": "<string>",
+    "householdGrowth": "<string>"
+  },
+  "items": [
+    {
+      "data": {
+        "population": "<string>",
+        "populationGrowth": {
+          "value": "<string>",
+          "indicator": "<string>"
+        },
+        "averageAge": "<string>",
+        "daytimeEmployees": "<string>",
+        "households": "<string>",
+        "householdGrowth": {
+          "value": "<string>",
+          "indicator": "<string>"
+        },
+        "medianHHIncome": "<string>"
+      },
+      "radius": "<string>"
+    },
+    {
+      "data": {
+        "population": "<string>",
+        "populationGrowth": {
+          "value": "<string>",
+          "indicator": "<string>"
+        },
+        "averageAge": "<string>",
+        "daytimeEmployees": "<string>",
+        "households": "<string>",
+        "householdGrowth": {
+          "value": "<string>",
+          "indicator": "<string>"
+        },
+        "medianHHIncome": "<string>"
+      },
+      "radius": "<string>"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "searchResult": {
+    "Pins": [
+      {
+        "i": 0,
+        "cc": [
+          "<string>"
+        ],
+        "pt": 0,
+        "c": [
+          0,
+          0
+        ],
+        "pbb": null
+      },
+      {
+        "i": 0,
+        "cc": [
+          "<string>"
+        ],
+        "pt": 0,
+        "c": [
+          0,
+          0
+        ],
+        "pbb": null
+      }
+    ],
+    "resultGuid": "<string>",
+    "countriesInSearch": [
+      "<string>"
+    ],
+    "hasMultiCountryResults": false,
+    "numOfRegistersOfScotland": 0
+  },
+  "placards": [
+    {
+      "PropertyAddressLineOne": "<string>",
+      "PropertyAddressLineTwo": "<string>",
+      "PropertyTypeDetail": "<string>",
+      "SaleCompBasicInfo": "<string>",
+      "SaleCompAdditionalInfo": "<string>",
+      "IsPortfolio": false,
+      "PortfolioName": "<string>",
+      "PortfolioPropertySummary": "<string>",
+      "PortfolioAreaSummary": "<string>",
+      "SaleCompSupplementalInfo": "<string>",
+      "PricePerArea": "<string>",
+      "SaleCompsBookletHeader": "<string>",
+      "index": 0,
+      "id": 0,
+      "Photo": {
+        "url": "<string>"
+      },
+      "PropertyId": 0,
+      "IsPowerListing": false,
+      "viewMode": "<string>",
+      "searchMode": "<string>",
+      "isExcluded": false,
+      "SaleCompKeyId": 0,
+      "BuildingRating": 0,
+      "photoCount": 0,
+      "CompEntityId": 0,
+      "IsAllCondos": false,
+      "PropertyType": 0,
+      "IsAllProperties": true
+    },
+    {
+      "PropertyAddressLineOne": "<string>",
+      "PropertyAddressLineTwo": "<string>",
+      "PropertyTypeDetail": "<string>",
+      "SaleCompBasicInfo": "<string>",
+      "SaleCompAdditionalInfo": "<string>",
+      "IsPortfolio": false,
+      "PortfolioName": "<string>",
+      "PortfolioPropertySummary": "<string>",
+      "PortfolioAreaSummary": "<string>",
+      "SaleCompSupplementalInfo": "<string>",
+      "PricePerArea": "<string>",
+      "SaleCompsBookletHeader": "<string>",
+      "index": 0,
+      "id": 0,
+      "Photo": {
+        "url": "<string>"
+      },
+      "PropertyId": 0,
+      "IsPowerListing": false,
+      "viewMode": "<string>",
+      "searchMode": "<string>",
+      "isExcluded": false,
+      "SaleCompKeyId": 0,
+      "photoCount": 0,
+      "CompEntityId": 0,
+      "IsAllCondos": false,
+      "PropertyType": 0,
+      "IsAllProperties": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "note": "V2 follow-up capture summary. Counts only.",
+  "windowUTC": [
+    "2026-12-25T15:37:46.436Z",
+    "2026-12-25T15:50:50.986Z"
+  ],
+  "requestStartEvents": 722,
+  "distinctRequests": 721,
+  "responses": 706,
+  "statuses": {
+    "202": 101,
+    "200": 528,
+    "204": 66,
+    "304": 11
+  },
+  "bff2Requests": 0,
+  "homeApiV1Requests": 45,
+  "graphqlRequests": 4,
+  "responses403": 0,
+  "productResponses403": 0,
+  "propertyRowsObserved": 500,
+  "uniquePropertyRows": 317,
+  "propertyFieldPaths": 134,
+  "cookiesFinal": 67,
+  "cookieSource": "raw/mac-20261225-v2/snapshots/*shutdown.json",
+  "costarCookiesFinal": 45,
+  "costarSessionCookiesFinal": 20
+}

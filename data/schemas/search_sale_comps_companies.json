@@ -1,0 +1,317 @@
+{
+  "name": "search_sale_comps_companies",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/sale-comps/companies",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "SortOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "SortField": {
+                  "type": "string"
+                },
+                "Order": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "Order",
+                "SortField"
+              ]
+            }
+          },
+          "BoundingBox": {
+            "type": "object",
+            "properties": {
+              "UpperLeft": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              },
+              "LowerRight": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              }
+            },
+            "required": [
+              "LowerRight",
+              "UpperLeft"
+            ]
+          },
+          "Sale": {
+            "type": "object",
+            "properties": {
+              "SaleComp": {
+                "type": "object",
+                "properties": {
+                  "ReturnPortfoliosAsIndividuals": {
+                    "type": "boolean"
+                  },
+                  "ExcludeNonArmsLength": {
+                    "type": "boolean"
+                  },
+                  "SaleStatuses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "SoldDate": {
+                    "type": "object",
+                    "properties": {
+                      "Minimum": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Minimum"
+                    ]
+                  }
+                },
+                "required": [
+                  "ExcludeNonArmsLength",
+                  "ReturnPortfoliosAsIndividuals",
+                  "SaleStatuses",
+                  "SoldDate"
+                ]
+              }
+            },
+            "required": [
+              "SaleComp"
+            ]
+          },
+          "ListingType": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "BoundingBox",
+          "ListingType",
+          "Sale",
+          "SortOptions"
+        ]
+      },
+      "pageSize": {
+        "type": "integer"
+      },
+      "pageNumber": {
+        "type": "integer"
+      },
+      "preferences": {
+        "type": "object",
+        "properties": {
+          "RateBasis": {
+            "type": "string"
+          },
+          "CurrencyCode": {
+            "type": "string"
+          },
+          "BuildingAreaUnit": {
+            "type": "string"
+          },
+          "secondaryAreaUnit": {
+            "type": "string"
+          },
+          "AreaUom": {
+            "type": "string"
+          },
+          "lengthUnit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "AreaUom",
+          "BuildingAreaUnit",
+          "CurrencyCode",
+          "RateBasis",
+          "lengthUnit",
+          "secondaryAreaUnit"
+        ]
+      },
+      "associationType": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "associationType",
+      "criteria",
+      "pageNumber",
+      "pageSize",
+      "preferences"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "companies": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "integer"
+            },
+            "CompanyName": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "CompanyAddress": {
+              "type": "string"
+            },
+            "NoOfSalesInSearch": {
+              "type": "string"
+            },
+            "SaleValueInSearch": {
+              "type": "string"
+            },
+            "BuyerBrokerRecentSaleCount": {
+              "type": "string"
+            },
+            "BuyerBrokerRecentSaleValue": {
+              "type": "string"
+            },
+            "ListingBrokerRecentSaleCount": {
+              "type": "string"
+            },
+            "ListingBrokerRecentSaleValue": {
+              "type": "string"
+            },
+            "PropertiesOwned": {
+              "type": "string"
+            },
+            "SFOwned": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "PrimaryPractice": {
+              "type": "string"
+            },
+            "Type": {
+              "type": "string"
+            },
+            "OwnerType": {
+              "type": "string"
+            },
+            "Website": {
+              "type": "string"
+            },
+            "Phone": {
+              "type": "string"
+            },
+            "City": {
+              "type": "string"
+            },
+            "State": {
+              "type": "string"
+            },
+            "Zip": {
+              "type": "string"
+            },
+            "RegionUK": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "BuyerBrokerRecentSaleCount",
+            "CompanyAddress",
+            "CompanyName",
+            "Id",
+            "ListingBrokerRecentSaleCount",
+            "NoOfSalesInSearch",
+            "OwnerType",
+            "Phone",
+            "PrimaryPractice",
+            "PropertiesOwned",
+            "SFOwned",
+            "SaleValueInSearch",
+            "Zip"
+          ]
+        }
+      },
+      "resultId": {
+        "type": "string"
+      },
+      "companyPins": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "i": {
+              "type": "integer"
+            },
+            "c": {
+              "type": "integer"
+            },
+            "v": {
+              "type": "integer"
+            },
+            "m": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "c",
+            "i",
+            "m",
+            "v"
+          ]
+        }
+      }
+    },
+    "required": [
+      "companies",
+      "companyPins",
+      "resultId"
+    ]
+  },
+  "source": "V2"
+}

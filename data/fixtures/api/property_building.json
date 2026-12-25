@@ -1,0 +1,85 @@
+{
+  "propertyTypeId": 0,
+  "propertyDescription": "<string>",
+  "building": {
+    "buildingArea": "<string>",
+    "typicalFloor": "<string>",
+    "buildingClass": "<string>",
+    "rooms": "<string>",
+    "units": "<string>",
+    "driveIns": "<string>",
+    "railSpots": "<string>",
+    "levelators": "<string>",
+    "hotelBrand": "<string>",
+    "hotelChain": "<string>",
+    "elevators": "<string>",
+    "stories": "<string>",
+    "tenancy": "<string>",
+    "construction": "<string>",
+    "yearBuilt": "<string>",
+    "yearRenovated": "<string>",
+    "constructionBeginDate": "<string>",
+    "propertyMix": [
+      {
+        "name": "<string>",
+        "area": "<string>",
+        "percentage": "<string>"
+      },
+      {
+        "name": "<string>",
+        "area": "<string>",
+        "percentage": "<string>"
+      }
+    ],
+    "affordableUnits": "<string>",
+    "buildings": "<string>",
+    "marketSegment": "<string>",
+    "apartmentRentType": "<string>",
+    "affordableRentSubtype": "<string>",
+    "unitsPerLargeLandAreaUnits": "<string>",
+    "numberOfBeds": "<string>",
+    "location": "<string>",
+    "retailLocation": "<string>",
+    "breeamRating": "<string>"
+  },
+  "land": [],
+  "expenses": {
+    "operatingExpenses": "<string>",
+    "taxes": "<string>",
+    "totalExpenses": "<string>"
+  },
+  "walkScore": {
+    "value": 0,
+    "tier": 0,
+    "description": "<string>"
+  },
+  "transitScore": {
+    "value": 0,
+    "tier": 0,
+    "description": "<string>"
+  },
+  "carScore": {
+    "value": 0,
+    "tier": 0,
+    "description": "<string>"
+  },
+  "bikeScore": {
+    "value": 0,
+    "tier": 0,
+    "description": "<string>"
+  },
+  "institutionName": "<string>",
+  "propertySubtype": "<string>",
+  "propertyType": "<string>",
+  "countryCode": "<string>",
+  "constructionEvents": [
+    {
+      "eventType": "<string>",
+      "eventDate": "<string>"
+    },
+    {
+      "eventType": "<string>",
+      "eventDate": "<string>"
+    }
+  ]
+}

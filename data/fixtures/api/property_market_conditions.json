@@ -1,0 +1,60 @@
+{
+  "isValidNonMultifamily": false,
+  "isMultifamily": true,
+  "vacancyRate": {
+    "market": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    },
+    "submarketStar": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    }
+  },
+  "askingRent": {
+    "market": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    },
+    "submarketStar": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    }
+  },
+  "concessions": {
+    "market": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    },
+    "submarketStar": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    }
+  },
+  "underConstructionUnits": {
+    "market": {
+      "value": "<string>",
+      "yearOverYearChange": "<string>",
+      "yearOverYearChangeDirection": 0
+    }
+  },
+  "submarketSalesActivity": {
+    "twelveMonthSalesVolume2": {
+      "prevValue": "<string>",
+      "currValue": "<string>",
+      "isTwelveMonthAveragePrice2Field": false
+    },
+    "twelveMonthAveragePrice2": {
+      "prevValue": "<string>",
+      "currValue": "<string>",
+      "isTwelveMonthAveragePrice2Field": true
+    }
+  },
+  "starRating": "<string>"
+}

@@ -1,0 +1,401 @@
+{
+  "name": "property_changes",
+  "endpoint": "POST https://product.costar.com/home/api/v1/properties/changes",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "request": {
+        "type": "object",
+        "properties": {
+          "changeType": {
+            "type": "integer"
+          },
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string"
+          },
+          "sortOption": {
+            "type": "object",
+            "properties": {
+              "order": {
+                "type": "integer"
+              },
+              "sortField": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order",
+              "sortField"
+            ]
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "changeType",
+          "fromDate",
+          "pageNumber",
+          "pageSize",
+          "sortOption",
+          "toDate"
+        ]
+      }
+    },
+    "required": [
+      "propertyId",
+      "request"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "PropertyId": {
+              "type": "integer"
+            },
+            "AvailableSF": {
+              "type": "string"
+            },
+            "BuildingAddress": {
+              "type": "string"
+            },
+            "BuildingAreaTotal": {
+              "type": "string"
+            },
+            "ChangeDate": {
+              "type": "string"
+            },
+            "ChangeType": {
+              "type": "string"
+            },
+            "City": {
+              "type": "string"
+            },
+            "Market": {
+              "type": "string"
+            },
+            "NewLeasingCompany": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "NewPMCompany": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "NewRate": {
+              "type": "string"
+            },
+            "NewStatus": {
+              "type": "string"
+            },
+            "NewValue": {
+              "type": "string"
+            },
+            "PercentChange": {
+              "type": "string"
+            },
+            "PreviousLeasingCompany": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "PreviousPMCompany": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "PreviousRate": {
+              "type": "string"
+            },
+            "PreviousRBA": {
+              "type": "string"
+            },
+            "PreviousStatus": {
+              "type": "string"
+            },
+            "PreviousValue": {
+              "type": "string"
+            },
+            "PropertyType": {
+              "type": "string"
+            },
+            "RemovalDate": {
+              "type": "string"
+            },
+            "RentalRate": {
+              "type": "string"
+            },
+            "SFAdded": {
+              "type": "string"
+            },
+            "SFChange": {
+              "type": "string"
+            },
+            "SFRemoved": {
+              "type": "string"
+            },
+            "SpaceType": {
+              "type": "string"
+            },
+            "SpaceUse": {
+              "type": "string"
+            },
+            "StarRating": {
+              "type": "string"
+            },
+            "Submarket": {
+              "type": "string"
+            },
+            "BuildingClass": {
+              "type": "string"
+            },
+            "Term": {
+              "type": "string"
+            },
+            "PostalCode": {
+              "type": "string"
+            },
+            "NewRBA": {
+              "type": "string"
+            },
+            "TotalRooms": {
+              "type": "string"
+            },
+            "Brand": {
+              "type": "string"
+            },
+            "TrueOwner": {
+              "type": "string"
+            },
+            "HotelOperator": {
+              "type": "string"
+            },
+            "ParentCompany": {
+              "type": "string"
+            },
+            "OperationType": {
+              "type": "string"
+            },
+            "RenovationStatus": {
+              "type": "string"
+            },
+            "OperationalStatus": {
+              "type": "string"
+            },
+            "HotelOpenDate": {
+              "type": "string"
+            },
+            "Agent": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "Floor": {
+              "type": "string"
+            },
+            "LeasingCompany": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "Occupancy": {
+              "type": "string"
+            },
+            "Phone": {
+              "type": "string"
+            },
+            "Notes": {
+              "type": "string"
+            },
+            "ReasonForRemoval": {
+              "type": "string"
+            },
+            "Suite": {
+              "type": "string"
+            },
+            "BuildingName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "AvailableSF",
+            "Brand",
+            "BuildingAddress",
+            "BuildingAreaTotal",
+            "BuildingClass",
+            "ChangeDate",
+            "ChangeType",
+            "City",
+            "HotelOpenDate",
+            "HotelOperator",
+            "Market",
+            "NewLeasingCompany",
+            "NewPMCompany",
+            "NewRBA",
+            "NewRate",
+            "NewStatus",
+            "NewValue",
+            "OperationType",
+            "OperationalStatus",
+            "ParentCompany",
+            "PostalCode",
+            "PreviousLeasingCompany",
+            "PreviousPMCompany",
+            "PreviousRBA",
+            "PreviousRate",
+            "PreviousStatus",
+            "PreviousValue",
+            "PropertyId",
+            "PropertyType",
+            "RemovalDate",
+            "RenovationStatus",
+            "RentalRate",
+            "SFAdded",
+            "SFChange",
+            "SFRemoved",
+            "SpaceType",
+            "SpaceUse",
+            "StarRating",
+            "Submarket",
+            "Term",
+            "TotalRooms",
+            "TrueOwner"
+          ]
+        }
+      },
+      "totalCount": {
+        "type": "integer"
+      },
+      "changeKeys": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "changeKeys",
+      "changes",
+      "status",
+      "totalCount"
+    ]
+  },
+  "source": "V1"
+}

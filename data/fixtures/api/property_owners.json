@@ -1,0 +1,19 @@
+{
+  "architect": [],
+  "trueOwner": [
+    {
+      "address": [
+        "<string>",
+        "<string>"
+      ],
+      "availableInProfessionalDirectory": true,
+      "companyId": 0,
+      "companyKey": "<string>",
+      "dateAssumedRole": "<string>",
+      "name": "<string>",
+      "phoneNumbers": [
+        "<string>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "note": "Sanitized counts only. Historical values are the baseline fixture from 2026-12-24; new values are computed from the 2026-12-25 Mac capture.",
+  "new_mac_159": {
+    "browser": "Chrome/159.0.8154.113",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "captureWindowUTC": [
+      "2026-12-25T14:42:23.557Z",
+      "2026-12-25T14:58:18.959Z"
+    ],
+    "requestStartEvents": 2183,
+    "distinctRequests": 2165,
+    "responses": 2103,
+    "statuses": {
+      "200": 1644,
+      "204": 145,
+      "202": 256,
+      "500": 4,
+      "304": 43,
+      "207": 11
+    },
+    "bff2Requests": 0,
+    "homeApiV1Requests": 158,
+    "graphqlRequests": 20,
+    "responses403": 0,
+    "productResponses403": 0,
+    "cookiesFinal": 70,
+    "costarCookiesFinal": 48,
+    "costarSessionCookiesFinal": 20,
+    "preauthLFinal": false,
+    "validSession": "true",
+    "bff2Probe": {
+      "status": 200,
+      "propertyCountForBothBodies": 9138782
+    }
+  },
+  "historical_mac_156": {
+    "browser": "Chrome/156.0.0.0",
+    "os": "macOS",
+    "requests": 2792,
+    "responses": 1926,
+    "bff2_requests": 62,
+    "bff2_200": 62,
+    "search_requests": 27,
+    "search_200": 27,
+    "first_403_ts": 1794184794.63,
+    "first_403_url": "https://product.costar.com/mfe/listings/graphql",
+    "responses_403": 3
+  },
+  "historical_linux_149": {
+    "browser": "Chrome/149.0.0.0",
+    "os": "Linux",
+    "requests": 629,
+    "bff2_roles_requests": 2,
+    "bff2_roles_200": 2,
+    "search_document_403": true,
+    "cookies_total": 63,
+    "cookies_costar": 41,
+    "session_cookies_total": 17,
+    "auth": true,
+    "bot_cookies": [
+      "ak_bmsc",
+      "bm_lso",
+      "bm_mi",
+      "bm_s",
+      "bm_so",
+      "bm_sv"
+    ],
+    "bot_cookies_session": [],
+    "preauth_l": false
+  },
+  "current_linux_159_20261224": {
+    "browser": "Chrome/159.0.8154.112",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "tls": "Linux",
+    "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+    "webdriver": false,
+    "cookies_total": 133,
+    "cookies_costar": 47,
+    "session_cookies_total": 40,
+    "auth": true,
+    "bot_cookies": [
+      "ak_bmsc",
+      "bm_lso",
+      "bm_mi",
+      "bm_s",
+      "bm_so",
+      "bm_sv"
+    ],
+    "bot_cookies_session": [
+      "ak_bmsc",
+      "bm_sv",
+      "bm_mi"
+    ],
+    "preauth_l": true,
+    "valid_session": true,
+    "bridge_bff2_status": 403,
+    "bridge_referer": "https://product.costar.com/suiteapps/home",
+    "bridge_session_headers": [],
+    "last_login": "2026-12-24T18:01:41Z",
+    "last_keepalive": "2026-12-24T18:02:45Z",
+    "last_refresh": null,
+    "last_error": "bff2 403 /bff2/property/search/count"
+  }
+}

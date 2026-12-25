@@ -1,0 +1,15 @@
+{
+  "trueOwner": "<string>",
+  "recordedOwner": "<string>",
+  "hotelOperator": "<string>",
+  "ownerType": "<string>",
+  "developer": "<string>",
+  "propertyManager": "<string>",
+  "architect": "<string>",
+  "primaryLeasing": [
+    "<string>"
+  ],
+  "sublet": [],
+  "saleBroker": "<string>",
+  "freeHolder": "<string>"
+}

@@ -1,0 +1,90 @@
+{
+  "name": "property_assessment",
+  "endpoint": "POST https://product.costar.com/home/api/v1/properties/assessment",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "assessedTotalValue": {
+        "type": "string"
+      },
+      "assessedImprovedValue": {
+        "type": "string"
+      },
+      "assessedLandValue": {
+        "type": "string"
+      },
+      "assessedYear": {
+        "type": "string"
+      },
+      "parcels": {
+        "type": "string"
+      },
+      "assessedTotalValueRate": {
+        "type": "string"
+      },
+      "assessedLandValueRate": {
+        "type": "string"
+      },
+      "assessedImprovedValueRate": {
+        "type": "string"
+      },
+      "assessedPercentage": {
+        "type": "string"
+      },
+      "improvedPercentage": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "assessedLandValue",
+      "assessedTotalValue",
+      "assessedYear",
+      "parcels"
+    ]
+  },
+  "source": "V1"
+}

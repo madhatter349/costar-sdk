@@ -1,0 +1,17 @@
+{
+  "totalSpacesCount": 0,
+  "spaces": [
+    {
+      "floor": "<string>",
+      "sfAvailable": "<string>",
+      "spaceUse": "<string>",
+      "rent": "<string>",
+      "serviceType": "<string>",
+      "spaceForLeaseId": 0,
+      "title": "<string>"
+    }
+  ],
+  "allSpaceForLeaseIds": [
+    0
+  ]
+}

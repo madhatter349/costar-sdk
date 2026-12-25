@@ -1,0 +1,39 @@
+{
+  "propertyType": 0,
+  "propertyId": 0,
+  "addressHeader": "<string>",
+  "addressLine2": "<string>",
+  "addressLine3": "<string>",
+  "starRating": "<string>",
+  "breeamRating": false,
+  "leedRating": false,
+  "energyStarRating": false,
+  "nabersRating": false,
+  "constructionStatus": {
+    "constructionStatusId": 0
+  },
+  "buildingSize": "<string>",
+  "buildingSizeLabel": "<string>",
+  "landSize": "<string>",
+  "landSizeLabel": "<string>",
+  "yearBuilt": "<string>",
+  "yearBuiltLabel": "<string>",
+  "availableSize": "<string>",
+  "availableSizeLabel": "<string>",
+  "contigSize": "<string>",
+  "contigSizeLabel": "<string>",
+  "primaryRentData": "<string>",
+  "primaryRentService": "<string>",
+  "rentLabel": {
+    "primaryRentLabel": "<string>"
+  },
+  "priceAreaLabel": "<string>",
+  "units": "<string>",
+  "unitsLabel": "<string>",
+  "zoning": "<string>",
+  "isForLease": true,
+  "isForSale": false,
+  "market": "<string>",
+  "submarket": "<string>",
+  "id": "<string>"
+}

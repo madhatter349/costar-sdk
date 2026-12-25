@@ -1,0 +1,385 @@
+{
+  "name": "search_property_owners",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/properties/owners",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "BoundingBox": {
+            "type": "object",
+            "properties": {
+              "UpperLeft": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              },
+              "LowerRight": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              }
+            },
+            "required": [
+              "LowerRight",
+              "UpperLeft"
+            ]
+          },
+          "Property": {
+            "type": "object",
+            "properties": {
+              "PropertyTypes": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "PropertyTypes"
+            ]
+          },
+          "ListingType": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "BoundingBox",
+          "ListingType",
+          "Property"
+        ]
+      },
+      "pageSize": {
+        "type": "integer"
+      },
+      "pageNumber": {
+        "type": "integer"
+      },
+      "ownerSuperType": {
+        "type": "integer"
+      },
+      "sortOption": {
+        "type": "object",
+        "properties": {
+          "Order": {
+            "type": "integer"
+          },
+          "SortField": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "Order",
+          "SortField"
+        ]
+      },
+      "alerts": {
+        "type": "object",
+        "properties": {
+          "alertedFirst": {
+            "type": "boolean"
+          },
+          "alertedPropertyIds": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "alertedFirst",
+          "alertedPropertyIds"
+        ]
+      },
+      "productMode": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "alerts",
+      "criteria",
+      "ownerSuperType",
+      "pageNumber",
+      "pageSize",
+      "productMode",
+      "sortOption"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "resultId": {
+        "type": "string"
+      },
+      "searchResult": {
+        "type": "object",
+        "properties": {
+          "PropertyCount": {
+            "type": "null"
+          },
+          "SpaceCount": {
+            "type": "null"
+          },
+          "Pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "i": {
+                  "type": "integer"
+                },
+                "c": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "a": {
+                  "type": "integer"
+                },
+                "cc": {
+                  "type": "string"
+                },
+                "pl": {
+                  "type": "integer"
+                },
+                "pt": {
+                  "type": "integer"
+                },
+                "ad": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "c",
+                "cc",
+                "i",
+                "pl",
+                "pt"
+              ]
+            }
+          },
+          "resultGuid": {
+            "type": "string"
+          },
+          "countriesInSearch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasMultiCountryResults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "Pins",
+          "PropertyCount",
+          "SpaceCount",
+          "countriesInSearch",
+          "hasMultiCountryResults",
+          "resultGuid"
+        ]
+      },
+      "status": {
+        "type": "string"
+      },
+      "formattedPropertyOwners": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "LocationId": {
+              "type": "integer"
+            },
+            "CompanyName": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "name",
+                "type"
+              ]
+            },
+            "Type": {
+              "type": "string"
+            },
+            "SubType": {
+              "type": "string"
+            },
+            "City": {
+              "type": "string"
+            },
+            "StateCode": {
+              "type": "string"
+            },
+            "TotalBuildingSf": {
+              "type": "string"
+            },
+            "TotalLandAc": {
+              "type": "string"
+            },
+            "TotalUnits": {
+              "type": "string"
+            },
+            "NumOfProperties": {
+              "type": "string"
+            },
+            "SfAvailable": {
+              "type": "string"
+            },
+            "PercentLeased": {
+              "type": "boolean"
+            },
+            "MultifamilyVacantPercent": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "PropertiesOwned": {
+              "type": "string"
+            },
+            "PortfolioSf": {
+              "type": "string"
+            },
+            "PortfolioUnits": {
+              "type": "string"
+            },
+            "EstimatedPortfolioSf": {
+              "type": "integer"
+            },
+            "Website": {
+              "type": "string"
+            },
+            "Phone": {
+              "type": "string"
+            },
+            "CompanyAddress": {
+              "type": "string"
+            },
+            "ZipCode": {
+              "type": "string"
+            },
+            "RegionName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "CompanyAddress",
+            "CompanyName",
+            "EstimatedPortfolioSf",
+            "LocationId",
+            "NumOfProperties",
+            "PercentLeased",
+            "PortfolioSf",
+            "PortfolioUnits",
+            "PropertiesOwned",
+            "TotalBuildingSf",
+            "TotalUnits",
+            "ZipCode"
+          ]
+        }
+      },
+      "propertyOwnersCount": {
+        "type": "integer"
+      },
+      "isMFOwnerIncluded": {
+        "type": "boolean"
+      },
+      "propertyCount": {
+        "type": "integer"
+      },
+      "maxPropertyOwnerPageCount": {
+        "type": "integer"
+      },
+      "propertyOwnerData": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "propertyOwnerId": {
+              "type": "integer"
+            },
+            "totalBuildingSf": {
+              "type": "integer"
+            },
+            "totalLandSf": {
+              "type": "integer"
+            },
+            "vacantPercent": {
+              "type": "integer"
+            },
+            "numOfUnits": {
+              "type": "integer"
+            },
+            "numOfProperties": {
+              "type": "integer"
+            },
+            "sfAvailable": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numOfProperties",
+            "propertyOwnerId",
+            "totalBuildingSf"
+          ]
+        }
+      },
+      "locationIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    },
+    "required": [
+      "formattedPropertyOwners",
+      "isMFOwnerIncluded",
+      "locationIds",
+      "maxPropertyOwnerPageCount",
+      "propertyCount",
+      "propertyOwnerData",
+      "propertyOwnersCount",
+      "resultId",
+      "searchResult",
+      "status"
+    ]
+  },
+  "source": "V2"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "property_traffic",
+  "endpoint": "POST https://product.costar.com/home/api/v1/properties/traffic",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "crossStreet": {
+              "type": "string"
+            },
+            "crossStreetDirection": {
+              "type": "string"
+            },
+            "trafficVol": {
+              "type": "string"
+            },
+            "year": {
+              "type": "string"
+            },
+            "distance": {
+              "type": "string"
+            },
+            "provider": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "crossStreet",
+            "crossStreetDirection",
+            "distance",
+            "provider",
+            "street",
+            "trafficVol",
+            "year"
+          ]
+        }
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "source": "V1"
+}

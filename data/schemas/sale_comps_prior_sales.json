@@ -1,0 +1,227 @@
+{
+  "name": "sale_comps_prior_sales",
+  "endpoint": "GET /home/api/v1/sale-comps/prior-sales",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "header": {
+        "type": "string"
+      },
+      "noPriorSales": {
+        "type": "boolean"
+      },
+      "hasNonArmsLength": {
+        "type": "boolean"
+      },
+      "noPriorSalesLabel": {
+        "type": "string"
+      },
+      "nonArmsLengthLabel": {
+        "type": "string"
+      },
+      "headerRow": {
+        "type": "object",
+        "properties": {
+          "saleDate": {
+            "type": "string"
+          },
+          "saleType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "unitsOrRooms": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "pricePerItem": {
+            "type": "string"
+          },
+          "perItem": {
+            "type": "string"
+          },
+          "capRate": {
+            "type": "string"
+          },
+          "buyer": {
+            "type": "string"
+          },
+          "seller": {
+            "type": "string"
+          },
+          "landPricePrimary": {
+            "type": "string"
+          },
+          "landPriceSecondary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "buyer",
+          "capRate",
+          "landPricePrimary",
+          "landPriceSecondary",
+          "perItem",
+          "price",
+          "pricePerItem",
+          "saleDate",
+          "saleType",
+          "seller",
+          "size",
+          "unitsOrRooms"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "string"
+            },
+            "sizeRaw": {
+              "type": "integer"
+            },
+            "capRate": {
+              "type": "string"
+            },
+            "capRateRaw": {
+              "type": "integer"
+            },
+            "unitsOrRooms": {
+              "type": "string"
+            },
+            "unitsOrRoomsRaw": {
+              "type": "integer"
+            },
+            "pricePerItemRaw": {
+              "type": "integer"
+            },
+            "landPricePrimaryRaw": {
+              "type": "integer"
+            },
+            "landPriceSecondaryRaw": {
+              "type": "integer"
+            },
+            "price": {
+              "type": "string"
+            },
+            "priceRaw": {
+              "type": "integer"
+            },
+            "priceDetail": {
+              "type": "string"
+            },
+            "compKeyId": {
+              "type": "integer"
+            },
+            "saleDate": {
+              "type": "string"
+            },
+            "saleDateRaw": {
+              "type": "string"
+            },
+            "saleType": {
+              "type": "string"
+            },
+            "buyer": {
+              "type": "string"
+            },
+            "seller": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "landPricePrimary": {
+              "type": "string"
+            },
+            "landPriceSecondary": {
+              "type": "string"
+            },
+            "pricePerItem": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "buyer",
+            "capRate",
+            "capRateRaw",
+            "compKeyId",
+            "currency",
+            "landPricePrimaryRaw",
+            "landPriceSecondaryRaw",
+            "price",
+            "priceDetail",
+            "pricePerItemRaw",
+            "priceRaw",
+            "saleDate",
+            "saleDateRaw",
+            "saleType",
+            "seller",
+            "size",
+            "sizeRaw",
+            "unitsOrRooms",
+            "unitsOrRoomsRaw"
+          ]
+        }
+      },
+      "hasCapRate": {
+        "type": "boolean"
+      },
+      "allHospitality": {
+        "type": "boolean"
+      },
+      "allMultifamily": {
+        "type": "boolean"
+      },
+      "allStudent": {
+        "type": "boolean"
+      },
+      "allLand": {
+        "type": "boolean"
+      },
+      "compKeysIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "compIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "compEntityIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    },
+    "required": [
+      "allHospitality",
+      "allLand",
+      "allMultifamily",
+      "allStudent",
+      "compEntityIds",
+      "compIds",
+      "compKeysIds",
+      "hasCapRate",
+      "hasNonArmsLength",
+      "header",
+      "headerRow",
+      "items",
+      "noPriorSales",
+      "noPriorSalesLabel",
+      "nonArmsLengthLabel"
+    ]
+  },
+  "source": "V1 batch"
+}

@@ -1,0 +1,2136 @@
+{
+  "note": "Sanitized input/output examples; scalar values are placeholders.",
+  "examples": [
+    {
+      "tool": "costar_search_properties",
+      "input": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "page_size": 100,
+        "page_number": 1,
+        "include_count": true,
+        "include_pins": true
+      },
+      "output": {
+        "properties": [
+          {
+            "PropertyId": 0,
+            "PropertyTypeId": 0,
+            "Country": "<string>",
+            "BuildingAddress": "<string>",
+            "PropertyType": "<string>",
+            "StarRating": 0,
+            "GreenRating": {
+              "isEnergyStar": false,
+              "isLeed": false,
+              "isBreeam": false,
+              "isNabers": false
+            },
+            "AvailableSF": "<string>",
+            "RentPerAreaUnitPerTimePeriod": "<string>",
+            "Market": "<string>",
+            "Submarket": "<string>",
+            "LocationType": "<string>",
+            "SubmarketCluster": "<string>",
+            "LandlordRep": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "LandlordContact": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "City": "<string>",
+            "StateCode": "<string>",
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "BuildingStatus": "<string>",
+            "LandArea": "<string>",
+            "YearBuiltRenovated": "<string>",
+            "YearBuilt": 0,
+            "FloodRisk": "<string>",
+            "FloodZone": "<string>",
+            "FemaMapDate": "<string>",
+            "FemaMapIdentifier": "<string>",
+            "FirmId": "<string>",
+            "FirmPanelNumber": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "Sfha": "<string>",
+            "FloodPlainArea": "<string>",
+            "TypicalFloorSizeSF": "<string>",
+            "Zoning": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "BuildingClass": "<string>",
+            "NumberOfStories": 0,
+            "Docks": "<string>",
+            "DriveIns": "<string>",
+            "Style": "<string>",
+            "Units": "<string>",
+            "AvailabilityPercent": "<string>",
+            "Vacancy": "<string>",
+            "AverageConcession": "<string>",
+            "PercentStudios": "<string>",
+            "PercentOneBed": "<string>",
+            "PercentTwoBed": "<string>",
+            "PercentThreeBed": "<string>",
+            "PercentFourBed": "<string>",
+            "RentType": "<string>",
+            "NumOfBeds": "<string>",
+            "InstitutionName": "<string>",
+            "ParkingSpaces": "<string>",
+            "IsPowerListing": false,
+            "ParkingSpacesPerUnit": "<string>",
+            "SecondaryType": "<string>",
+            "MarketSegment": "<string>",
+            "AskingRentPerYear": "<string>",
+            "TotalBuildings": "<string>",
+            "TrueOwner": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "RecordedOwner": [
+              {
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "ConstructionStatus": "<string>",
+            "HotelScale": "<string>",
+            "LastSaleDate": "<string>",
+            "HotelExpansionNumberOfRooms": "<string>",
+            "Condo": "<string>",
+            "ElectricUtility": "<string>"
+          },
+          {
+            "PropertyId": 0,
+            "PropertyTypeId": 0,
+            "Country": "<string>",
+            "BuildingAddress": "<string>",
+            "BuildingName": "<string>",
+            "PropertyType": "<string>",
+            "StarRating": 0,
+            "GreenRating": {
+              "isEnergyStar": false,
+              "isLeed": false,
+              "isBreeam": false,
+              "isNabers": false
+            },
+            "AvailableSF": "<string>",
+            "RentPerAreaUnitPerTimePeriod": "<string>",
+            "Market": "<string>",
+            "Submarket": "<string>",
+            "LocationType": "<string>",
+            "SubmarketCluster": "<string>",
+            "LandlordRep": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "LandlordContact": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "SalesCompany": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              },
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "City": "<string>",
+            "StateCode": "<string>",
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "SalePrice": "<string>",
+            "SaleStatus": "<string>",
+            "PricePerSF": "<string>",
+            "PricePerUnit": "<string>",
+            "BuildingStatus": "<string>",
+            "LandArea": "<string>",
+            "YearBuiltRenovated": "<string>",
+            "YearBuilt": 0,
+            "YearRenovated": 0,
+            "MonthRenovated": "<string>",
+            "FloodRisk": "<string>",
+            "FloodZone": "<string>",
+            "FemaMapDate": "<string>",
+            "FemaMapIdentifier": "<string>",
+            "FirmId": "<string>",
+            "FirmPanelNumber": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "Sfha": "<string>",
+            "FloodPlainArea": "<string>",
+            "TypicalFloorSizeSF": "<string>",
+            "Zoning": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "BuildingClass": "<string>",
+            "NumberOfStories": 0,
+            "Docks": "<string>",
+            "DriveIns": "<string>",
+            "CapRate": "<string>",
+            "Style": "<string>",
+            "Units": "<string>",
+            "AvailabilityPercent": "<string>",
+            "Vacancy": "<string>",
+            "AverageConcession": "<string>",
+            "PercentStudios": "<string>",
+            "PercentOneBed": "<string>",
+            "PercentTwoBed": "<string>",
+            "PercentThreeBed": "<string>",
+            "PercentFourBed": "<string>",
+            "RentType": "<string>",
+            "NumOfBeds": "<string>",
+            "InstitutionName": "<string>",
+            "ParkingSpaces": "<string>",
+            "DaysOnMarket": "<string>",
+            "IsPowerListing": false,
+            "ParkingSpacesPerUnit": "<string>",
+            "SecondaryType": "<string>",
+            "MarketSegment": "<string>",
+            "MapPage": "<string>",
+            "AskingRentPerYear": "<string>",
+            "TotalBuildings": "<string>",
+            "TrueOwner": [],
+            "RecordedOwner": [
+              {
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "ConstructionStatus": "<string>",
+            "HotelScale": "<string>",
+            "PropertyManager": "<string>",
+            "HotelExpansionNumberOfRooms": "<string>",
+            "Condo": "<string>",
+            "ElectricUtility": "<string>"
+          }
+        ],
+        "pins": [
+          {
+            "i": 0,
+            "c": [
+              0,
+              0
+            ],
+            "a": 0,
+            "cc": "<string>",
+            "pl": 0,
+            "pt": 0,
+            "ad": 0
+          },
+          {
+            "i": 0,
+            "c": [
+              0,
+              0
+            ],
+            "a": 0,
+            "cc": "<string>",
+            "pl": 0,
+            "pt": 0,
+            "ad": 0
+          }
+        ],
+        "count": {
+          "PropertyCount": 0,
+          "UnitCount": 0,
+          "ShoppingCenterCount": 0,
+          "SpaceCount": 0
+        },
+        "result_id": "<string>",
+        "pagination": {
+          "page_size": 100,
+          "page_number": 1,
+          "returned": 2,
+          "pins_returned": 2,
+          "pins_capped": false,
+          "exhaustive": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "tool": "costar_get_properties_by_ids",
+      "input": {
+        "ids": [
+          10105615,
+          585229
+        ]
+      },
+      "output": {
+        "properties": [
+          {
+            "PropertyId": 0,
+            "PropertyTypeId": 0,
+            "Country": "<string>",
+            "BuildingAddress": "<string>",
+            "BuildingName": "<string>",
+            "PropertyType": "<string>",
+            "StarRating": 0,
+            "GreenRating": {
+              "isEnergyStar": false,
+              "isLeed": false,
+              "isBreeam": false,
+              "isNabers": false
+            },
+            "Market": "<string>",
+            "Submarket": "<string>",
+            "LocationType": "<string>",
+            "SubmarketCluster": "<string>",
+            "LandlordRep": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "LandlordContact": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "City": "<string>",
+            "StateCode": "<string>",
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "BuildingStatus": "<string>",
+            "LandArea": "<string>",
+            "YearBuiltRenovated": "<string>",
+            "YearBuilt": 0,
+            "YearRenovated": 0,
+            "MonthRenovated": "<string>",
+            "FloodRisk": "<string>",
+            "FloodZone": "<string>",
+            "FemaMapDate": "<string>",
+            "FemaMapIdentifier": "<string>",
+            "FirmId": "<string>",
+            "FirmPanelNumber": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "Sfha": "<string>",
+            "FloodPlainArea": "<string>",
+            "TypicalFloorSizeSF": "<string>",
+            "Zoning": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "BuildingClass": "<string>",
+            "NumberOfStories": 0,
+            "Docks": "<string>",
+            "DriveIns": "<string>",
+            "Style": "<string>",
+            "Units": "<string>",
+            "AvailabilityPercent": "<string>",
+            "Vacancy": "<string>",
+            "AverageConcession": "<string>",
+            "PercentStudios": "<string>",
+            "PercentOneBed": "<string>",
+            "PercentTwoBed": "<string>",
+            "PercentThreeBed": "<string>",
+            "PercentFourBed": "<string>",
+            "RentType": "<string>",
+            "NumOfBeds": "<string>",
+            "InstitutionName": "<string>",
+            "ParkingSpaces": "<string>",
+            "IsPowerListing": false,
+            "ParkingSpacesPerUnit": "<string>",
+            "SecondaryType": "<string>",
+            "MarketSegment": "<string>",
+            "TotalBuildings": "<string>",
+            "TrueOwner": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "RecordedOwner": [
+              {
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "ConstructionStatus": "<string>",
+            "HotelScale": "<string>",
+            "HotelExpansionNumberOfRooms": "<string>",
+            "Condo": "<string>",
+            "ElectricUtility": "<string>"
+          },
+          {
+            "PropertyId": 0,
+            "PropertyTypeId": 0,
+            "Country": "<string>",
+            "BuildingAddress": "<string>",
+            "PropertyType": "<string>",
+            "StarRating": 0,
+            "GreenRating": {
+              "isEnergyStar": false,
+              "isLeed": false,
+              "isBreeam": false,
+              "isNabers": false
+            },
+            "Market": "<string>",
+            "Submarket": "<string>",
+            "LocationType": "<string>",
+            "SubmarketCluster": "<string>",
+            "City": "<string>",
+            "StateCode": "<string>",
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "BuildingStatus": "<string>",
+            "LandArea": "<string>",
+            "YearBuiltRenovated": "<string>",
+            "YearBuilt": 0,
+            "MonthBuilt": "<string>",
+            "FloodRisk": "<string>",
+            "FloodZone": "<string>",
+            "FemaMapDate": "<string>",
+            "FemaMapIdentifier": "<string>",
+            "FirmId": "<string>",
+            "FirmPanelNumber": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "Sfha": "<string>",
+            "FloodPlainArea": "<string>",
+            "TypicalFloorSizeSF": "<string>",
+            "Zoning": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "BuildingClass": "<string>",
+            "NumberOfStories": 0,
+            "Docks": "<string>",
+            "DriveIns": "<string>",
+            "Style": "<string>",
+            "Units": "<string>",
+            "AvailabilityPercent": "<string>",
+            "Vacancy": "<string>",
+            "AverageConcession": "<string>",
+            "PercentStudios": "<string>",
+            "PercentOneBed": "<string>",
+            "PercentTwoBed": "<string>",
+            "PercentThreeBed": "<string>",
+            "PercentFourBed": "<string>",
+            "RentType": "<string>",
+            "NumOfBeds": "<string>",
+            "ParkingSpaces": "<string>",
+            "IsPowerListing": false,
+            "ParkingSpacesPerUnit": "<string>",
+            "SecondaryType": "<string>",
+            "MarketSegment": "<string>",
+            "TotalBuildings": "<string>",
+            "TrueOwner": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "RecordedOwner": [
+              {
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "ConstructionStatus": "<string>",
+            "HotelScale": "<string>",
+            "PropertyManager": "<string>",
+            "HotelExpansionNumberOfRooms": "<string>",
+            "Condo": "<string>",
+            "ElectricUtility": "<string>"
+          }
+        ],
+        "result_id": "<string>"
+      }
+    },
+    {
+      "tool": "costar_get_property_ownership",
+      "input": {
+        "property_id": 10105615
+      },
+      "output": {
+        "property_id": 10105615,
+        "owners": {
+          "architect": [],
+          "trueOwner": [
+            {
+              "address": [
+                "<string>",
+                "<string>"
+              ],
+              "availableInProfessionalDirectory": true,
+              "companyId": 0,
+              "companyKey": "<string>",
+              "dateAssumedRole": "<string>",
+              "name": "<string>",
+              "phoneNumbers": [
+                "<string>"
+              ]
+            }
+          ]
+        },
+        "contacts": {
+          "trueOwner": "<string>",
+          "recordedOwner": "<string>",
+          "hotelOperator": "<string>",
+          "ownerType": "<string>",
+          "developer": "<string>",
+          "propertyManager": "<string>",
+          "architect": "<string>",
+          "primaryLeasing": [
+            "<string>"
+          ],
+          "sublet": [],
+          "saleBroker": "<string>",
+          "freeHolder": "<string>"
+        }
+      }
+    },
+    {
+      "tool": "costar_get_property_financing",
+      "input": {
+        "property_id": 585229
+      },
+      "output": {
+        "property_id": 585229,
+        "overview": {
+          "activeLoans": [],
+          "historyCount": 0,
+          "notesCount": 0,
+          "hasRecentCMBSLoan": true,
+          "hasRecentNonCMBSLoan": false,
+          "hasNonCMBSHistory": false
+        },
+        "cmbs_history": {
+          "loans": [
+            {
+              "dataSourceId": 0,
+              "loanType": "<string>",
+              "dataSource": "<string>",
+              "propertyLoanId": 0,
+              "propertyLoanCollateralId": 0,
+              "loanStatus": "<string>",
+              "originationDate": "<string>",
+              "maturityDate": "<string>",
+              "originationBalance": "<string>",
+              "originator": "<string>",
+              "isActive": false,
+              "disposedDate": "<string>"
+            },
+            {
+              "dataSourceId": 0,
+              "loanType": "<string>",
+              "dataSource": "<string>",
+              "propertyLoanId": 0,
+              "propertyLoanCollateralId": 0,
+              "loanStatus": "<string>",
+              "originationDate": "<string>",
+              "maturityDate": "<string>",
+              "originationBalance": "<string>",
+              "originator": "<string>",
+              "isActive": false,
+              "disposedDate": "<string>"
+            }
+          ]
+        },
+        "multi_loan": {
+          "numOfActive": 0,
+          "ids": [],
+          "priorLoan": {
+            "originationDate": "<string>",
+            "maturityDate": "<string>",
+            "originationBalance": "<string>",
+            "updatedDate": "<string>",
+            "disposedDate": "<string>",
+            "monthYearDisposedDate": "<string>"
+          }
+        }
+      }
+    },
+    {
+      "tool": "costar_get_property_sales",
+      "input": {
+        "property_id": 10105615,
+        "include_prior_sales": true,
+        "include_nearby_comparables": true
+      },
+      "output": {
+        "property_id": 10105615,
+        "sale": {
+          "propertyId": 0,
+          "hasForSale": false,
+          "forSalePropertyCountLabel": "<string>",
+          "hasComp": true,
+          "lastSaleComp": "<string>",
+          "lastCapRate": "<string>",
+          "lastSaleType": "<string>",
+          "lastSaleDate": "<string>",
+          "lastSalePropertyCountLabel": "<string>"
+        },
+        "prior_sales": {
+          "header": "<string>",
+          "noPriorSales": false,
+          "hasNonArmsLength": false,
+          "noPriorSalesLabel": "<string>",
+          "nonArmsLengthLabel": "<string>",
+          "headerRow": {
+            "saleDate": "<string>",
+            "saleType": "<string>",
+            "size": "<string>",
+            "unitsOrRooms": "<string>",
+            "price": "<string>",
+            "pricePerItem": "<string>",
+            "perItem": "<string>",
+            "capRate": "<string>",
+            "buyer": "<string>",
+            "seller": "<string>",
+            "landPricePrimary": "<string>",
+            "landPriceSecondary": "<string>"
+          },
+          "items": [
+            {
+              "size": "<string>",
+              "sizeRaw": 0,
+              "capRate": "<string>",
+              "capRateRaw": 0,
+              "unitsOrRooms": "<string>",
+              "unitsOrRoomsRaw": 0,
+              "pricePerItemRaw": 0,
+              "landPricePrimaryRaw": 0,
+              "landPriceSecondaryRaw": 0,
+              "price": "<string>",
+              "priceRaw": 0,
+              "priceDetail": "<string>",
+              "compKeyId": 0,
+              "saleDate": "<string>",
+              "saleDateRaw": "<string>",
+              "saleType": "<string>",
+              "buyer": "<string>",
+              "seller": "<string>",
+              "currency": "<string>"
+            },
+            {
+              "size": "<string>",
+              "sizeRaw": 0,
+              "capRate": "<string>",
+              "capRateRaw": 0,
+              "unitsOrRooms": "<string>",
+              "unitsOrRoomsRaw": 0,
+              "pricePerItemRaw": 0,
+              "landPricePrimary": "<string>",
+              "landPricePrimaryRaw": 0,
+              "landPriceSecondary": "<string>",
+              "landPriceSecondaryRaw": 0,
+              "price": "<string>",
+              "priceRaw": 0,
+              "priceDetail": "<string>",
+              "compKeyId": 0,
+              "saleDate": "<string>",
+              "saleDateRaw": "<string>",
+              "saleType": "<string>",
+              "buyer": "<string>",
+              "seller": "<string>",
+              "currency": "<string>"
+            }
+          ],
+          "hasCapRate": false,
+          "allHospitality": false,
+          "allMultifamily": true,
+          "allStudent": false,
+          "allLand": false,
+          "compKeysIds": [
+            0,
+            0
+          ],
+          "compIds": [
+            0,
+            0
+          ],
+          "compEntityIds": [
+            0,
+            0
+          ]
+        },
+        "nearby_comparables": {
+          "header": "<string>",
+          "noSaleComparables": true,
+          "noSaleComparablesLabel": "<string>"
+        }
+      }
+    },
+    {
+      "tool": "costar_get_property_construction",
+      "input": {
+        "property_id": 13812202
+      },
+      "output": {
+        "property_id": 13812202,
+        "header": {
+          "propertyType": 0,
+          "propertyId": 0,
+          "addressHeader": "<string>",
+          "addressLine2": "<string>",
+          "addressLine3": "<string>",
+          "starRating": "<string>",
+          "breeamRating": false,
+          "leedRating": false,
+          "energyStarRating": false,
+          "nabersRating": false,
+          "constructionStatus": {
+            "constructionStatusId": 0
+          },
+          "buildingSize": "<string>",
+          "buildingSizeLabel": "<string>",
+          "landSize": "<string>",
+          "landSizeLabel": "<string>",
+          "yearBuilt": "<string>",
+          "yearBuiltLabel": "<string>",
+          "availableSize": "<string>",
+          "availableSizeLabel": "<string>",
+          "contigSize": "<string>",
+          "contigSizeLabel": "<string>",
+          "primaryRentData": "<string>",
+          "primaryRentService": "<string>",
+          "rentLabel": {
+            "primaryRentLabel": "<string>"
+          },
+          "priceAreaLabel": "<string>",
+          "units": "<string>",
+          "unitsLabel": "<string>",
+          "zoning": "<string>",
+          "isForLease": true,
+          "isForSale": false,
+          "market": "<string>",
+          "submarket": "<string>",
+          "id": "<string>"
+        },
+        "building": {
+          "propertyTypeId": 0,
+          "propertyDescription": "<string>",
+          "building": {
+            "buildingArea": "<string>",
+            "typicalFloor": "<string>",
+            "buildingClass": "<string>",
+            "rooms": "<string>",
+            "units": "<string>",
+            "driveIns": "<string>",
+            "railSpots": "<string>",
+            "levelators": "<string>",
+            "hotelBrand": "<string>",
+            "hotelChain": "<string>",
+            "elevators": "<string>",
+            "stories": "<string>",
+            "tenancy": "<string>",
+            "construction": "<string>",
+            "yearBuilt": "<string>",
+            "yearRenovated": "<string>",
+            "constructionBeginDate": "<string>",
+            "propertyMix": [
+              {
+                "name": "<string>",
+                "area": "<string>",
+                "percentage": "<string>"
+              },
+              {
+                "name": "<string>",
+                "area": "<string>",
+                "percentage": "<string>"
+              }
+            ],
+            "affordableUnits": "<string>",
+            "buildings": "<string>",
+            "marketSegment": "<string>",
+            "apartmentRentType": "<string>",
+            "affordableRentSubtype": "<string>",
+            "unitsPerLargeLandAreaUnits": "<string>",
+            "numberOfBeds": "<string>",
+            "location": "<string>",
+            "retailLocation": "<string>",
+            "breeamRating": "<string>"
+          },
+          "land": [],
+          "expenses": {
+            "operatingExpenses": "<string>",
+            "taxes": "<string>",
+            "totalExpenses": "<string>"
+          },
+          "walkScore": {
+            "value": 0,
+            "tier": 0,
+            "description": "<string>"
+          },
+          "transitScore": {
+            "value": 0,
+            "tier": 0,
+            "description": "<string>"
+          },
+          "carScore": {
+            "value": 0,
+            "tier": 0,
+            "description": "<string>"
+          },
+          "bikeScore": {
+            "value": 0,
+            "tier": 0,
+            "description": "<string>"
+          },
+          "institutionName": "<string>",
+          "propertySubtype": "<string>",
+          "propertyType": "<string>",
+          "countryCode": "<string>",
+          "constructionEvents": [
+            {
+              "eventType": "<string>",
+              "eventDate": "<string>"
+            },
+            {
+              "eventType": "<string>",
+              "eventDate": "<string>"
+            }
+          ]
+        },
+        "unit_mix": {
+          "propertyId": 0,
+          "summaryItems": [
+            {
+              "askingRentPerUnit": "<string>",
+              "askingRentPerArea": "<string>",
+              "averageArea": "<string>",
+              "averageAskingRentPerOccupantBed": "<string>",
+              "bedroom": "<string>",
+              "concessions": "<string>",
+              "isTotal": false,
+              "unitMixUnits": "<string>",
+              "unitMixBeds": "<string>"
+            },
+            {
+              "askingRentPerUnit": "<string>",
+              "askingRentPerArea": "<string>",
+              "averageArea": "<string>",
+              "averageAskingRentPerOccupantBed": "<string>",
+              "bedroom": "<string>",
+              "concessions": "<string>",
+              "isTotal": false,
+              "unitMixUnits": "<string>",
+              "unitMixBeds": "<string>"
+            }
+          ],
+          "updatedDate": "<string>",
+          "areaUnit": "<string>"
+        },
+        "land": {
+          "grossArea": "<string>",
+          "buildingFar": "<string>",
+          "secondaryGrossArea": "<string>",
+          "dimensions": "<string>",
+          "zoning": "<string>",
+          "countryCode": "<string>",
+          "propertyType": 0,
+          "areaUnit": "<string>",
+          "secondaryAreaUnit": "<string>"
+        }
+      }
+    },
+    {
+      "tool": "costar_get_property_changes",
+      "input": {
+        "property_id": 10105615,
+        "page_size": 20,
+        "page_number": 1
+      },
+      "output": {
+        "status": "<string>",
+        "changes": [
+          {
+            "PropertyId": 0,
+            "AvailableSF": "<string>",
+            "BuildingAddress": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "ChangeDate": "<string>",
+            "ChangeType": "<string>",
+            "City": "<string>",
+            "Market": "<string>",
+            "NewLeasingCompany": {
+              "type": 0
+            },
+            "NewPMCompany": {
+              "type": 0
+            },
+            "NewRate": "<string>",
+            "NewStatus": "<string>",
+            "NewValue": "<string>",
+            "PercentChange": "<string>",
+            "PreviousLeasingCompany": {
+              "type": 0
+            },
+            "PreviousPMCompany": {
+              "type": 0
+            },
+            "PreviousRate": "<string>",
+            "PreviousRBA": "<string>",
+            "PreviousStatus": "<string>",
+            "PreviousValue": "<string>",
+            "PropertyType": "<string>",
+            "RemovalDate": "<string>",
+            "RentalRate": "<string>",
+            "SFAdded": "<string>",
+            "SFChange": "<string>",
+            "SFRemoved": "<string>",
+            "SpaceType": "<string>",
+            "SpaceUse": "<string>",
+            "StarRating": "<string>",
+            "Submarket": "<string>",
+            "BuildingClass": "<string>",
+            "Term": "<string>",
+            "PostalCode": "<string>",
+            "NewRBA": "<string>",
+            "TotalRooms": "<string>",
+            "Brand": "<string>",
+            "TrueOwner": "<string>",
+            "HotelOperator": "<string>",
+            "ParentCompany": "<string>",
+            "OperationType": "<string>",
+            "RenovationStatus": "<string>",
+            "OperationalStatus": "<string>",
+            "HotelOpenDate": "<string>"
+          },
+          {
+            "PropertyId": 0,
+            "Agent": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "AvailableSF": "<string>",
+            "BuildingAddress": "<string>",
+            "BuildingAreaTotal": "<string>",
+            "ChangeDate": "<string>",
+            "ChangeType": "<string>",
+            "City": "<string>",
+            "Floor": "<string>",
+            "LeasingCompany": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "Market": "<string>",
+            "NewLeasingCompany": {
+              "type": 0
+            },
+            "NewPMCompany": {
+              "type": 0
+            },
+            "NewRate": "<string>",
+            "NewStatus": "<string>",
+            "NewValue": "<string>",
+            "Occupancy": "<string>",
+            "PreviousLeasingCompany": {
+              "type": 0
+            },
+            "PreviousPMCompany": {
+              "type": 0
+            },
+            "PreviousRate": "<string>",
+            "PreviousRBA": "<string>",
+            "PreviousStatus": "<string>",
+            "PreviousValue": "<string>",
+            "PropertyType": "<string>",
+            "RemovalDate": "<string>",
+            "RentalRate": "<string>",
+            "SFAdded": "<string>",
+            "SFChange": "<string>",
+            "SFRemoved": "<string>",
+            "SpaceType": "<string>",
+            "SpaceUse": "<string>",
+            "StarRating": "<string>",
+            "Submarket": "<string>",
+            "BuildingClass": "<string>",
+            "Term": "<string>",
+            "PostalCode": "<string>",
+            "Phone": "<string>",
+            "NewRBA": "<string>",
+            "TotalRooms": "<string>",
+            "Brand": "<string>",
+            "TrueOwner": "<string>",
+            "HotelOperator": "<string>",
+            "ParentCompany": "<string>",
+            "OperationType": "<string>",
+            "RenovationStatus": "<string>",
+            "OperationalStatus": "<string>",
+            "HotelOpenDate": "<string>"
+          }
+        ],
+        "total_count": 0,
+        "change_keys": [
+          "<string>",
+          "<string>"
+        ]
+      }
+    },
+    {
+      "tool": "costar_search_property_owners",
+      "input": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "page_size": 100,
+        "page_number": 1,
+        "owner_super_type": 0,
+        "sort_field": "NumUnits",
+        "sort_order": 1,
+        "product_mode": 11
+      },
+      "output": {
+        "property_owners_count": 0,
+        "property_count": 0,
+        "max_property_owner_page_count": 0,
+        "formatted_property_owners": [
+          {
+            "LocationId": 0,
+            "CompanyName": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "Type": "<string>",
+            "SubType": "<string>",
+            "City": "<string>",
+            "StateCode": "<string>",
+            "TotalBuildingSf": "<string>",
+            "TotalLandAc": "<string>",
+            "TotalUnits": "<string>",
+            "NumOfProperties": "<string>",
+            "SfAvailable": "<string>",
+            "PercentLeased": false,
+            "MultifamilyVacantPercent": "<string>",
+            "PropertiesOwned": "<string>",
+            "PortfolioSf": "<string>",
+            "PortfolioUnits": "<string>",
+            "EstimatedPortfolioSf": 0,
+            "Website": "<string>",
+            "Phone": "<string>",
+            "CompanyAddress": "<string>",
+            "ZipCode": "<string>"
+          },
+          {
+            "LocationId": 0,
+            "CompanyName": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "Type": "<string>",
+            "SubType": "<string>",
+            "City": "<string>",
+            "StateCode": "<string>",
+            "TotalBuildingSf": "<string>",
+            "TotalLandAc": "<string>",
+            "TotalUnits": "<string>",
+            "NumOfProperties": "<string>",
+            "PercentLeased": false,
+            "PropertiesOwned": "<string>",
+            "PortfolioSf": "<string>",
+            "PortfolioUnits": "<string>",
+            "EstimatedPortfolioSf": 0,
+            "Website": "<string>",
+            "Phone": "<string>",
+            "CompanyAddress": "<string>",
+            "ZipCode": "<string>"
+          }
+        ],
+        "property_owner_data": [
+          {
+            "propertyOwnerId": 0,
+            "totalBuildingSf": 0,
+            "totalLandSf": 0,
+            "vacantPercent": 0,
+            "numOfUnits": 0,
+            "numOfProperties": 0,
+            "sfAvailable": 0
+          },
+          {
+            "propertyOwnerId": 0,
+            "totalBuildingSf": 0,
+            "totalLandSf": 0,
+            "numOfUnits": 0,
+            "numOfProperties": 0
+          }
+        ],
+        "result_id": "<string>",
+        "status": "<string>",
+        "is_mf_owner_included": true,
+        "location_ids": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tool": "costar_search_sale_comps",
+      "input": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Sale": {
+            "SaleComp": {
+              "ReturnPortfoliosAsIndividuals": true,
+              "ExcludeNonArmsLength": true,
+              "SaleStatuses": [
+                5,
+                4,
+                3,
+                2
+              ],
+              "SoldDate": {
+                "Minimum": "2024-12-25T15:00:00.000Z"
+              }
+            }
+          },
+          "ListingType": 0
+        },
+        "page_size": 100,
+        "page_number": 1,
+        "include_counts": true
+      },
+      "output": {
+        "placards": [
+          {
+            "PropertyAddressLineOne": "<string>",
+            "PropertyAddressLineTwo": "<string>",
+            "PropertyTypeDetail": "<string>",
+            "SaleCompBasicInfo": "<string>",
+            "SaleCompAdditionalInfo": "<string>",
+            "IsPortfolio": false,
+            "PortfolioName": "<string>",
+            "PortfolioPropertySummary": "<string>",
+            "PortfolioAreaSummary": "<string>",
+            "SaleCompSupplementalInfo": "<string>",
+            "PricePerArea": "<string>",
+            "SaleCompsBookletHeader": "<string>",
+            "index": 0,
+            "id": 0,
+            "Photo": {
+              "url": "<string>"
+            },
+            "PropertyId": 0,
+            "IsPowerListing": false,
+            "viewMode": "<string>",
+            "searchMode": "<string>",
+            "isExcluded": false,
+            "SaleCompKeyId": 0,
+            "BuildingRating": 0,
+            "photoCount": 0,
+            "CompEntityId": 0,
+            "IsAllCondos": false,
+            "PropertyType": 0,
+            "IsAllProperties": true
+          },
+          {
+            "PropertyAddressLineOne": "<string>",
+            "PropertyAddressLineTwo": "<string>",
+            "PropertyTypeDetail": "<string>",
+            "SaleCompBasicInfo": "<string>",
+            "SaleCompAdditionalInfo": "<string>",
+            "IsPortfolio": false,
+            "PortfolioName": "<string>",
+            "PortfolioPropertySummary": "<string>",
+            "PortfolioAreaSummary": "<string>",
+            "SaleCompSupplementalInfo": "<string>",
+            "PricePerArea": "<string>",
+            "SaleCompsBookletHeader": "<string>",
+            "index": 0,
+            "id": 0,
+            "Photo": {
+              "url": "<string>"
+            },
+            "PropertyId": 0,
+            "IsPowerListing": false,
+            "viewMode": "<string>",
+            "searchMode": "<string>",
+            "isExcluded": false,
+            "SaleCompKeyId": 0,
+            "photoCount": 0,
+            "CompEntityId": 0,
+            "IsAllCondos": false,
+            "PropertyType": 0,
+            "IsAllProperties": true
+          }
+        ],
+        "pins": [
+          {
+            "i": 0,
+            "cc": [
+              "<string>"
+            ],
+            "pt": 0,
+            "c": [
+              0,
+              0
+            ],
+            "pbb": null
+          },
+          {
+            "i": 0,
+            "cc": [
+              "<string>"
+            ],
+            "pt": 0,
+            "c": [
+              0,
+              0
+            ],
+            "pbb": null
+          }
+        ],
+        "counts": {
+          "EntityCount": 0,
+          "PropertyCount": 0
+        },
+        "search_result": {
+          "Pins": [
+            {
+              "i": 0,
+              "cc": [
+                "<string>"
+              ],
+              "pt": 0,
+              "c": [
+                0,
+                0
+              ],
+              "pbb": null
+            },
+            {
+              "i": 0,
+              "cc": [
+                "<string>"
+              ],
+              "pt": 0,
+              "c": [
+                0,
+                0
+              ],
+              "pbb": null
+            }
+          ],
+          "resultGuid": "<string>",
+          "countriesInSearch": [
+            "<string>"
+          ],
+          "hasMultiCountryResults": false,
+          "numOfRegistersOfScotland": 0
+        },
+        "pagination": {
+          "page_size": 100,
+          "page_number": 1,
+          "returned": 2,
+          "pins_returned": 2,
+          "pins_capped": false
+        }
+      }
+    },
+    {
+      "tool": "costar_get_sale_comps_by_key_ids",
+      "input": {
+        "ids": [
+          100655841,
+          100655851
+        ]
+      },
+      "output": {
+        "sale_comps": [
+          {
+            "Id": 0,
+            "SaleCompKeyId": 0,
+            "legacyEntityIdFallback": 0,
+            "BuildingAddress": "<string>",
+            "City": "<string>",
+            "StateCode": "<string>",
+            "SaleStatus": "<string>",
+            "PropertyType": "<string>",
+            "StarRating": 0,
+            "PriceComment": "<string>",
+            "BuildingAreaSF": "<string>",
+            "PricePerBuildingAreaSF": "<string>",
+            "PricePerBuildingAreaSFMin": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerBuildingAreaSFMax": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "SalePrice": "<string>",
+            "AskingPriceMin": {
+              "currency": "<string>"
+            },
+            "AskingPriceMax": {
+              "currency": "<string>"
+            },
+            "SaleDate": "<string>",
+            "Name": "<string>",
+            "LandAreaAC": "<string>",
+            "LandAreaSF": "<string>",
+            "PricePerLandAreaAC": "<string>",
+            "PricePerLandAreaACMin": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaACMax": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaSF": "<string>",
+            "PricePerLandAreaSFMin": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaSFMax": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "Units": "<string>",
+            "PricePerUnitMin": {
+              "currency": "<string>"
+            },
+            "PricePerUnitMax": {
+              "currency": "<string>"
+            },
+            "SaleType": "<string>",
+            "TrueBuyer": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "BuyerType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "BuyerSecondaryType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "BuyerOrigin": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "TransactionType": "<string>",
+            "BuyerBroker": [],
+            "TrueSeller": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "SellerType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "SellerSecondaryType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "SellerOrigin": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "ListingBroker": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              },
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "Stories": "<string>",
+            "YearBuiltRenovated": "<string>",
+            "Built": 0,
+            "Class": "<string>",
+            "Submarket": "<string>",
+            "Market": "<string>",
+            "LocationType": [
+              "<string>"
+            ],
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "SecondaryType": "<string>",
+            "FipsCode": "<string>",
+            "ResearchStatus": "<string>",
+            "LastUpdate": "<string>",
+            "PublicationDate": "<string>",
+            "MapCode": "<string>",
+            "CompIdDisplay": 0,
+            "CompEntityId": 0,
+            "ParcelNumber1": "<string>",
+            "ParcelNumber2": "<string>",
+            "PercentLeased": "<string>",
+            "RecordedBuyer": {
+              "name": "<string>",
+              "type": 0
+            },
+            "RecordedSeller": {
+              "name": "<string>",
+              "type": 0
+            },
+            "DriveIns": "<string>",
+            "GRM": "<string>",
+            "Rooms": "<string>",
+            "PricePerRoomMin": {
+              "currency": "<string>"
+            },
+            "PricePerRoomMax": {
+              "currency": "<string>"
+            },
+            "HoldTime": "<string>",
+            "Beds": "<string>",
+            "HotelLocationType": "<string>",
+            "Scale": "<string>",
+            "ElectricUtility": "<string>",
+            "AverageRentalRateMinKW": {
+              "currency": "<string>"
+            },
+            "AverageRentalRateMaxKW": {
+              "currency": "<string>"
+            },
+            "PriPropertyId": 0
+          },
+          {
+            "Id": 0,
+            "SaleCompKeyId": 0,
+            "legacyEntityIdFallback": 0,
+            "BuildingAddress": "<string>",
+            "City": "<string>",
+            "StateCode": "<string>",
+            "SaleStatus": "<string>",
+            "PropertyType": "<string>",
+            "PriceComment": "<string>",
+            "PricePerBuildingAreaSFMin": {
+              "currency": "<string>"
+            },
+            "PricePerBuildingAreaSFMax": {
+              "currency": "<string>"
+            },
+            "SalePrice": "<string>",
+            "AskingPriceMin": {
+              "currency": "<string>"
+            },
+            "AskingPriceMax": {
+              "currency": "<string>"
+            },
+            "SaleDate": "<string>",
+            "Name": "<string>",
+            "LandAreaAC": "<string>",
+            "LandAreaSF": "<string>",
+            "PricePerLandAreaAC": "<string>",
+            "PricePerLandAreaACMin": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaACMax": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaSF": "<string>",
+            "PricePerLandAreaSFMin": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "PricePerLandAreaSFMax": {
+              "amount": 0,
+              "currency": "<string>"
+            },
+            "Units": "<string>",
+            "PricePerUnitMin": {
+              "currency": "<string>"
+            },
+            "PricePerUnitMax": {
+              "currency": "<string>"
+            },
+            "SaleType": "<string>",
+            "TrueBuyer": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "BuyerType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "BuyerSecondaryType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "BuyerOrigin": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "TransactionType": "<string>",
+            "BuyerBroker": [],
+            "TrueSeller": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "SellerType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "SellerSecondaryType": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "SellerOrigin": {
+              "values": [
+                "<string>"
+              ],
+              "prefix": "<string>"
+            },
+            "ListingBroker": [
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              },
+              {
+                "id": 0,
+                "key": "<string>",
+                "name": "<string>",
+                "type": 0
+              }
+            ],
+            "Stories": "<string>",
+            "Submarket": "<string>",
+            "Market": "<string>",
+            "LocationType": [
+              "<string>"
+            ],
+            "PostalCode": "<string>",
+            "County": "<string>",
+            "CountryName": "<string>",
+            "Continent": "<string>",
+            "Subcontinent": "<string>",
+            "SecondaryType": "<string>",
+            "FipsCode": "<string>",
+            "ResearchStatus": "<string>",
+            "LastUpdate": "<string>",
+            "PublicationDate": "<string>",
+            "MapCode": "<string>",
+            "CompIdDisplay": 0,
+            "CompEntityId": 0,
+            "ParcelNumber1": "<string>",
+            "ParcelNumber2": "<string>",
+            "PercentLeased": "<string>",
+            "RecordedBuyer": {
+              "name": "<string>",
+              "type": 0
+            },
+            "RecordedSeller": {
+              "name": "<string>",
+              "type": 0
+            },
+            "DriveIns": "<string>",
+            "GRM": "<string>",
+            "Rooms": "<string>",
+            "PricePerRoomMin": {
+              "currency": "<string>"
+            },
+            "PricePerRoomMax": {
+              "currency": "<string>"
+            },
+            "HoldTime": "<string>",
+            "Beds": "<string>",
+            "HotelLocationType": "<string>",
+            "Scale": "<string>",
+            "AverageRentalRateMinKW": {
+              "currency": "<string>"
+            },
+            "AverageRentalRateMaxKW": {
+              "currency": "<string>"
+            },
+            "PriPropertyId": 0
+          }
+        ],
+        "result_id": "<string>"
+      }
+    },
+    {
+      "tool": "costar_search_sale_comp_companies",
+      "input": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Sale": {
+            "SaleComp": {
+              "ReturnPortfoliosAsIndividuals": true,
+              "ExcludeNonArmsLength": true,
+              "SaleStatuses": [
+                5,
+                4,
+                3,
+                2
+              ],
+              "SoldDate": {
+                "Minimum": "2024-12-25T15:00:00.000Z"
+              }
+            }
+          },
+          "ListingType": 0
+        },
+        "association_type": 1,
+        "page_size": 100,
+        "page_number": 1,
+        "sort_field": "SaleValue",
+        "sort_order": 1
+      },
+      "output": {
+        "companies": [
+          {
+            "Id": 0,
+            "CompanyName": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "CompanyAddress": "<string>",
+            "NoOfSalesInSearch": "<string>",
+            "SaleValueInSearch": "<string>",
+            "BuyerBrokerRecentSaleCount": "<string>",
+            "BuyerBrokerRecentSaleValue": "<string>",
+            "ListingBrokerRecentSaleCount": "<string>",
+            "ListingBrokerRecentSaleValue": "<string>",
+            "PropertiesOwned": "<string>",
+            "SFOwned": "<string>",
+            "PrimaryPractice": "<string>",
+            "Type": "<string>",
+            "OwnerType": "<string>",
+            "Website": "<string>",
+            "Phone": "<string>",
+            "City": "<string>",
+            "State": "<string>",
+            "Zip": "<string>"
+          },
+          {
+            "Id": 0,
+            "CompanyName": {
+              "id": 0,
+              "key": "<string>",
+              "name": "<string>",
+              "type": 0
+            },
+            "CompanyAddress": "<string>",
+            "NoOfSalesInSearch": "<string>",
+            "SaleValueInSearch": "<string>",
+            "BuyerBrokerRecentSaleCount": "<string>",
+            "ListingBrokerRecentSaleCount": "<string>",
+            "PropertiesOwned": "<string>",
+            "SFOwned": "<string>",
+            "PrimaryPractice": "<string>",
+            "Type": "<string>",
+            "OwnerType": "<string>",
+            "Website": "<string>",
+            "Phone": "<string>",
+            "City": "<string>",
+            "State": "<string>",
+            "Zip": "<string>"
+          }
+        ],
+        "company_pins": [
+          {
+            "i": 0,
+            "c": 0,
+            "v": 0,
+            "m": 0
+          },
+          {
+            "i": 0,
+            "c": 0,
+            "v": 0,
+            "m": 0
+          }
+        ],
+        "result_id": "<string>"
+      }
+    },
+    {
+      "tool": "costar_get_property_market_context",
+      "input": {
+        "property_id": 10105615
+      },
+      "output": {
+        "property_id": 10105615,
+        "market_conditions": {
+          "isValidNonMultifamily": false,
+          "isMultifamily": true,
+          "vacancyRate": {
+            "market": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            },
+            "submarketStar": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            }
+          },
+          "askingRent": {
+            "market": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            },
+            "submarketStar": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            }
+          },
+          "concessions": {
+            "market": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            },
+            "submarketStar": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            }
+          },
+          "underConstructionUnits": {
+            "market": {
+              "value": "<string>",
+              "yearOverYearChange": "<string>",
+              "yearOverYearChangeDirection": 0
+            }
+          },
+          "submarketSalesActivity": {
+            "twelveMonthSalesVolume2": {
+              "prevValue": "<string>",
+              "currValue": "<string>",
+              "isTwelveMonthAveragePrice2Field": false
+            },
+            "twelveMonthAveragePrice2": {
+              "prevValue": "<string>",
+              "currValue": "<string>",
+              "isTwelveMonthAveragePrice2Field": true
+            }
+          },
+          "starRating": "<string>"
+        },
+        "demographics": {
+          "range": {
+            "populationGrowth": "<string>",
+            "householdGrowth": "<string>"
+          },
+          "items": [
+            {
+              "data": {
+                "population": "<string>",
+                "populationGrowth": {
+                  "value": "<string>",
+                  "indicator": "<string>"
+                },
+                "averageAge": "<string>",
+                "daytimeEmployees": "<string>",
+                "households": "<string>",
+                "householdGrowth": {
+                  "value": "<string>",
+                  "indicator": "<string>"
+                },
+                "medianHHIncome": "<string>"
+              },
+              "radius": "<string>"
+            },
+            {
+              "data": {
+                "population": "<string>",
+                "populationGrowth": {
+                  "value": "<string>",
+                  "indicator": "<string>"
+                },
+                "averageAge": "<string>",
+                "daytimeEmployees": "<string>",
+                "households": "<string>",
+                "householdGrowth": {
+                  "value": "<string>",
+                  "indicator": "<string>"
+                },
+                "medianHHIncome": "<string>"
+              },
+              "radius": "<string>"
+            }
+          ]
+        },
+        "traffic": {
+          "items": [
+            {
+              "street": "<string>",
+              "crossStreet": "<string>",
+              "crossStreetDirection": "<string>",
+              "trafficVol": "<string>",
+              "year": "<string>",
+              "distance": "<string>",
+              "provider": null
+            },
+            {
+              "street": "<string>",
+              "crossStreet": "<string>",
+              "crossStreetDirection": "<string>",
+              "trafficVol": "<string>",
+              "year": "<string>",
+              "distance": "<string>",
+              "provider": null
+            }
+          ]
+        },
+        "transit": {
+          "airports": [
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              }
+            },
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              }
+            }
+          ],
+          "seaports": [
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              }
+            }
+          ],
+          "railTerminals": [
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              }
+            }
+          ],
+          "subways": [
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              },
+              "walkTime": {
+                "value": "<string>"
+              }
+            },
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              },
+              "walkTime": {
+                "value": "<string>"
+              }
+            }
+          ],
+          "commuterRail": [
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              },
+              "walkTime": {
+                "value": "<string>"
+              }
+            },
+            {
+              "name": "<string>",
+              "transitType": 0,
+              "distance": {
+                "value": "<string>"
+              },
+              "driveTime": {
+                "value": "<string>"
+              },
+              "walkTime": {
+                "value": "<string>"
+              }
+            }
+          ]
+        },
+        "assessment": {
+          "assessedTotalValue": "<string>",
+          "assessedImprovedValue": "<string>",
+          "assessedLandValue": "<string>",
+          "assessedYear": "<string>",
+          "parcels": "<string>"
+        }
+      }
+    },
+    {
+      "tool": "costar_get_geo_hierarchy",
+      "input": {
+        "product_id": 1
+      },
+      "output": {
+        "continents": [
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            }
+          },
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            }
+          }
+        ],
+        "countries": [
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            },
+            "Elements": {
+              "CountryCode": "<string>",
+              "ContinentId": "<string>",
+              "SubcontinentId": "<string>"
+            },
+            "twoCharCountryCode": "<string>",
+            "threeCharCountryCode": "<string>"
+          },
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            },
+            "Elements": {
+              "CountryCode": "<string>",
+              "ContinentId": "<string>",
+              "SubcontinentId": "<string>"
+            },
+            "twoCharCountryCode": "<string>",
+            "threeCharCountryCode": "<string>"
+          }
+        ],
+        "subcontinents": [
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "Elements": {
+              "ContinentId": "<string>"
+            },
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            }
+          },
+          {
+            "Id": 0,
+            "Name": "<string>",
+            "Elements": {
+              "ContinentId": "<string>"
+            },
+            "BoundingBox": {
+              "UpperLeft": {
+                "Latitude": 0,
+                "Longitude": 0
+              },
+              "LowerRight": {
+                "Latitude": 0,
+                "Longitude": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

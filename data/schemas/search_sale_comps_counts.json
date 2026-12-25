@@ -1,0 +1,124 @@
+{
+  "name": "search_sale_comps_counts",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/sale-comps/counts",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "BoundingBox": {
+            "type": "object",
+            "properties": {
+              "UpperLeft": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              },
+              "LowerRight": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              }
+            },
+            "required": [
+              "LowerRight",
+              "UpperLeft"
+            ]
+          },
+          "Sale": {
+            "type": "object",
+            "properties": {
+              "SaleComp": {
+                "type": "object",
+                "properties": {
+                  "ReturnPortfoliosAsIndividuals": {
+                    "type": "boolean"
+                  },
+                  "ExcludeNonArmsLength": {
+                    "type": "boolean"
+                  },
+                  "SaleStatuses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "SoldDate": {
+                    "type": "object",
+                    "properties": {
+                      "Minimum": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Minimum"
+                    ]
+                  }
+                },
+                "required": [
+                  "ExcludeNonArmsLength",
+                  "ReturnPortfoliosAsIndividuals",
+                  "SaleStatuses",
+                  "SoldDate"
+                ]
+              }
+            },
+            "required": [
+              "SaleComp"
+            ]
+          },
+          "ListingType": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "BoundingBox",
+          "ListingType",
+          "Sale"
+        ]
+      }
+    },
+    "required": [
+      "criteria"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "EntityCount": {
+        "type": "integer"
+      },
+      "PropertyCount": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "EntityCount",
+      "PropertyCount"
+    ]
+  },
+  "source": "V2"
+}

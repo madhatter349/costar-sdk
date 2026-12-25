@@ -1,0 +1,2701 @@
+{
+  "note": "Subrequests extracted from POST /home/api/v1/__batch__; values omitted.",
+  "batches_observed": 11,
+  "subrequests_observed": 43,
+  "unmatched_subresponses": 0,
+  "endpoints": [
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/amenities",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "propertyType": 3,
+        "amenities": 3,
+        "unitAmenities": 3,
+        "roomAmenities": 3
+      },
+      "response_fields": [
+        {
+          "field": "amenities[]",
+          "types": [
+            "array",
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyType",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "roomAmenities[]",
+          "types": [
+            "array"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "unitAmenities[]",
+          "types": [
+            "array",
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/building-notes",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "note": 1
+      },
+      "response_fields": [
+        {
+          "field": "note",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/documents",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {},
+      "response_fields": [
+        {
+          "field": "[].entityName",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "[].entityType",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "[].items[].extension",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "[].items[].name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "[].items[].url",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/for-lease",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "smallestAvailableArea": 3,
+        "maxContiguousArea": 3,
+        "numberOfSpaces": 3,
+        "spaceUseSummaries": 3,
+        "rentRange": 3,
+        "isRentRangeEstimated": 3,
+        "totalAvailableArea": 3,
+        "countryCode": 3,
+        "vacantArea": 3,
+        "serviceType": 2
+      },
+      "response_fields": [
+        {
+          "field": "countryCode",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "isRentRangeEstimated",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "maxContiguousArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "numberOfSpaces",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "rentRange",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "serviceType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "smallestAvailableArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaceUseSummaries[].availableArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaceUseSummaries[].spaceUseLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "totalAvailableArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "vacantArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/for-lease-highlights",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "header": 3,
+        "highlights": 3,
+        "propertyId": 3
+      },
+      "response_fields": [
+        {
+          "field": "header",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "highlights[]",
+          "types": [
+            "array",
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/location",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "deliveryAddress": 3,
+        "postalCode": 3,
+        "submarket": 3,
+        "cluster": 3,
+        "locationType": 3,
+        "county": 3,
+        "state": 3,
+        "city": 3,
+        "subDivision": 3,
+        "market": 3,
+        "cbsa": 3,
+        "dma": 3,
+        "country": 3,
+        "countryCode": 3,
+        "buildingName": 2,
+        "secondaryDeliveryAddress": 1
+      },
+      "response_fields": [
+        {
+          "field": "buildingName",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "cbsa",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "city",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "cluster",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "country",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "countryCode",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "county",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "deliveryAddress",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "dma",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "locationType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "market",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "postalCode",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "secondaryDeliveryAddress",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "state",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "subDivision",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "submarket",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/properties/:id/owners",
+      "requests": 3,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "architect": 3,
+        "trueOwner": 3
+      },
+      "response_fields": [
+        {
+          "field": "architect[]",
+          "types": [
+            "array"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].address[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].availableInProfessionalDirectory",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].companyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].companyKey",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].logoImage",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].phoneNumbers[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].website.hostName",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "architect[].website.uri",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].address[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].availableInProfessionalDirectory",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].bio",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].companyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].companyKey",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].dateAssumedRole",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].logoImage",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].phoneNumbers[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].website.hostName",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner[].website.uri",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/sale-comps/nearby-comparables",
+      "requests": 2,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "header": 2,
+        "noSaleComparables": 2,
+        "noSaleComparablesLabel": 2,
+        "headerRow": 1,
+        "items": 1,
+        "hasName": 1,
+        "hasCapRate": 1,
+        "allHospitality": 1,
+        "compKeysIds": 1,
+        "compIds": 1,
+        "compEntityIds": 1,
+        "criteriaModal": 1
+      },
+      "response_fields": [
+        {
+          "field": "allHospitality",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "compEntityIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "compIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "compKeysIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.buildingStatus.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.buildingStatus.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.condoType",
+          "types": [
+            "null"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.excludeAll.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.excludeAll.value[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.itemClass.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.itemClass.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.propertySize.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.propertySize.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.propertyType.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.propertyType.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.radius.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.radius.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.saleDate.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.saleDate.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.stars.label",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.items.stars.value",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.lineOneInfoText",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.showCriteriaLinkLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "criteriaModal.title",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "hasCapRate",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "hasName",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "header",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.address",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.beds",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.brand",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.capRate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.distance",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.itemClass",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landAreaPrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landAreaSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landPricePrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landPriceSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.percentLeased",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.pricePerItem",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.rating",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.saleDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.salePrice",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.size",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.sizeWithUnit",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.submarket",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.type",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.unitsOrRooms",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.university",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.year",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].address",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].addressRaw",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].beds",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].bedsRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].capRate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].capRateRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].compKeyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].currency",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].distance",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].distanceRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].itemClass",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landAreaPrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landAreaPrimaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landAreaSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landAreaSecondaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPricePrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPricePrimaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPriceSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPriceSecondaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].percentLeased",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].percentLeasedRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].pricePerItem",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].pricePerItemRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].rating",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].saleDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].saleDateRaw",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].salePrice",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].salePriceRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].size",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].sizeRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].submarket",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].type",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].unitsOrRooms",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].unitsOrRoomsRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].university",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].year",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].yearRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "noSaleComparables",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "noSaleComparablesLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /home/api/v1/sale-comps/prior-sales",
+      "requests": 2,
+      "request_top_level_keys": {},
+      "response_top_level_keys": {
+        "header": 2,
+        "noPriorSales": 2,
+        "hasNonArmsLength": 2,
+        "noPriorSalesLabel": 2,
+        "nonArmsLengthLabel": 2,
+        "headerRow": 2,
+        "items": 2,
+        "hasCapRate": 2,
+        "allHospitality": 2,
+        "allMultifamily": 2,
+        "allStudent": 2,
+        "allLand": 2,
+        "compKeysIds": 2,
+        "compIds": 2,
+        "compEntityIds": 2
+      },
+      "response_fields": [
+        {
+          "field": "allHospitality",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "allLand",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "allMultifamily",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "allStudent",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "compEntityIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "compIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "compKeysIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "hasCapRate",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "hasNonArmsLength",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "header",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.buyer",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.capRate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landPricePrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.landPriceSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.perItem",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.price",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.pricePerItem",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.saleDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.saleType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.seller",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.size",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "headerRow.unitsOrRooms",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].buyer",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].capRate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].capRateRaw",
+          "types": [
+            "integer",
+            "number"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].compKeyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].currency",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPricePrimary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPricePrimaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPriceSecondary",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].landPriceSecondaryRaw",
+          "types": [
+            "number"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].price",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].priceDetail",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].pricePerItem",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].pricePerItemRaw",
+          "types": [
+            "integer",
+            "number"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].priceRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].saleDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].saleDateRaw",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].saleType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].seller",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].size",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].sizeRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].unitsOrRooms",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "items[].unitsOrRoomsRaw",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "noPriorSales",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "noPriorSalesLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        },
+        {
+          "field": "nonArmsLengthLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 2
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/building",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3
+      },
+      "response_top_level_keys": {
+        "propertyTypeId": 3,
+        "propertyDescription": 3,
+        "building": 3,
+        "land": 3,
+        "expenses": 3,
+        "walkScore": 3,
+        "transitScore": 3,
+        "carScore": 3,
+        "bikeScore": 3,
+        "institutionName": 3,
+        "propertySubtype": 3,
+        "propertyType": 3,
+        "countryCode": 3,
+        "constructionEvents": 3
+      },
+      "response_fields": [
+        {
+          "field": "bikeScore.description",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "bikeScore.tier",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "bikeScore.value",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.affordableRentSubtype",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.affordableUnits",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.apartmentRentType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.averageUnitSize",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.breeamRating",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.buildingArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.buildingClass",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.buildingHeight",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.buildings",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.construction",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.constructionBeginDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.driveIns",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.elevators",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.hotelBrand",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.hotelChain",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.levelators",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.location",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.marketSegment",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.metering",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.numberOfBeds",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.ownerOccupied",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.parkingDescription.parkingRatio",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.parkingDescription.parkingType[].cost",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.parkingDescription.parkingType[].numSpaces",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.parkingDescription.parkingType[].spaces",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.parkingDescription.parkingType[].type",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.propertyMix[].area",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.propertyMix[].name",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.propertyMix[].percentage",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.railSpots",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.retailLocation",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.rooms",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.sprinklers",
+          "types": [
+            "string"
+          ],
+          "rows_present": 1,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.stories",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.tenancy",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.typicalFloor",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.units",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.unitsPerLargeLandAreaUnits",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.yearBuilt",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "building.yearRenovated",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "carScore.description",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "carScore.tier",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "carScore.value",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "constructionEvents[].eventDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "constructionEvents[].eventType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "countryCode",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "expenses.operatingExpenses",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "expenses.taxes",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "expenses.totalExpenses",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "institutionName",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "land[]",
+          "types": [
+            "array",
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyDescription",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertySubtype",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyTypeId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "transitScore.description",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "transitScore.tier",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "transitScore.value",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "walkScore.description",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "walkScore.tier",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "walkScore.value",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/contacts",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3,
+        "detailContext": 3
+      },
+      "response_top_level_keys": {
+        "trueOwner": 3,
+        "recordedOwner": 3,
+        "hotelOperator": 3,
+        "ownerType": 3,
+        "developer": 3,
+        "propertyManager": 3,
+        "architect": 3,
+        "primaryLeasing": 3,
+        "sublet": 3,
+        "saleBroker": 3,
+        "freeHolder": 3
+      },
+      "response_fields": [
+        {
+          "field": "architect",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "developer",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "freeHolder",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "hotelOperator",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "ownerType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "primaryLeasing[]",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyManager",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "recordedOwner",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "saleBroker",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "sublet[]",
+          "types": [
+            "array",
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "trueOwner",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/for-sale-highlights",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3
+      },
+      "response_top_level_keys": {
+        "header": 3,
+        "highlights": 3,
+        "propertyId": 3
+      },
+      "response_fields": [
+        {
+          "field": "header",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "highlights[]",
+          "types": [
+            "array"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/land",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3,
+        "detailContext": 3
+      },
+      "response_top_level_keys": {
+        "grossArea": 3,
+        "buildingFar": 3,
+        "secondaryGrossArea": 3,
+        "dimensions": 3,
+        "zoning": 2,
+        "countryCode": 3,
+        "propertyType": 3,
+        "areaUnit": 3,
+        "secondaryAreaUnit": 3
+      },
+      "response_fields": [
+        {
+          "field": "areaUnit",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "buildingFar",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "countryCode",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "dimensions",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "grossArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyType",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "secondaryAreaUnit",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "secondaryGrossArea",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "zoning",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/sale",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3,
+        "detailContext": 3
+      },
+      "response_top_level_keys": {
+        "propertyId": 3,
+        "hasForSale": 3,
+        "forSalePropertyCountLabel": 3,
+        "hasComp": 3,
+        "lastSaleComp": 2,
+        "lastCapRate": 2,
+        "lastSaleType": 2,
+        "lastSaleDate": 2,
+        "lastSalePropertyCountLabel": 3
+      },
+      "response_fields": [
+        {
+          "field": "forSalePropertyCountLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "hasComp",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "hasForSale",
+          "types": [
+            "boolean"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "lastCapRate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "lastSaleComp",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "lastSaleDate",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "lastSalePropertyCountLabel",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "lastSaleType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 2,
+          "rows_observed": 3
+        },
+        {
+          "field": "propertyId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /home/api/v1/properties/space",
+      "requests": 3,
+      "request_top_level_keys": {
+        "propertyId": 3,
+        "detailContext": 3
+      },
+      "response_top_level_keys": {
+        "totalSpacesCount": 3,
+        "spaces": 3,
+        "allSpaceForLeaseIds": 3
+      },
+      "response_fields": [
+        {
+          "field": "allSpaceForLeaseIds[]",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].floor",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].rent",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].serviceType",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].sfAvailable",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].spaceForLeaseId",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].spaceUse",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "spaces[].title",
+          "types": [
+            "string"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        },
+        {
+          "field": "totalSpacesCount",
+          "types": [
+            "integer"
+          ],
+          "rows_present": 3,
+          "rows_observed": 3
+        }
+      ]
+    }
+  ]
+}

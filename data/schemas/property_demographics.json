@@ -1,0 +1,147 @@
+{
+  "name": "property_demographics",
+  "endpoint": "POST https://product.costar.com/home/api/v1/properties/demographics",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "range": {
+        "type": "object",
+        "properties": {
+          "populationGrowth": {
+            "type": "string"
+          },
+          "householdGrowth": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "householdGrowth",
+          "populationGrowth"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "population": {
+                  "type": "string"
+                },
+                "populationGrowth": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "indicator": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "indicator",
+                    "value"
+                  ]
+                },
+                "averageAge": {
+                  "type": "string"
+                },
+                "daytimeEmployees": {
+                  "type": "string"
+                },
+                "households": {
+                  "type": "string"
+                },
+                "householdGrowth": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "indicator": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "indicator",
+                    "value"
+                  ]
+                },
+                "medianHHIncome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "averageAge",
+                "daytimeEmployees",
+                "householdGrowth",
+                "households",
+                "medianHHIncome",
+                "population",
+                "populationGrowth"
+              ]
+            },
+            "radius": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "radius"
+          ]
+        }
+      }
+    },
+    "required": [
+      "items",
+      "range"
+    ]
+  },
+  "source": "V1"
+}

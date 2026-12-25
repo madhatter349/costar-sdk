@@ -1,0 +1,73 @@
+{
+  "name": "property_unit_mix",
+  "endpoint": "GET https://product.costar.com/home/api/v1/properties/:id/unit-mix",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "summaryItems": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "askingRentPerUnit": {
+              "type": "string"
+            },
+            "askingRentPerArea": {
+              "type": "string"
+            },
+            "averageArea": {
+              "type": "string"
+            },
+            "averageAskingRentPerOccupantBed": {
+              "type": "string"
+            },
+            "bedroom": {
+              "type": "string"
+            },
+            "concessions": {
+              "type": "string"
+            },
+            "isTotal": {
+              "type": "boolean"
+            },
+            "unitMixUnits": {
+              "type": "string"
+            },
+            "unitMixBeds": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "askingRentPerArea",
+            "askingRentPerUnit",
+            "averageArea",
+            "averageAskingRentPerOccupantBed",
+            "bedroom",
+            "concessions",
+            "isTotal",
+            "unitMixBeds",
+            "unitMixUnits"
+          ]
+        }
+      },
+      "updatedDate": {
+        "type": "string"
+      },
+      "areaUnit": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "areaUnit",
+      "propertyId",
+      "summaryItems",
+      "updatedDate"
+    ]
+  },
+  "source": "V1"
+}

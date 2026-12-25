@@ -1,0 +1,12 @@
+{
+  "numOfActive": 0,
+  "ids": [],
+  "priorLoan": {
+    "originationDate": "<string>",
+    "maturityDate": "<string>",
+    "originationBalance": "<string>",
+    "updatedDate": "<string>",
+    "disposedDate": "<string>",
+    "monthYearDisposedDate": "<string>"
+  }
+}

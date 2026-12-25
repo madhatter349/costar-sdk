@@ -1,0 +1,130 @@
+{
+  "status": "<string>",
+  "changes": [
+    {
+      "PropertyId": 0,
+      "AvailableSF": "<string>",
+      "BuildingAddress": "<string>",
+      "BuildingAreaTotal": "<string>",
+      "ChangeDate": "<string>",
+      "ChangeType": "<string>",
+      "City": "<string>",
+      "Market": "<string>",
+      "NewLeasingCompany": {
+        "type": 0
+      },
+      "NewPMCompany": {
+        "type": 0
+      },
+      "NewRate": "<string>",
+      "NewStatus": "<string>",
+      "NewValue": "<string>",
+      "PercentChange": "<string>",
+      "PreviousLeasingCompany": {
+        "type": 0
+      },
+      "PreviousPMCompany": {
+        "type": 0
+      },
+      "PreviousRate": "<string>",
+      "PreviousRBA": "<string>",
+      "PreviousStatus": "<string>",
+      "PreviousValue": "<string>",
+      "PropertyType": "<string>",
+      "RemovalDate": "<string>",
+      "RentalRate": "<string>",
+      "SFAdded": "<string>",
+      "SFChange": "<string>",
+      "SFRemoved": "<string>",
+      "SpaceType": "<string>",
+      "SpaceUse": "<string>",
+      "StarRating": "<string>",
+      "Submarket": "<string>",
+      "BuildingClass": "<string>",
+      "Term": "<string>",
+      "PostalCode": "<string>",
+      "NewRBA": "<string>",
+      "TotalRooms": "<string>",
+      "Brand": "<string>",
+      "TrueOwner": "<string>",
+      "HotelOperator": "<string>",
+      "ParentCompany": "<string>",
+      "OperationType": "<string>",
+      "RenovationStatus": "<string>",
+      "OperationalStatus": "<string>",
+      "HotelOpenDate": "<string>"
+    },
+    {
+      "PropertyId": 0,
+      "Agent": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "AvailableSF": "<string>",
+      "BuildingAddress": "<string>",
+      "BuildingAreaTotal": "<string>",
+      "ChangeDate": "<string>",
+      "ChangeType": "<string>",
+      "City": "<string>",
+      "Floor": "<string>",
+      "LeasingCompany": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "Market": "<string>",
+      "NewLeasingCompany": {
+        "type": 0
+      },
+      "NewPMCompany": {
+        "type": 0
+      },
+      "NewRate": "<string>",
+      "NewStatus": "<string>",
+      "NewValue": "<string>",
+      "Occupancy": "<string>",
+      "PreviousLeasingCompany": {
+        "type": 0
+      },
+      "PreviousPMCompany": {
+        "type": 0
+      },
+      "PreviousRate": "<string>",
+      "PreviousRBA": "<string>",
+      "PreviousStatus": "<string>",
+      "PreviousValue": "<string>",
+      "PropertyType": "<string>",
+      "RemovalDate": "<string>",
+      "RentalRate": "<string>",
+      "SFAdded": "<string>",
+      "SFChange": "<string>",
+      "SFRemoved": "<string>",
+      "SpaceType": "<string>",
+      "SpaceUse": "<string>",
+      "StarRating": "<string>",
+      "Submarket": "<string>",
+      "BuildingClass": "<string>",
+      "Term": "<string>",
+      "PostalCode": "<string>",
+      "Phone": "<string>",
+      "NewRBA": "<string>",
+      "TotalRooms": "<string>",
+      "Brand": "<string>",
+      "TrueOwner": "<string>",
+      "HotelOperator": "<string>",
+      "ParentCompany": "<string>",
+      "OperationType": "<string>",
+      "RenovationStatus": "<string>",
+      "OperationalStatus": "<string>",
+      "HotelOpenDate": "<string>"
+    }
+  ],
+  "totalCount": 0,
+  "changeKeys": [
+    "<string>",
+    "<string>"
+  ]
+}

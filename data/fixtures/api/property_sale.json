@@ -1,0 +1,11 @@
+{
+  "propertyId": 0,
+  "hasForSale": false,
+  "forSalePropertyCountLabel": "<string>",
+  "hasComp": true,
+  "lastSaleComp": "<string>",
+  "lastCapRate": "<string>",
+  "lastSaleType": "<string>",
+  "lastSaleDate": "<string>",
+  "lastSalePropertyCountLabel": "<string>"
+}

@@ -1,0 +1,141 @@
+{
+  "name": "property_owners",
+  "endpoint": "GET /home/api/v1/properties/:id/owners",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "architect": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "availableInProfessionalDirectory": {
+              "type": "boolean"
+            },
+            "companyId": {
+              "type": "integer"
+            },
+            "companyKey": {
+              "type": "string"
+            },
+            "logoImage": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "phoneNumbers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "website": {
+              "type": "object",
+              "properties": {
+                "hostName": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "hostName",
+                "uri"
+              ]
+            }
+          },
+          "required": [
+            "address",
+            "availableInProfessionalDirectory",
+            "companyId",
+            "companyKey",
+            "logoImage",
+            "name",
+            "phoneNumbers",
+            "website"
+          ]
+        }
+      },
+      "trueOwner": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "availableInProfessionalDirectory": {
+              "type": "boolean"
+            },
+            "companyId": {
+              "type": "integer"
+            },
+            "companyKey": {
+              "type": "string"
+            },
+            "dateAssumedRole": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "phoneNumbers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "bio": {
+              "type": "string"
+            },
+            "logoImage": {
+              "type": "string"
+            },
+            "website": {
+              "type": "object",
+              "properties": {
+                "hostName": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "hostName",
+                "uri"
+              ]
+            }
+          },
+          "required": [
+            "address",
+            "availableInProfessionalDirectory",
+            "companyId",
+            "companyKey",
+            "dateAssumedRole",
+            "name",
+            "phoneNumbers"
+          ]
+        }
+      }
+    },
+    "required": [
+      "architect",
+      "trueOwner"
+    ]
+  },
+  "source": "V1 batch"
+}

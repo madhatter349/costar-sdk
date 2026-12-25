@@ -1,0 +1,1217 @@
+{
+  "source_endpoints": {
+    "POST https://product.costar.com/home/api/v1/search/properties/list": 400,
+    "POST https://product.costar.com/home/api/v1/search/properties/list/by-ids": 100
+  },
+  "rows_observed": 500,
+  "unique_rows": 317,
+  "field_count": 134,
+  "fields": [
+    {
+      "field": "AffordableType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 81,
+      "rows_observed": 500,
+      "presence_pct": 16.2
+    },
+    {
+      "field": "AskingRentPerYear",
+      "types": [
+        "string"
+      ],
+      "rows_present": 123,
+      "rows_observed": 500,
+      "presence_pct": 24.6
+    },
+    {
+      "field": "AvailabilityPercent",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "AvailableSF",
+      "types": [
+        "string"
+      ],
+      "rows_present": 145,
+      "rows_observed": 500,
+      "presence_pct": 29.0
+    },
+    {
+      "field": "AverageAskingPerSqFt",
+      "types": [
+        "string"
+      ],
+      "rows_present": 74,
+      "rows_observed": 500,
+      "presence_pct": 14.8
+    },
+    {
+      "field": "AverageAskingPerUnit",
+      "types": [
+        "string"
+      ],
+      "rows_present": 97,
+      "rows_observed": 500,
+      "presence_pct": 19.4
+    },
+    {
+      "field": "AverageConcession",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "AverageEffectivePerSqFt",
+      "types": [
+        "string"
+      ],
+      "rows_present": 74,
+      "rows_observed": 500,
+      "presence_pct": 14.8
+    },
+    {
+      "field": "AverageEffectivePerUnit",
+      "types": [
+        "string"
+      ],
+      "rows_present": 97,
+      "rows_observed": 500,
+      "presence_pct": 19.4
+    },
+    {
+      "field": "AverageUnitSF",
+      "types": [
+        "string"
+      ],
+      "rows_present": 154,
+      "rows_observed": 500,
+      "presence_pct": 30.8
+    },
+    {
+      "field": "BuildingAddress",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "BuildingAreaTotal",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "BuildingClass",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "BuildingName",
+      "types": [
+        "string"
+      ],
+      "rows_present": 125,
+      "rows_observed": 500,
+      "presence_pct": 25.0
+    },
+    {
+      "field": "BuildingPark",
+      "types": [
+        "string"
+      ],
+      "rows_present": 9,
+      "rows_observed": 500,
+      "presence_pct": 1.8
+    },
+    {
+      "field": "BuildingStatus",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "CapRate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "City",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "CollateralType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 209,
+      "rows_observed": 500,
+      "presence_pct": 41.8
+    },
+    {
+      "field": "Condo",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "ConstructionBeginDate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 63,
+      "rows_observed": 500,
+      "presence_pct": 12.6
+    },
+    {
+      "field": "ConstructionStatus",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "Continent",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "Country",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "CountryName",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "County",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "DaysOnMarket",
+      "types": [
+        "string"
+      ],
+      "rows_present": 27,
+      "rows_observed": 500,
+      "presence_pct": 5.4
+    },
+    {
+      "field": "Docks",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "DriveIns",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "ElectricUtility",
+      "types": [
+        "string"
+      ],
+      "rows_present": 495,
+      "rows_observed": 500,
+      "presence_pct": 99.0
+    },
+    {
+      "field": "FemaMapDate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 483,
+      "rows_observed": 500,
+      "presence_pct": 96.6
+    },
+    {
+      "field": "FemaMapIdentifier",
+      "types": [
+        "string"
+      ],
+      "rows_present": 483,
+      "rows_observed": 500,
+      "presence_pct": 96.6
+    },
+    {
+      "field": "FirmId",
+      "types": [
+        "string"
+      ],
+      "rows_present": 483,
+      "rows_observed": 500,
+      "presence_pct": 96.6
+    },
+    {
+      "field": "FirmPanelNumber",
+      "types": [
+        "string"
+      ],
+      "rows_present": 483,
+      "rows_observed": 500,
+      "presence_pct": 96.6
+    },
+    {
+      "field": "FloodPlainArea",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "FloodRisk",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "FloodZone",
+      "types": [
+        "string"
+      ],
+      "rows_present": 483,
+      "rows_observed": 500,
+      "presence_pct": 96.6
+    },
+    {
+      "field": "Fund",
+      "types": [
+        "string"
+      ],
+      "rows_present": 20,
+      "rows_observed": 500,
+      "presence_pct": 4.0
+    },
+    {
+      "field": "FundKey",
+      "types": [
+        "string"
+      ],
+      "rows_present": 20,
+      "rows_observed": 500,
+      "presence_pct": 4.0
+    },
+    {
+      "field": "GreenRating.isBreeam",
+      "types": [
+        "boolean"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "GreenRating.isEnergyStar",
+      "types": [
+        "boolean"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "GreenRating.isLeed",
+      "types": [
+        "boolean"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "GreenRating.isNabers",
+      "types": [
+        "boolean"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "GreenRating.leedType",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 3,
+      "rows_observed": 500,
+      "presence_pct": 0.6
+    },
+    {
+      "field": "HotelExpansionNumberOfRooms",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "HotelScale",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "InstitutionName",
+      "types": [
+        "string"
+      ],
+      "rows_present": 304,
+      "rows_observed": 500,
+      "presence_pct": 60.8
+    },
+    {
+      "field": "InterestRate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 59,
+      "rows_observed": 500,
+      "presence_pct": 11.8
+    },
+    {
+      "field": "InterestRateType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 47,
+      "rows_observed": 500,
+      "presence_pct": 9.4
+    },
+    {
+      "field": "IsPowerListing",
+      "types": [
+        "boolean"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "LandArea",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "LandlordContact.id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 108,
+      "rows_observed": 500,
+      "presence_pct": 21.6
+    },
+    {
+      "field": "LandlordContact.key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 108,
+      "rows_observed": 500,
+      "presence_pct": 21.6
+    },
+    {
+      "field": "LandlordContact.name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 108,
+      "rows_observed": 500,
+      "presence_pct": 21.6
+    },
+    {
+      "field": "LandlordContact.type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 108,
+      "rows_observed": 500,
+      "presence_pct": 21.6
+    },
+    {
+      "field": "LandlordRep.id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 174,
+      "rows_observed": 500,
+      "presence_pct": 34.8
+    },
+    {
+      "field": "LandlordRep.key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 174,
+      "rows_observed": 500,
+      "presence_pct": 34.8
+    },
+    {
+      "field": "LandlordRep.name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 174,
+      "rows_observed": 500,
+      "presence_pct": 34.8
+    },
+    {
+      "field": "LandlordRep.type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 174,
+      "rows_observed": 500,
+      "presence_pct": 34.8
+    },
+    {
+      "field": "LastSaleDate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 212,
+      "rows_observed": 500,
+      "presence_pct": 42.4
+    },
+    {
+      "field": "LastSalePrice",
+      "types": [
+        "string"
+      ],
+      "rows_present": 182,
+      "rows_observed": 500,
+      "presence_pct": 36.4
+    },
+    {
+      "field": "LoanType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 58,
+      "rows_observed": 500,
+      "presence_pct": 11.6
+    },
+    {
+      "field": "LocationType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "MapPage",
+      "types": [
+        "string"
+      ],
+      "rows_present": 44,
+      "rows_observed": 500,
+      "presence_pct": 8.8
+    },
+    {
+      "field": "Market",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "MarketSegment",
+      "types": [
+        "string"
+      ],
+      "rows_present": 424,
+      "rows_observed": 500,
+      "presence_pct": 84.8
+    },
+    {
+      "field": "MaturityDate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 52,
+      "rows_observed": 500,
+      "presence_pct": 10.4
+    },
+    {
+      "field": "MonthBuilt",
+      "types": [
+        "string"
+      ],
+      "rows_present": 87,
+      "rows_observed": 500,
+      "presence_pct": 17.4
+    },
+    {
+      "field": "MonthRenovated",
+      "types": [
+        "string"
+      ],
+      "rows_present": 20,
+      "rows_observed": 500,
+      "presence_pct": 4.0
+    },
+    {
+      "field": "NumOfBeds",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "NumberOfStories",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "OriginationAmount",
+      "types": [
+        "string"
+      ],
+      "rows_present": 209,
+      "rows_observed": 500,
+      "presence_pct": 41.8
+    },
+    {
+      "field": "OriginationDate",
+      "types": [
+        "string"
+      ],
+      "rows_present": 209,
+      "rows_observed": 500,
+      "presence_pct": 41.8
+    },
+    {
+      "field": "Originator",
+      "types": [
+        "string"
+      ],
+      "rows_present": 195,
+      "rows_observed": 500,
+      "presence_pct": 39.0
+    },
+    {
+      "field": "ParkingRatio",
+      "types": [
+        "string"
+      ],
+      "rows_present": 36,
+      "rows_observed": 500,
+      "presence_pct": 7.2
+    },
+    {
+      "field": "ParkingSpaces",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "ParkingSpacesPerUnit",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PercentFourBed",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PercentOneBed",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PercentStudios",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PercentThreeBed",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PercentTwoBed",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "PostalCode",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "PricePerAC",
+      "types": [
+        "string"
+      ],
+      "rows_present": 20,
+      "rows_observed": 500,
+      "presence_pct": 4.0
+    },
+    {
+      "field": "PricePerSF",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "PricePerUnit",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "PropertyId",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "PropertyManager",
+      "types": [
+        "string"
+      ],
+      "rows_present": 220,
+      "rows_observed": 500,
+      "presence_pct": 44.0
+    },
+    {
+      "field": "PropertyType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "PropertyTypeId",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "RecordedOwner[]",
+      "types": [
+        "array"
+      ],
+      "rows_present": 74,
+      "rows_observed": 500,
+      "presence_pct": 14.8
+    },
+    {
+      "field": "RecordedOwner[].name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 426,
+      "rows_observed": 500,
+      "presence_pct": 85.2
+    },
+    {
+      "field": "RecordedOwner[].type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 426,
+      "rows_observed": 500,
+      "presence_pct": 85.2
+    },
+    {
+      "field": "RentPerAreaUnitPerTimePeriod",
+      "types": [
+        "string"
+      ],
+      "rows_present": 123,
+      "rows_observed": 500,
+      "presence_pct": 24.6
+    },
+    {
+      "field": "RentType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 497,
+      "rows_observed": 500,
+      "presence_pct": 99.4
+    },
+    {
+      "field": "SalePrice",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SaleStatus",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SalesCompanyOptional.id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesCompanyOptional.key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesCompanyOptional.name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesCompanyOptional.type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesCompany[].id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SalesCompany[].key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SalesCompany[].name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SalesCompany[].type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 37,
+      "rows_observed": 500,
+      "presence_pct": 7.4
+    },
+    {
+      "field": "SalesContact.id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContact.key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContact.name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContact.type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContactOptional.id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContactOptional.key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContactOptional.name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SalesContactOptional.type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 12,
+      "rows_observed": 500,
+      "presence_pct": 2.4
+    },
+    {
+      "field": "SecondaryType",
+      "types": [
+        "string"
+      ],
+      "rows_present": 497,
+      "rows_observed": 500,
+      "presence_pct": 99.4
+    },
+    {
+      "field": "Sfha",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "StarRating",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "StateCode",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "Style",
+      "types": [
+        "string"
+      ],
+      "rows_present": 482,
+      "rows_observed": 500,
+      "presence_pct": 96.4
+    },
+    {
+      "field": "Subcontinent",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "Submarket",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "SubmarketCluster",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "TotalBuildings",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "TrueOwner[]",
+      "types": [
+        "array"
+      ],
+      "rows_present": 124,
+      "rows_observed": 500,
+      "presence_pct": 24.8
+    },
+    {
+      "field": "TrueOwner[].id",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 376,
+      "rows_observed": 500,
+      "presence_pct": 75.2
+    },
+    {
+      "field": "TrueOwner[].key",
+      "types": [
+        "string"
+      ],
+      "rows_present": 376,
+      "rows_observed": 500,
+      "presence_pct": 75.2
+    },
+    {
+      "field": "TrueOwner[].name",
+      "types": [
+        "string"
+      ],
+      "rows_present": 376,
+      "rows_observed": 500,
+      "presence_pct": 75.2
+    },
+    {
+      "field": "TrueOwner[].type",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 376,
+      "rows_observed": 500,
+      "presence_pct": 75.2
+    },
+    {
+      "field": "TypicalFloorSizeSF",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    },
+    {
+      "field": "Units",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "Vacancy",
+      "types": [
+        "string"
+      ],
+      "rows_present": 499,
+      "rows_observed": 500,
+      "presence_pct": 99.8
+    },
+    {
+      "field": "YearBuilt",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 496,
+      "rows_observed": 500,
+      "presence_pct": 99.2
+    },
+    {
+      "field": "YearBuiltRenovated",
+      "types": [
+        "string"
+      ],
+      "rows_present": 496,
+      "rows_observed": 500,
+      "presence_pct": 99.2
+    },
+    {
+      "field": "YearRenovated",
+      "types": [
+        "integer"
+      ],
+      "rows_present": 73,
+      "rows_observed": 500,
+      "presence_pct": 14.6
+    },
+    {
+      "field": "Zoning",
+      "types": [
+        "string"
+      ],
+      "rows_present": 500,
+      "rows_observed": 500,
+      "presence_pct": 100.0
+    }
+  ]
+}

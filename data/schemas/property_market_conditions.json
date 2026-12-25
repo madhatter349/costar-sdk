@@ -1,0 +1,345 @@
+{
+  "name": "property_market_conditions",
+  "endpoint": "POST https://product.costar.com/home/api/v1/properties/market-conditions",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "isValidNonMultifamily": {
+        "type": "boolean"
+      },
+      "isMultifamily": {
+        "type": "boolean"
+      },
+      "vacancyRate": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "submarketStar": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "subjectProperty": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          }
+        },
+        "required": [
+          "market",
+          "submarketStar"
+        ]
+      },
+      "askingRent": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "submarketStar": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "subjectProperty": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          }
+        },
+        "required": [
+          "market",
+          "submarketStar"
+        ]
+      },
+      "concessions": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "submarketStar": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          },
+          "subjectProperty": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          }
+        },
+        "required": [
+          "market",
+          "submarketStar"
+        ]
+      },
+      "underConstructionUnits": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "yearOverYearChange": {
+                "type": "string"
+              },
+              "yearOverYearChangeDirection": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "value",
+              "yearOverYearChange",
+              "yearOverYearChangeDirection"
+            ]
+          }
+        },
+        "required": [
+          "market"
+        ]
+      },
+      "submarketSalesActivity": {
+        "type": "object",
+        "properties": {
+          "twelveMonthSalesVolume2": {
+            "type": "object",
+            "properties": {
+              "prevValue": {
+                "type": "string"
+              },
+              "currValue": {
+                "type": "string"
+              },
+              "isTwelveMonthAveragePrice2Field": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "currValue",
+              "isTwelveMonthAveragePrice2Field",
+              "prevValue"
+            ]
+          },
+          "twelveMonthAveragePrice2": {
+            "type": "object",
+            "properties": {
+              "prevValue": {
+                "type": "string"
+              },
+              "currValue": {
+                "type": "string"
+              },
+              "isTwelveMonthAveragePrice2Field": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "currValue",
+              "isTwelveMonthAveragePrice2Field",
+              "prevValue"
+            ]
+          }
+        },
+        "required": [
+          "twelveMonthAveragePrice2",
+          "twelveMonthSalesVolume2"
+        ]
+      },
+      "starRating": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "askingRent",
+      "concessions",
+      "isMultifamily",
+      "isValidNonMultifamily",
+      "starRating",
+      "submarketSalesActivity",
+      "underConstructionUnits",
+      "vacancyRate"
+    ]
+  },
+  "source": "V1"
+}

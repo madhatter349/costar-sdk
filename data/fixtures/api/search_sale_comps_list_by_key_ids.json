@@ -1,0 +1,358 @@
+{
+  "saleComps": [
+    {
+      "Id": 0,
+      "SaleCompKeyId": 0,
+      "legacyEntityIdFallback": 0,
+      "BuildingAddress": "<string>",
+      "City": "<string>",
+      "StateCode": "<string>",
+      "SaleStatus": "<string>",
+      "PropertyType": "<string>",
+      "StarRating": 0,
+      "PriceComment": "<string>",
+      "BuildingAreaSF": "<string>",
+      "PricePerBuildingAreaSF": "<string>",
+      "PricePerBuildingAreaSFMin": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerBuildingAreaSFMax": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "SalePrice": "<string>",
+      "AskingPriceMin": {
+        "currency": "<string>"
+      },
+      "AskingPriceMax": {
+        "currency": "<string>"
+      },
+      "SaleDate": "<string>",
+      "Name": "<string>",
+      "LandAreaAC": "<string>",
+      "LandAreaSF": "<string>",
+      "PricePerLandAreaAC": "<string>",
+      "PricePerLandAreaACMin": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaACMax": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaSF": "<string>",
+      "PricePerLandAreaSFMin": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaSFMax": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "Units": "<string>",
+      "PricePerUnitMin": {
+        "currency": "<string>"
+      },
+      "PricePerUnitMax": {
+        "currency": "<string>"
+      },
+      "SaleType": "<string>",
+      "TrueBuyer": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "BuyerType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "BuyerSecondaryType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "BuyerOrigin": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "TransactionType": "<string>",
+      "BuyerBroker": [],
+      "TrueSeller": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "SellerType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "SellerSecondaryType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "SellerOrigin": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "ListingBroker": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        },
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "Stories": "<string>",
+      "YearBuiltRenovated": "<string>",
+      "Built": 0,
+      "Class": "<string>",
+      "Submarket": "<string>",
+      "Market": "<string>",
+      "LocationType": [
+        "<string>"
+      ],
+      "PostalCode": "<string>",
+      "County": "<string>",
+      "CountryName": "<string>",
+      "Continent": "<string>",
+      "Subcontinent": "<string>",
+      "SecondaryType": "<string>",
+      "FipsCode": "<string>",
+      "ResearchStatus": "<string>",
+      "LastUpdate": "<string>",
+      "PublicationDate": "<string>",
+      "MapCode": "<string>",
+      "CompIdDisplay": 0,
+      "CompEntityId": 0,
+      "ParcelNumber1": "<string>",
+      "ParcelNumber2": "<string>",
+      "PercentLeased": "<string>",
+      "RecordedBuyer": {
+        "name": "<string>",
+        "type": 0
+      },
+      "RecordedSeller": {
+        "name": "<string>",
+        "type": 0
+      },
+      "DriveIns": "<string>",
+      "GRM": "<string>",
+      "Rooms": "<string>",
+      "PricePerRoomMin": {
+        "currency": "<string>"
+      },
+      "PricePerRoomMax": {
+        "currency": "<string>"
+      },
+      "HoldTime": "<string>",
+      "Beds": "<string>",
+      "HotelLocationType": "<string>",
+      "Scale": "<string>",
+      "ElectricUtility": "<string>",
+      "AverageRentalRateMinKW": {
+        "currency": "<string>"
+      },
+      "AverageRentalRateMaxKW": {
+        "currency": "<string>"
+      },
+      "PriPropertyId": 0
+    },
+    {
+      "Id": 0,
+      "SaleCompKeyId": 0,
+      "legacyEntityIdFallback": 0,
+      "BuildingAddress": "<string>",
+      "City": "<string>",
+      "StateCode": "<string>",
+      "SaleStatus": "<string>",
+      "PropertyType": "<string>",
+      "PriceComment": "<string>",
+      "PricePerBuildingAreaSFMin": {
+        "currency": "<string>"
+      },
+      "PricePerBuildingAreaSFMax": {
+        "currency": "<string>"
+      },
+      "SalePrice": "<string>",
+      "AskingPriceMin": {
+        "currency": "<string>"
+      },
+      "AskingPriceMax": {
+        "currency": "<string>"
+      },
+      "SaleDate": "<string>",
+      "Name": "<string>",
+      "LandAreaAC": "<string>",
+      "LandAreaSF": "<string>",
+      "PricePerLandAreaAC": "<string>",
+      "PricePerLandAreaACMin": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaACMax": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaSF": "<string>",
+      "PricePerLandAreaSFMin": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "PricePerLandAreaSFMax": {
+        "amount": 0,
+        "currency": "<string>"
+      },
+      "Units": "<string>",
+      "PricePerUnitMin": {
+        "currency": "<string>"
+      },
+      "PricePerUnitMax": {
+        "currency": "<string>"
+      },
+      "SaleType": "<string>",
+      "TrueBuyer": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "BuyerType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "BuyerSecondaryType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "BuyerOrigin": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "TransactionType": "<string>",
+      "BuyerBroker": [],
+      "TrueSeller": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "SellerType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "SellerSecondaryType": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "SellerOrigin": {
+        "values": [
+          "<string>"
+        ],
+        "prefix": "<string>"
+      },
+      "ListingBroker": [
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        },
+        {
+          "id": 0,
+          "key": "<string>",
+          "name": "<string>",
+          "type": 0
+        }
+      ],
+      "Stories": "<string>",
+      "Submarket": "<string>",
+      "Market": "<string>",
+      "LocationType": [
+        "<string>"
+      ],
+      "PostalCode": "<string>",
+      "County": "<string>",
+      "CountryName": "<string>",
+      "Continent": "<string>",
+      "Subcontinent": "<string>",
+      "SecondaryType": "<string>",
+      "FipsCode": "<string>",
+      "ResearchStatus": "<string>",
+      "LastUpdate": "<string>",
+      "PublicationDate": "<string>",
+      "MapCode": "<string>",
+      "CompIdDisplay": 0,
+      "CompEntityId": 0,
+      "ParcelNumber1": "<string>",
+      "ParcelNumber2": "<string>",
+      "PercentLeased": "<string>",
+      "RecordedBuyer": {
+        "name": "<string>",
+        "type": 0
+      },
+      "RecordedSeller": {
+        "name": "<string>",
+        "type": 0
+      },
+      "DriveIns": "<string>",
+      "GRM": "<string>",
+      "Rooms": "<string>",
+      "PricePerRoomMin": {
+        "currency": "<string>"
+      },
+      "PricePerRoomMax": {
+        "currency": "<string>"
+      },
+      "HoldTime": "<string>",
+      "Beds": "<string>",
+      "HotelLocationType": "<string>",
+      "Scale": "<string>",
+      "AverageRentalRateMinKW": {
+        "currency": "<string>"
+      },
+      "AverageRentalRateMaxKW": {
+        "currency": "<string>"
+      },
+      "PriPropertyId": 0
+    }
+  ],
+  "resultId": "<string>"
+}

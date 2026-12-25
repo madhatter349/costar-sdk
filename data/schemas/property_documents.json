@@ -1,0 +1,49 @@
+{
+  "name": "property_documents",
+  "endpoint": "GET /home/api/v1/properties/:id/documents",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Root",
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "integer"
+        },
+        "entityName": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "extension": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "extension",
+              "name",
+              "url"
+            ]
+          }
+        }
+      },
+      "required": [
+        "entityName",
+        "entityType",
+        "items"
+      ]
+    }
+  },
+  "source": "V1 batch"
+}

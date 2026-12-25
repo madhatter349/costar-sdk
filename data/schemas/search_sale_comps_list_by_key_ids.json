@@ -1,0 +1,817 @@
+{
+  "name": "search_sale_comps_list_by_key_ids",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/sale-comps/list/by-key-ids",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "preferences": {
+        "type": "object",
+        "properties": {
+          "RateBasis": {
+            "type": "string"
+          },
+          "CurrencyCode": {
+            "type": "string"
+          },
+          "BuildingAreaUnit": {
+            "type": "string"
+          },
+          "secondaryAreaUnit": {
+            "type": "string"
+          },
+          "AreaUom": {
+            "type": "string"
+          },
+          "lengthUnit": {
+            "type": "string"
+          },
+          "ChildCompMode": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "AreaUom",
+          "BuildingAreaUnit",
+          "ChildCompMode",
+          "CurrencyCode",
+          "RateBasis",
+          "lengthUnit",
+          "secondaryAreaUnit"
+        ]
+      }
+    },
+    "required": [
+      "ids",
+      "preferences"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "saleComps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "integer"
+            },
+            "SaleCompKeyId": {
+              "type": "integer"
+            },
+            "legacyEntityIdFallback": {
+              "type": "integer"
+            },
+            "BuildingAddress": {
+              "type": "string"
+            },
+            "City": {
+              "type": "string"
+            },
+            "StateCode": {
+              "type": "string"
+            },
+            "SaleStatus": {
+              "type": "string"
+            },
+            "PropertyType": {
+              "type": "string"
+            },
+            "StarRating": {
+              "type": "integer"
+            },
+            "PriceComment": {
+              "type": "string"
+            },
+            "BuildingAreaSF": {
+              "type": "string"
+            },
+            "PricePerBuildingAreaSF": {
+              "type": "string"
+            },
+            "PricePerBuildingAreaSFMin": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerBuildingAreaSFMax": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "SalePrice": {
+              "type": "string"
+            },
+            "AskingPriceMin": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "AskingPriceMax": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "SaleDate": {
+              "type": "string"
+            },
+            "Name": {
+              "type": "string"
+            },
+            "LandAreaAC": {
+              "type": "string"
+            },
+            "LandAreaSF": {
+              "type": "string"
+            },
+            "PricePerLandAreaAC": {
+              "type": "string"
+            },
+            "PricePerLandAreaACMin": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerLandAreaACMax": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerLandAreaSF": {
+              "type": "string"
+            },
+            "PricePerLandAreaSFMin": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerLandAreaSFMax": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer"
+                },
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "Units": {
+              "type": "string"
+            },
+            "PricePerUnitMin": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerUnitMax": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "SaleType": {
+              "type": "string"
+            },
+            "TrueBuyer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "key",
+                  "name",
+                  "type"
+                ]
+              }
+            },
+            "BuyerType": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "BuyerSecondaryType": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "BuyerOrigin": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "TransactionType": {
+              "type": "string"
+            },
+            "BuyerBroker": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "key",
+                  "name",
+                  "type"
+                ]
+              }
+            },
+            "TrueSeller": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "key",
+                  "name",
+                  "type"
+                ]
+              }
+            },
+            "SellerType": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "SellerSecondaryType": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "SellerOrigin": {
+              "type": "object",
+              "properties": {
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "prefix",
+                "values"
+              ]
+            },
+            "ListingBroker": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "key",
+                  "name",
+                  "type"
+                ]
+              }
+            },
+            "Stories": {
+              "type": "string"
+            },
+            "YearBuiltRenovated": {
+              "type": "string"
+            },
+            "Built": {
+              "type": "integer"
+            },
+            "Class": {
+              "type": "string"
+            },
+            "Submarket": {
+              "type": "string"
+            },
+            "Market": {
+              "type": "string"
+            },
+            "LocationType": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "PostalCode": {
+              "type": "string"
+            },
+            "County": {
+              "type": "string"
+            },
+            "CountryName": {
+              "type": "string"
+            },
+            "Continent": {
+              "type": "string"
+            },
+            "Subcontinent": {
+              "type": "string"
+            },
+            "SecondaryType": {
+              "type": "string"
+            },
+            "FipsCode": {
+              "type": "string"
+            },
+            "ResearchStatus": {
+              "type": "string"
+            },
+            "LastUpdate": {
+              "type": "string"
+            },
+            "PublicationDate": {
+              "type": "string"
+            },
+            "MapCode": {
+              "type": "string"
+            },
+            "CompIdDisplay": {
+              "type": "integer"
+            },
+            "CompEntityId": {
+              "type": "integer"
+            },
+            "ParcelNumber1": {
+              "type": "string"
+            },
+            "ParcelNumber2": {
+              "type": "string"
+            },
+            "PercentLeased": {
+              "type": "string"
+            },
+            "RecordedBuyer": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "RecordedSeller": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "DriveIns": {
+              "type": "string"
+            },
+            "GRM": {
+              "type": "string"
+            },
+            "Rooms": {
+              "type": "string"
+            },
+            "PricePerRoomMin": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PricePerRoomMax": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "HoldTime": {
+              "type": "string"
+            },
+            "Beds": {
+              "type": "string"
+            },
+            "HotelLocationType": {
+              "type": "string"
+            },
+            "Scale": {
+              "type": "string"
+            },
+            "ElectricUtility": {
+              "type": "string"
+            },
+            "AverageRentalRateMinKW": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "AverageRentalRateMaxKW": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "currency"
+              ]
+            },
+            "PriPropertyId": {
+              "type": "integer"
+            },
+            "PricePerUnit": {
+              "type": "string"
+            },
+            "ActualCapRate": {
+              "type": "string"
+            },
+            "Zoning": {
+              "type": "string"
+            },
+            "ParkingRatio": {
+              "type": "string"
+            },
+            "PricePerRoom": {
+              "type": "string"
+            },
+            "IndividualCompId": {
+              "type": "integer"
+            },
+            "Renovated": {
+              "type": "integer"
+            },
+            "DispositionFundName": {
+              "type": "string"
+            },
+            "DispositionFundKey": {
+              "type": "string"
+            },
+            "ColumnSpacing": {
+              "type": "string"
+            },
+            "RecordingDate": {
+              "type": "string"
+            },
+            "Vacancy": {
+              "type": "string"
+            },
+            "AskingPrice": {
+              "type": "string"
+            },
+            "AvailabilityPercent": {
+              "type": "string"
+            },
+            "AcquisitionFundName": {
+              "type": "string"
+            },
+            "AcquisitionFundKey": {
+              "type": "string"
+            },
+            "Crane": {
+              "type": "string"
+            },
+            "Docks": {
+              "type": "string"
+            },
+            "Power": {
+              "type": "string"
+            },
+            "ProposedUse": {
+              "type": "string"
+            },
+            "CeilingHeight": {
+              "type": "string"
+            },
+            "Brand": {
+              "type": "string"
+            },
+            "HotelName": {
+              "type": "string"
+            },
+            "AllInclusive": {
+              "type": "string"
+            },
+            "AllSuites": {
+              "type": "string"
+            },
+            "HotelOperator": {
+              "type": "string"
+            },
+            "HotelClass": {
+              "type": "string"
+            },
+            "ProFormaCapRate": {
+              "type": "string"
+            },
+            "Sewer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "AskingPriceMax",
+            "AskingPriceMin",
+            "AverageRentalRateMaxKW",
+            "AverageRentalRateMinKW",
+            "Beds",
+            "BuildingAddress",
+            "BuyerBroker",
+            "City",
+            "CompIdDisplay",
+            "Continent",
+            "CountryName",
+            "County",
+            "DriveIns",
+            "FipsCode",
+            "GRM",
+            "HoldTime",
+            "HotelLocationType",
+            "Id",
+            "LastUpdate",
+            "ListingBroker",
+            "LocationType",
+            "MapCode",
+            "Market",
+            "PercentLeased",
+            "PostalCode",
+            "PriPropertyId",
+            "PricePerBuildingAreaSFMax",
+            "PricePerBuildingAreaSFMin",
+            "PricePerLandAreaACMax",
+            "PricePerLandAreaACMin",
+            "PricePerLandAreaSFMax",
+            "PricePerLandAreaSFMin",
+            "PricePerRoomMax",
+            "PricePerRoomMin",
+            "PricePerUnitMax",
+            "PricePerUnitMin",
+            "PropertyType",
+            "PublicationDate",
+            "RecordedBuyer",
+            "RecordedSeller",
+            "ResearchStatus",
+            "Rooms",
+            "SaleCompKeyId",
+            "SaleDate",
+            "SalePrice",
+            "SaleStatus",
+            "Scale",
+            "StateCode",
+            "Stories",
+            "Subcontinent",
+            "Submarket",
+            "TransactionType",
+            "TrueBuyer",
+            "TrueSeller",
+            "Units",
+            "legacyEntityIdFallback"
+          ]
+        }
+      },
+      "resultId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "resultId",
+      "saleComps"
+    ]
+  },
+  "source": "V2"
+}

@@ -1,0 +1,121 @@
+{
+  "resultId": "<string>",
+  "searchResult": {
+    "PropertyCount": null,
+    "SpaceCount": null,
+    "Pins": [
+      {
+        "i": 0,
+        "c": [
+          0,
+          0
+        ],
+        "a": 0,
+        "cc": "<string>",
+        "pl": 0,
+        "pt": 0,
+        "ad": 0
+      },
+      {
+        "i": 0,
+        "c": [
+          0,
+          0
+        ],
+        "a": 0,
+        "cc": "<string>",
+        "pl": 0,
+        "pt": 0,
+        "ad": 0
+      }
+    ],
+    "resultGuid": "<string>",
+    "countriesInSearch": [
+      "<string>"
+    ],
+    "hasMultiCountryResults": false
+  },
+  "status": "<string>",
+  "formattedPropertyOwners": [
+    {
+      "LocationId": 0,
+      "CompanyName": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "Type": "<string>",
+      "SubType": "<string>",
+      "City": "<string>",
+      "StateCode": "<string>",
+      "TotalBuildingSf": "<string>",
+      "TotalLandAc": "<string>",
+      "TotalUnits": "<string>",
+      "NumOfProperties": "<string>",
+      "SfAvailable": "<string>",
+      "PercentLeased": false,
+      "MultifamilyVacantPercent": "<string>",
+      "PropertiesOwned": "<string>",
+      "PortfolioSf": "<string>",
+      "PortfolioUnits": "<string>",
+      "EstimatedPortfolioSf": 0,
+      "Website": "<string>",
+      "Phone": "<string>",
+      "CompanyAddress": "<string>",
+      "ZipCode": "<string>"
+    },
+    {
+      "LocationId": 0,
+      "CompanyName": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "Type": "<string>",
+      "SubType": "<string>",
+      "City": "<string>",
+      "StateCode": "<string>",
+      "TotalBuildingSf": "<string>",
+      "TotalLandAc": "<string>",
+      "TotalUnits": "<string>",
+      "NumOfProperties": "<string>",
+      "PercentLeased": false,
+      "PropertiesOwned": "<string>",
+      "PortfolioSf": "<string>",
+      "PortfolioUnits": "<string>",
+      "EstimatedPortfolioSf": 0,
+      "Website": "<string>",
+      "Phone": "<string>",
+      "CompanyAddress": "<string>",
+      "ZipCode": "<string>"
+    }
+  ],
+  "propertyOwnersCount": 0,
+  "isMFOwnerIncluded": true,
+  "propertyCount": 0,
+  "maxPropertyOwnerPageCount": 0,
+  "propertyOwnerData": [
+    {
+      "propertyOwnerId": 0,
+      "totalBuildingSf": 0,
+      "totalLandSf": 0,
+      "vacantPercent": 0,
+      "numOfUnits": 0,
+      "numOfProperties": 0,
+      "sfAvailable": 0
+    },
+    {
+      "propertyOwnerId": 0,
+      "totalBuildingSf": 0,
+      "totalLandSf": 0,
+      "numOfUnits": 0,
+      "numOfProperties": 0
+    }
+  ],
+  "locationIds": [
+    0,
+    0
+  ]
+}

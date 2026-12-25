@@ -1,0 +1,85 @@
+{
+  "name": "geo_subcontinents",
+  "endpoint": "GET https://product.costar.com/home/api/v1/search/geo/subcontinents",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "integer"
+            },
+            "Name": {
+              "type": "string"
+            },
+            "Elements": {
+              "type": "object",
+              "properties": {
+                "ContinentId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ContinentId"
+              ]
+            },
+            "BoundingBox": {
+              "type": "object",
+              "properties": {
+                "UpperLeft": {
+                  "type": "object",
+                  "properties": {
+                    "Latitude": {
+                      "type": "integer"
+                    },
+                    "Longitude": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "Latitude",
+                    "Longitude"
+                  ]
+                },
+                "LowerRight": {
+                  "type": "object",
+                  "properties": {
+                    "Latitude": {
+                      "type": "integer"
+                    },
+                    "Longitude": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "Latitude",
+                    "Longitude"
+                  ]
+                }
+              },
+              "required": [
+                "LowerRight",
+                "UpperLeft"
+              ]
+            }
+          },
+          "required": [
+            "BoundingBox",
+            "Elements",
+            "Id",
+            "Name"
+          ]
+        }
+      }
+    },
+    "required": [
+      "Items"
+    ]
+  },
+  "source": "V2"
+}

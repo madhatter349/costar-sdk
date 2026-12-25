@@ -1,0 +1,104 @@
+{
+  "airports": [
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      }
+    },
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      }
+    }
+  ],
+  "seaports": [
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      }
+    }
+  ],
+  "railTerminals": [
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      }
+    }
+  ],
+  "subways": [
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      },
+      "walkTime": {
+        "value": "<string>"
+      }
+    },
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      },
+      "walkTime": {
+        "value": "<string>"
+      }
+    }
+  ],
+  "commuterRail": [
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      },
+      "walkTime": {
+        "value": "<string>"
+      }
+    },
+    {
+      "name": "<string>",
+      "transitType": 0,
+      "distance": {
+        "value": "<string>"
+      },
+      "driveTime": {
+        "value": "<string>"
+      },
+      "walkTime": {
+        "value": "<string>"
+      }
+    }
+  ]
+}

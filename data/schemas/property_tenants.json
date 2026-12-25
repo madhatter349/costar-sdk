@@ -1,0 +1,168 @@
+{
+  "name": "property_tenants",
+  "endpoint": "GET https://product.costar.com/home/api/v1/properties/:id/tenants",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "totalTenants": {
+        "type": "integer"
+      },
+      "numberOfAnchorTenants": {
+        "type": "integer"
+      },
+      "tenants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tenantId": {
+              "type": "integer"
+            },
+            "tenantKey": {
+              "type": "string"
+            },
+            "tenantName": {
+              "type": "string"
+            },
+            "areaOccupied": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string"
+                },
+                "fullDisplay": {
+                  "type": "string"
+                },
+                "uom": {
+                  "type": "integer"
+                },
+                "raw": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "display",
+                "fullDisplay"
+              ]
+            },
+            "isAnchor": {
+              "type": "boolean"
+            },
+            "industryType": {
+              "type": "string"
+            },
+            "storeType": {
+              "type": "string"
+            },
+            "floorNames": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "raw": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "display",
+                "raw"
+              ]
+            },
+            "leaseCompSource": {
+              "type": "integer"
+            },
+            "isMoving": {
+              "type": "boolean"
+            },
+            "spaceUse": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "raw": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "display",
+                "raw"
+              ]
+            },
+            "leaseExpirationDate": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "display",
+                "raw"
+              ]
+            },
+            "firstOccupancyDate": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "display",
+                "raw"
+              ]
+            },
+            "numberOfEmployees": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "areaOccupied",
+            "floorNames",
+            "industryType",
+            "isAnchor",
+            "isMoving",
+            "leaseCompSource",
+            "spaceUse",
+            "storeType",
+            "tenantId",
+            "tenantKey",
+            "tenantName"
+          ]
+        }
+      },
+      "headingAreaOccupied": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "headingAreaOccupied",
+      "numberOfAnchorTenants",
+      "tenants",
+      "totalTenants"
+    ]
+  },
+  "source": "V1"
+}

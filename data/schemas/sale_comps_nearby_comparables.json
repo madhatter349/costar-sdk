@@ -1,0 +1,475 @@
+{
+  "name": "sale_comps_nearby_comparables",
+  "endpoint": "GET /home/api/v1/sale-comps/nearby-comparables",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "header": {
+        "type": "string"
+      },
+      "noSaleComparables": {
+        "type": "boolean"
+      },
+      "noSaleComparablesLabel": {
+        "type": "string"
+      },
+      "headerRow": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "landAreaPrimary": {
+            "type": "string"
+          },
+          "landAreaSecondary": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "sizeWithUnit": {
+            "type": "string"
+          },
+          "unitsOrRooms": {
+            "type": "string"
+          },
+          "beds": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "saleDate": {
+            "type": "string"
+          },
+          "salePrice": {
+            "type": "string"
+          },
+          "pricePerItem": {
+            "type": "string"
+          },
+          "landPricePrimary": {
+            "type": "string"
+          },
+          "landPriceSecondary": {
+            "type": "string"
+          },
+          "capRate": {
+            "type": "string"
+          },
+          "percentLeased": {
+            "type": "string"
+          },
+          "submarket": {
+            "type": "string"
+          },
+          "university": {
+            "type": "string"
+          },
+          "itemClass": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "beds",
+          "brand",
+          "capRate",
+          "distance",
+          "itemClass",
+          "landAreaPrimary",
+          "landAreaSecondary",
+          "landPricePrimary",
+          "landPriceSecondary",
+          "name",
+          "percentLeased",
+          "pricePerItem",
+          "rating",
+          "saleDate",
+          "salePrice",
+          "size",
+          "sizeWithUnit",
+          "submarket",
+          "type",
+          "unitsOrRooms",
+          "university",
+          "year"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "compKeyId": {
+              "type": "integer"
+            },
+            "size": {
+              "type": "string"
+            },
+            "sizeRaw": {
+              "type": "integer"
+            },
+            "landPricePrimary": {
+              "type": "string"
+            },
+            "landPricePrimaryRaw": {
+              "type": "integer"
+            },
+            "landPriceSecondary": {
+              "type": "string"
+            },
+            "landPriceSecondaryRaw": {
+              "type": "integer"
+            },
+            "landAreaPrimary": {
+              "type": "string"
+            },
+            "landAreaPrimaryRaw": {
+              "type": "integer"
+            },
+            "landAreaSecondary": {
+              "type": "string"
+            },
+            "landAreaSecondaryRaw": {
+              "type": "integer"
+            },
+            "pricePerItem": {
+              "type": "string"
+            },
+            "pricePerItemRaw": {
+              "type": "integer"
+            },
+            "year": {
+              "type": "string"
+            },
+            "yearRaw": {
+              "type": "integer"
+            },
+            "beds": {
+              "type": "string"
+            },
+            "bedsRaw": {
+              "type": "integer"
+            },
+            "unitsOrRooms": {
+              "type": "string"
+            },
+            "unitsOrRoomsRaw": {
+              "type": "integer"
+            },
+            "capRate": {
+              "type": "string"
+            },
+            "capRateRaw": {
+              "type": "integer"
+            },
+            "percentLeased": {
+              "type": "string"
+            },
+            "percentLeasedRaw": {
+              "type": "integer"
+            },
+            "salePrice": {
+              "type": "string"
+            },
+            "salePriceRaw": {
+              "type": "integer"
+            },
+            "address": {
+              "type": "string"
+            },
+            "addressRaw": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "integer"
+            },
+            "type": {
+              "type": "string"
+            },
+            "distance": {
+              "type": "string"
+            },
+            "distanceRaw": {
+              "type": "integer"
+            },
+            "saleDate": {
+              "type": "string"
+            },
+            "saleDateRaw": {
+              "type": "string"
+            },
+            "submarket": {
+              "type": "string"
+            },
+            "university": {
+              "type": "string"
+            },
+            "itemClass": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "address",
+            "addressRaw",
+            "beds",
+            "bedsRaw",
+            "capRate",
+            "capRateRaw",
+            "compKeyId",
+            "currency",
+            "distance",
+            "distanceRaw",
+            "itemClass",
+            "landAreaPrimary",
+            "landAreaPrimaryRaw",
+            "landAreaSecondary",
+            "landAreaSecondaryRaw",
+            "landPricePrimary",
+            "landPricePrimaryRaw",
+            "landPriceSecondary",
+            "landPriceSecondaryRaw",
+            "name",
+            "percentLeased",
+            "percentLeasedRaw",
+            "pricePerItem",
+            "pricePerItemRaw",
+            "rating",
+            "saleDate",
+            "saleDateRaw",
+            "salePrice",
+            "salePriceRaw",
+            "size",
+            "sizeRaw",
+            "submarket",
+            "type",
+            "unitsOrRooms",
+            "unitsOrRoomsRaw",
+            "year",
+            "yearRaw"
+          ]
+        }
+      },
+      "hasName": {
+        "type": "boolean"
+      },
+      "hasCapRate": {
+        "type": "boolean"
+      },
+      "allHospitality": {
+        "type": "boolean"
+      },
+      "compKeysIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "compIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "compEntityIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "criteriaModal": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "object",
+            "properties": {
+              "radius": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "propertyType": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "stars": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "saleDate": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "excludeAll": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "condoType": {
+                "type": "null"
+              },
+              "buildingStatus": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "propertySize": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              },
+              "itemClass": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              }
+            },
+            "required": [
+              "buildingStatus",
+              "condoType",
+              "excludeAll",
+              "itemClass",
+              "propertySize",
+              "propertyType",
+              "radius",
+              "saleDate",
+              "stars"
+            ]
+          },
+          "lineOneInfoText": {
+            "type": "string"
+          },
+          "showCriteriaLinkLabel": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "lineOneInfoText",
+          "showCriteriaLinkLabel",
+          "title"
+        ]
+      }
+    },
+    "required": [
+      "header",
+      "noSaleComparables",
+      "noSaleComparablesLabel"
+    ]
+  },
+  "source": "V1 batch"
+}

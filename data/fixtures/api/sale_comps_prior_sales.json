@@ -1,0 +1,84 @@
+{
+  "header": "<string>",
+  "noPriorSales": false,
+  "hasNonArmsLength": false,
+  "noPriorSalesLabel": "<string>",
+  "nonArmsLengthLabel": "<string>",
+  "headerRow": {
+    "saleDate": "<string>",
+    "saleType": "<string>",
+    "size": "<string>",
+    "unitsOrRooms": "<string>",
+    "price": "<string>",
+    "pricePerItem": "<string>",
+    "perItem": "<string>",
+    "capRate": "<string>",
+    "buyer": "<string>",
+    "seller": "<string>",
+    "landPricePrimary": "<string>",
+    "landPriceSecondary": "<string>"
+  },
+  "items": [
+    {
+      "size": "<string>",
+      "sizeRaw": 0,
+      "capRate": "<string>",
+      "capRateRaw": 0,
+      "unitsOrRooms": "<string>",
+      "unitsOrRoomsRaw": 0,
+      "pricePerItemRaw": 0,
+      "landPricePrimaryRaw": 0,
+      "landPriceSecondaryRaw": 0,
+      "price": "<string>",
+      "priceRaw": 0,
+      "priceDetail": "<string>",
+      "compKeyId": 0,
+      "saleDate": "<string>",
+      "saleDateRaw": "<string>",
+      "saleType": "<string>",
+      "buyer": "<string>",
+      "seller": "<string>",
+      "currency": "<string>"
+    },
+    {
+      "size": "<string>",
+      "sizeRaw": 0,
+      "capRate": "<string>",
+      "capRateRaw": 0,
+      "unitsOrRooms": "<string>",
+      "unitsOrRoomsRaw": 0,
+      "pricePerItemRaw": 0,
+      "landPricePrimary": "<string>",
+      "landPricePrimaryRaw": 0,
+      "landPriceSecondary": "<string>",
+      "landPriceSecondaryRaw": 0,
+      "price": "<string>",
+      "priceRaw": 0,
+      "priceDetail": "<string>",
+      "compKeyId": 0,
+      "saleDate": "<string>",
+      "saleDateRaw": "<string>",
+      "saleType": "<string>",
+      "buyer": "<string>",
+      "seller": "<string>",
+      "currency": "<string>"
+    }
+  ],
+  "hasCapRate": false,
+  "allHospitality": false,
+  "allMultifamily": true,
+  "allStudent": false,
+  "allLand": false,
+  "compKeysIds": [
+    0,
+    0
+  ],
+  "compIds": [
+    0,
+    0
+  ],
+  "compEntityIds": [
+    0,
+    0
+  ]
+}

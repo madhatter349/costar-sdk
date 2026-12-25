@@ -1,0 +1,36 @@
+{
+  "name": "property_amenities",
+  "endpoint": "GET /home/api/v1/properties/:id/amenities",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyType": {
+        "type": "integer"
+      },
+      "amenities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "unitAmenities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "roomAmenities": {
+        "type": "array"
+      }
+    },
+    "required": [
+      "amenities",
+      "propertyType",
+      "roomAmenities",
+      "unitAmenities"
+    ]
+  },
+  "source": "V1 batch"
+}

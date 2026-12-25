@@ -1,0 +1,186 @@
+{
+  "name": "property_header",
+  "endpoint": "GET https://product.costar.com/home/api/v1/properties/:id/header",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyType": {
+        "type": "integer"
+      },
+      "propertyId": {
+        "type": "integer"
+      },
+      "addressHeader": {
+        "type": "string"
+      },
+      "addressLine2": {
+        "type": "string"
+      },
+      "addressLine3": {
+        "type": "string"
+      },
+      "starRating": {
+        "type": "string"
+      },
+      "breeamRating": {
+        "type": "boolean"
+      },
+      "leedRating": {
+        "type": "boolean"
+      },
+      "energyStarRating": {
+        "type": "boolean"
+      },
+      "nabersRating": {
+        "type": "boolean"
+      },
+      "constructionStatus": {
+        "type": "object",
+        "properties": {
+          "constructionStatusId": {
+            "type": "integer"
+          },
+          "constructionStatus1": {
+            "type": "string"
+          },
+          "constructionStatus2": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "constructionStatusId"
+        ]
+      },
+      "buildingSize": {
+        "type": "string"
+      },
+      "buildingSizeLabel": {
+        "type": "string"
+      },
+      "landSize": {
+        "type": "string"
+      },
+      "landSizeLabel": {
+        "type": "string"
+      },
+      "yearBuilt": {
+        "type": "string"
+      },
+      "yearBuiltLabel": {
+        "type": "string"
+      },
+      "availableSize": {
+        "type": "string"
+      },
+      "availableSizeLabel": {
+        "type": "string"
+      },
+      "contigSize": {
+        "type": "string"
+      },
+      "contigSizeLabel": {
+        "type": "string"
+      },
+      "primaryRentData": {
+        "type": "string"
+      },
+      "primaryRentService": {
+        "type": "string"
+      },
+      "rentLabel": {
+        "type": "object",
+        "properties": {
+          "primaryRentLabel": {
+            "type": "string"
+          }
+        }
+      },
+      "priceAreaLabel": {
+        "type": "string"
+      },
+      "units": {
+        "type": "string"
+      },
+      "unitsLabel": {
+        "type": "string"
+      },
+      "zoning": {
+        "type": "string"
+      },
+      "isForLease": {
+        "type": "boolean"
+      },
+      "isForSale": {
+        "type": "boolean"
+      },
+      "market": {
+        "type": "string"
+      },
+      "submarket": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "rentUnit": {
+        "type": "string"
+      },
+      "rentBldg": {
+        "type": "string"
+      },
+      "rentBldgLabel": {
+        "type": "string"
+      },
+      "vacancy": {
+        "type": "string"
+      },
+      "averageRoomSize": {
+        "type": "string"
+      },
+      "averageRoomSizeLabel": {
+        "type": "string"
+      },
+      "website": {
+        "type": "string"
+      },
+      "availability": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "addressHeader",
+      "addressLine2",
+      "addressLine3",
+      "availableSize",
+      "availableSizeLabel",
+      "breeamRating",
+      "buildingSize",
+      "buildingSizeLabel",
+      "constructionStatus",
+      "contigSize",
+      "contigSizeLabel",
+      "energyStarRating",
+      "id",
+      "isForLease",
+      "isForSale",
+      "landSize",
+      "landSizeLabel",
+      "leedRating",
+      "market",
+      "nabersRating",
+      "priceAreaLabel",
+      "propertyId",
+      "propertyType",
+      "rentLabel",
+      "starRating",
+      "submarket",
+      "units",
+      "unitsLabel",
+      "yearBuilt",
+      "yearBuiltLabel"
+    ]
+  },
+  "source": "V1"
+}

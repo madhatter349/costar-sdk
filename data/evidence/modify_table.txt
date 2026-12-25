@@ -1,0 +1,88 @@
+Modify Table Layout
+Select the columns you would like displayed in your result set.
+Note that the Address column will always be present.
+Available fields
+Selected fields
+Building Park
+Map Page
+Month Built
+Year Built
+Month Renov
+Year Renov
+Total Buildings
+Zoning
+Property ID
+Constr Start
+Country
+Continent
+Subcontinent
+Origination Amount
+Origination Date
+Maturity Date
+Originator
+Interest Rate
+Interest Rate Type
+Collateral Type
+Loan Type
+Condo
+Building Name
+Star Rating
+Green Rating
+Class
+Status
+Units
+Style
+RBA/GLA
+Secondary Type
+Market
+Submarket
+City
+State
+ZIP Code
+County
+Sales Company
+Sales Contact
+Sale Price
+Price/SF
+Sale Status
+Sale Method
+Last Sale Date
+Last Sale Price
+Land(AC)
+Built/Renov
+Stories
+Price/Unit
+Cap Rate
+Availability %
+Vacancy %
+Average Unit SF
+Avg Asking/Unit
+Avg Asking/SF
+Avg Effective/Unit
+Avg Effective/SF
+Avg Concessions %
+% Studios Units
+% 1-bed Units
+% 2-bed Units
+% 3-bed Units
+% 4-bed Units
+Rent Type
+Affordable Type
+Market Segment
+Parking Spaces/Unit
+Parking Spaces
+Days On Market
+Fund
+True Owner
+Recorded Owner
+Flood Risk
+Flood Zone
+FEMA Map Date
+FEMA Map Identifier
+FIRM Id
+FIRM Panel Number
+SFHA
+Floodplain Area
+Default Layout
+Cancel
+Apply

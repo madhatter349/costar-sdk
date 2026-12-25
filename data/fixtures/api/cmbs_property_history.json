@@ -1,0 +1,32 @@
+{
+  "loans": [
+    {
+      "dataSourceId": 0,
+      "loanType": "<string>",
+      "dataSource": "<string>",
+      "propertyLoanId": 0,
+      "propertyLoanCollateralId": 0,
+      "loanStatus": "<string>",
+      "originationDate": "<string>",
+      "maturityDate": "<string>",
+      "originationBalance": "<string>",
+      "originator": "<string>",
+      "isActive": false,
+      "disposedDate": "<string>"
+    },
+    {
+      "dataSourceId": 0,
+      "loanType": "<string>",
+      "dataSource": "<string>",
+      "propertyLoanId": 0,
+      "propertyLoanCollateralId": 0,
+      "loanStatus": "<string>",
+      "originationDate": "<string>",
+      "maturityDate": "<string>",
+      "originationBalance": "<string>",
+      "originator": "<string>",
+      "isActive": false,
+      "disposedDate": "<string>"
+    }
+  ]
+}

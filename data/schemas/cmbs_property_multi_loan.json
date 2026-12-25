@@ -1,0 +1,54 @@
+{
+  "name": "cmbs_property_multi_loan",
+  "endpoint": "GET https://product.costar.com/home/api/v1/cmbs/properties/:id/multi-loan",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "numOfActive": {
+        "type": "integer"
+      },
+      "ids": {
+        "type": "array"
+      },
+      "priorLoan": {
+        "type": "object",
+        "properties": {
+          "originationDate": {
+            "type": "string"
+          },
+          "maturityDate": {
+            "type": "string"
+          },
+          "originationBalance": {
+            "type": "string"
+          },
+          "updatedDate": {
+            "type": "string"
+          },
+          "disposedDate": {
+            "type": "string"
+          },
+          "monthYearDisposedDate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "disposedDate",
+          "maturityDate",
+          "monthYearDisposedDate",
+          "originationBalance",
+          "originationDate",
+          "updatedDate"
+        ]
+      }
+    },
+    "required": [
+      "ids",
+      "numOfActive",
+      "priorLoan"
+    ]
+  },
+  "source": "V1"
+}

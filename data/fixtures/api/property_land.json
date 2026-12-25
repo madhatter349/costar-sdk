@@ -1,0 +1,11 @@
+{
+  "grossArea": "<string>",
+  "buildingFar": "<string>",
+  "secondaryGrossArea": "<string>",
+  "dimensions": "<string>",
+  "zoning": "<string>",
+  "countryCode": "<string>",
+  "propertyType": 0,
+  "areaUnit": "<string>",
+  "secondaryAreaUnit": "<string>"
+}

@@ -1,0 +1,158 @@
+{
+  "name": "search_properties_count",
+  "endpoint": "POST https://product.costar.com/home/api/v1/search/properties/count",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "BoundingBox": {
+            "type": "object",
+            "properties": {
+              "UpperLeft": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              },
+              "LowerRight": {
+                "type": "object",
+                "properties": {
+                  "Latitude": {
+                    "type": "integer"
+                  },
+                  "Longitude": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "Latitude",
+                  "Longitude"
+                ]
+              }
+            },
+            "required": [
+              "LowerRight",
+              "UpperLeft"
+            ]
+          },
+          "Geography": {
+            "type": "object",
+            "properties": {
+              "Filter": {
+                "type": "object",
+                "properties": {
+                  "FilterType": {
+                    "type": "integer"
+                  },
+                  "Ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "FilterType",
+                  "Ids"
+                ]
+              }
+            },
+            "required": [
+              "Filter"
+            ]
+          },
+          "Property": {
+            "type": "object",
+            "properties": {
+              "PropertyTypes": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "Loan": {
+                "type": "object",
+                "properties": {
+                  "HasLoan": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "HasLoan"
+                ]
+              },
+              "Building": {
+                "type": "object",
+                "properties": {
+                  "ConstructionStatuses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "ConstructionStatuses"
+                ]
+              }
+            },
+            "required": [
+              "PropertyTypes"
+            ]
+          },
+          "ListingType": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "BoundingBox",
+          "ListingType",
+          "Property"
+        ]
+      }
+    },
+    "required": [
+      "criteria"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "PropertyCount": {
+        "type": "integer"
+      },
+      "UnitCount": {
+        "type": "integer"
+      },
+      "ShoppingCenterCount": {
+        "type": "integer"
+      },
+      "SpaceCount": {
+        "type": "integer"
+      },
+      "RoomCount": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "PropertyCount",
+      "ShoppingCenterCount",
+      "SpaceCount",
+      "UnitCount"
+    ]
+  },
+  "source": "V2"
+}

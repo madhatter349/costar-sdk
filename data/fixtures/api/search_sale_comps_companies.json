@@ -1,0 +1,69 @@
+{
+  "companies": [
+    {
+      "Id": 0,
+      "CompanyName": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "CompanyAddress": "<string>",
+      "NoOfSalesInSearch": "<string>",
+      "SaleValueInSearch": "<string>",
+      "BuyerBrokerRecentSaleCount": "<string>",
+      "BuyerBrokerRecentSaleValue": "<string>",
+      "ListingBrokerRecentSaleCount": "<string>",
+      "ListingBrokerRecentSaleValue": "<string>",
+      "PropertiesOwned": "<string>",
+      "SFOwned": "<string>",
+      "PrimaryPractice": "<string>",
+      "Type": "<string>",
+      "OwnerType": "<string>",
+      "Website": "<string>",
+      "Phone": "<string>",
+      "City": "<string>",
+      "State": "<string>",
+      "Zip": "<string>"
+    },
+    {
+      "Id": 0,
+      "CompanyName": {
+        "id": 0,
+        "key": "<string>",
+        "name": "<string>",
+        "type": 0
+      },
+      "CompanyAddress": "<string>",
+      "NoOfSalesInSearch": "<string>",
+      "SaleValueInSearch": "<string>",
+      "BuyerBrokerRecentSaleCount": "<string>",
+      "ListingBrokerRecentSaleCount": "<string>",
+      "PropertiesOwned": "<string>",
+      "SFOwned": "<string>",
+      "PrimaryPractice": "<string>",
+      "Type": "<string>",
+      "OwnerType": "<string>",
+      "Website": "<string>",
+      "Phone": "<string>",
+      "City": "<string>",
+      "State": "<string>",
+      "Zip": "<string>"
+    }
+  ],
+  "resultId": "<string>",
+  "companyPins": [
+    {
+      "i": 0,
+      "c": 0,
+      "v": 0,
+      "m": 0
+    },
+    {
+      "i": 0,
+      "c": 0,
+      "v": 0,
+      "m": 0
+    }
+  ]
+}

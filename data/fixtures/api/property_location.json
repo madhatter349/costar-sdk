@@ -1,0 +1,16 @@
+{
+  "deliveryAddress": "<string>",
+  "postalCode": "<string>",
+  "submarket": "<string>",
+  "cluster": "<string>",
+  "locationType": "<string>",
+  "county": "<string>",
+  "state": "<string>",
+  "city": "<string>",
+  "subDivision": "<string>",
+  "market": "<string>",
+  "cbsa": "<string>",
+  "dma": "<string>",
+  "country": "<string>",
+  "countryCode": "<string>"
+}

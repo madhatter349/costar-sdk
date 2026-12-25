@@ -1,0 +1,106 @@
+{
+  "name": "property_contacts",
+  "endpoint": "POST /home/api/v1/properties/contacts",
+  "request_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "propertyId": {
+        "type": "integer"
+      },
+      "detailContext": {
+        "type": "object",
+        "properties": {
+          "propertyTypeId": {
+            "type": "integer"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "integer"
+          },
+          "longitude": {
+            "type": "integer"
+          },
+          "fundKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "countryCode",
+          "fundKey",
+          "latitude",
+          "longitude",
+          "propertyTypeId"
+        ]
+      }
+    },
+    "required": [
+      "detailContext",
+      "propertyId"
+    ]
+  },
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "trueOwner": {
+        "type": "string"
+      },
+      "recordedOwner": {
+        "type": "string"
+      },
+      "hotelOperator": {
+        "type": "string"
+      },
+      "ownerType": {
+        "type": "string"
+      },
+      "developer": {
+        "type": "string"
+      },
+      "propertyManager": {
+        "type": "string"
+      },
+      "architect": {
+        "type": "string"
+      },
+      "primaryLeasing": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sublet": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "saleBroker": {
+        "type": "string"
+      },
+      "freeHolder": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "architect",
+      "developer",
+      "freeHolder",
+      "hotelOperator",
+      "ownerType",
+      "primaryLeasing",
+      "propertyManager",
+      "recordedOwner",
+      "saleBroker",
+      "sublet",
+      "trueOwner"
+    ]
+  },
+  "source": "V1 batch"
+}

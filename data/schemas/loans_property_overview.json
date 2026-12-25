@@ -1,0 +1,35 @@
+{
+  "name": "loans_property_overview",
+  "endpoint": "GET https://product.costar.com/home/api/v1/loans/properties/:id/overview",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "activeLoans": {
+        "type": "array"
+      },
+      "historyCount": {
+        "type": "integer"
+      },
+      "notesCount": {
+        "type": "integer"
+      },
+      "hasRecentCMBSLoan": {
+        "type": "boolean"
+      },
+      "hasRecentNonCMBSLoan": {
+        "type": "boolean"
+      },
+      "hasNonCMBSHistory": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "activeLoans",
+      "historyCount",
+      "notesCount"
+    ]
+  },
+  "source": "V1"
+}

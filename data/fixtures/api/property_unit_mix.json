@@ -1,0 +1,29 @@
+{
+  "propertyId": 0,
+  "summaryItems": [
+    {
+      "askingRentPerUnit": "<string>",
+      "askingRentPerArea": "<string>",
+      "averageArea": "<string>",
+      "averageAskingRentPerOccupantBed": "<string>",
+      "bedroom": "<string>",
+      "concessions": "<string>",
+      "isTotal": false,
+      "unitMixUnits": "<string>",
+      "unitMixBeds": "<string>"
+    },
+    {
+      "askingRentPerUnit": "<string>",
+      "askingRentPerArea": "<string>",
+      "averageArea": "<string>",
+      "averageAskingRentPerOccupantBed": "<string>",
+      "bedroom": "<string>",
+      "concessions": "<string>",
+      "isTotal": false,
+      "unitMixUnits": "<string>",
+      "unitMixBeds": "<string>"
+    }
+  ],
+  "updatedDate": "<string>",
+  "areaUnit": "<string>"
+}

@@ -1,0 +1,1258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "2026-12-25",
+  "source": "Authorized CoStar Mac Chrome 159 XHR captures, V1+V2",
+  "tool_count": 13,
+  "tools": [
+    {
+      "name": "costar_search_properties",
+      "description": "Search the current CoStar /home/api/v1 property contract. Returns up to 100 property rows, all result pins (capped at 2,000 by the API), optional count, and pagination metadata.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/properties/list",
+        "POST /home/api/v1/search/properties/count"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "RateBasis": {
+                "type": "string",
+                "default": "year"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "default": "USD"
+              },
+              "BuildingAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "secondaryAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "AreaUom": {
+                "type": "string",
+                "default": "AC"
+              },
+              "lengthUnit": {
+                "type": "string",
+                "default": "FT"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Observed CoStar display preferences; optional on requests."
+          },
+          "include_count": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_pins": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "properties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true,
+              "description": "A captured property list row (134 flattened fields observed). The complete type-only shape is in schemas/api/search_properties_list.response.schema.json."
+            }
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "i": {
+                  "type": "integer",
+                  "description": "Property id."
+                },
+                "c": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Latitude/longitude pair."
+                },
+                "cc": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "pt": {
+                  "type": "integer"
+                },
+                "ad": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "i"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page_size": {
+                "type": "integer"
+              },
+              "page_number": {
+                "type": "integer"
+              },
+              "returned": {
+                "type": "integer"
+              },
+              "pins_returned": {
+                "type": "integer"
+              },
+              "pins_capped": {
+                "type": "boolean"
+              },
+              "exhaustive": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "page_size",
+              "page_number",
+              "returned",
+              "pins_returned",
+              "pins_capped"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "properties",
+          "pins",
+          "pagination"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "page_size maximum observed: 100",
+        "searchResult.Pins cap observed: 2,000",
+        "Pins are exact below the cap; partition criteria when count > 2,000"
+      ]
+    },
+    {
+      "name": "costar_get_properties_by_ids",
+      "description": "Hydrate up to 100 property ids with the full list-row shape. This is the observed page-2 transport for a large result set.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/properties/list/by-ids"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "RateBasis": {
+                "type": "string",
+                "default": "year"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "default": "USD"
+              },
+              "BuildingAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "secondaryAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "AreaUom": {
+                "type": "string",
+                "default": "AC"
+              },
+              "lengthUnit": {
+                "type": "string",
+                "default": "FT"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Observed CoStar display preferences; optional on requests."
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "properties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true,
+              "description": "A captured property list row (134 flattened fields observed). The complete type-only shape is in schemas/api/search_properties_list.response.schema.json."
+            }
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "properties"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "Observed id count: 100"
+      ]
+    },
+    {
+      "name": "costar_get_property_ownership",
+      "description": "Get per-property true owners and recorded/contact ownership fields.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "GET /home/api/v1/properties/{propertyId}/owners",
+        "POST /home/api/v1/properties/contacts"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "owners": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "contacts": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "property_id",
+          "owners",
+          "contacts"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "Owner records can be empty; do not infer ownership from a missing record."
+      ]
+    },
+    {
+      "name": "costar_get_property_financing",
+      "description": "Get per-property loan overview, CMBS loan history, and multi-loan summary.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "GET /home/api/v1/loans/properties/{propertyId}/overview",
+        "GET /home/api/v1/cmbs/properties/{propertyId}/history",
+        "GET /home/api/v1/cmbs/properties/{propertyId}/multi-loan"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "overview": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "cmbs_history": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "multi_loan": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "property_id",
+          "overview",
+          "cmbs_history",
+          "multi_loan"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "An empty history is a valid result."
+      ]
+    },
+    {
+      "name": "costar_get_property_sales",
+      "description": "Get the property's sale summary, prior-sales list, and nearby sale comparables.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/properties/sale",
+        "GET /home/api/v1/sale-comps/prior-sales?propertyId={propertyId}",
+        "GET /home/api/v1/sale-comps/nearby-comparables?propertyId={propertyId}"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "include_prior_sales": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_nearby_comparables": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "sale": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "prior_sales": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nearby_comparables": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "property_id",
+          "sale"
+        ],
+        "additionalProperties": false
+      },
+      "limits": []
+    },
+    {
+      "name": "costar_get_property_construction",
+      "description": "Get construction/building header, building construction events, unit mix, and land facts.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "GET /home/api/v1/properties/{propertyId}/header",
+        "POST /home/api/v1/properties/building",
+        "GET /home/api/v1/properties/{propertyId}/unit-mix",
+        "POST /home/api/v1/properties/land"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "header": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "building": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "unit_mix": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "land": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "property_id",
+          "header",
+          "building",
+          "unit_mix",
+          "land"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "constructionEvents[] eventType/eventDate is the direct construction timeline."
+      ]
+    },
+    {
+      "name": "costar_get_property_changes",
+      "description": "Get paginated property change history (RBA, space, leasing company, rent and other recorded changes).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/properties/changes"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "from_date": {
+            "type": "string",
+            "default": "1969-12-31"
+          },
+          "to_date": {
+            "type": "string"
+          },
+          "change_type": {
+            "type": "integer",
+            "default": 0
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "sort_field": {
+            "type": "string",
+            "default": "ChangeDate"
+          },
+          "sort_order": {
+            "type": "integer",
+            "default": 1
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "change_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "changes",
+          "total_count"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "pageSize 20 observed; 100 is the largest UI list size, not yet tested for changes."
+      ]
+    },
+    {
+      "name": "costar_search_property_owners",
+      "description": "Aggregate property owners over the current search criteria (company/owner ranking with in-search SF, units and vacancy).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/properties/owners"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "owner_super_type": {
+            "type": "integer",
+            "default": 0
+          },
+          "sort_field": {
+            "type": "string",
+            "default": "NumUnits"
+          },
+          "sort_order": {
+            "type": "integer",
+            "default": 1
+          },
+          "product_mode": {
+            "type": "integer",
+            "default": 11
+          }
+        },
+        "required": [
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_owners_count": {
+            "type": "integer"
+          },
+          "property_count": {
+            "type": "integer"
+          },
+          "max_property_owner_page_count": {
+            "type": "integer"
+          },
+          "formatted_property_owners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "property_owner_data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "is_mf_owner_included": {
+            "type": "boolean"
+          },
+          "location_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "property_owners_count",
+          "property_count",
+          "formatted_property_owners"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "Observed 100 formatted rows and 584 propertyOwnerData rows for a 584-owner result."
+      ]
+    },
+    {
+      "name": "costar_search_sale_comps",
+      "description": "Search sale comps in the current criteria and return one page of placards, result pins, and optional entity/property counts.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/sale-comps/placards",
+        "POST /home/api/v1/search/sale-comps/counts"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "RateBasis": {
+                "type": "string",
+                "default": "year"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "default": "USD"
+              },
+              "BuildingAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "secondaryAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "AreaUom": {
+                "type": "string",
+                "default": "AC"
+              },
+              "lengthUnit": {
+                "type": "string",
+                "default": "FT"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Observed CoStar display preferences; optional on requests."
+          },
+          "include_counts": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "placards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "i": {
+                  "type": "integer",
+                  "description": "Property id."
+                },
+                "c": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Latitude/longitude pair."
+                },
+                "cc": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "pt": {
+                  "type": "integer"
+                },
+                "ad": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "i"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "search_result": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "pagination": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "placards",
+          "pins",
+          "search_result",
+          "pagination"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "page_size 100 and Pins cap 2,000 observed"
+      ]
+    },
+    {
+      "name": "costar_get_sale_comps_by_key_ids",
+      "description": "Hydrate up to 100 sale-comp key ids with full sale-comp rows.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/sale-comps/list/by-key-ids"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "RateBasis": {
+                "type": "string",
+                "default": "year"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "default": "USD"
+              },
+              "BuildingAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "secondaryAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "AreaUom": {
+                "type": "string",
+                "default": "AC"
+              },
+              "lengthUnit": {
+                "type": "string",
+                "default": "FT"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Observed CoStar display preferences; optional on requests."
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sale_comps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sale_comps"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "Observed 100 ids → 100 saleComp rows"
+      ]
+    },
+    {
+      "name": "costar_search_sale_comp_companies",
+      "description": "Aggregate sale-comp companies for buyer/seller/broker intelligence. association_type 1 was observed for the Buyers tab.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/search/sale-comps/companies"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+          },
+          "association_type": {
+            "type": "integer",
+            "default": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "sort_field": {
+            "type": "string",
+            "default": "SaleValue"
+          },
+          "sort_order": {
+            "type": "integer",
+            "default": 1
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "RateBasis": {
+                "type": "string",
+                "default": "year"
+              },
+              "CurrencyCode": {
+                "type": "string",
+                "default": "USD"
+              },
+              "BuildingAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "secondaryAreaUnit": {
+                "type": "string",
+                "default": "SF"
+              },
+              "AreaUom": {
+                "type": "string",
+                "default": "AC"
+              },
+              "lengthUnit": {
+                "type": "string",
+                "default": "FT"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Observed CoStar display preferences; optional on requests."
+          }
+        },
+        "required": [
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "company_pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "i": {
+                  "type": "integer"
+                },
+                "c": {
+                  "type": "number"
+                },
+                "v": {
+                  "type": "integer"
+                },
+                "m": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "i"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "companies",
+          "company_pins"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "association_type other values not verified; observed company page 100, companyPins 2,000"
+      ]
+    },
+    {
+      "name": "costar_get_property_market_context",
+      "description": "Get market conditions, demographics, traffic, transit, and assessment context for one property.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "POST /home/api/v1/properties/market-conditions",
+        "POST /home/api/v1/properties/demographics",
+        "POST /home/api/v1/properties/traffic",
+        "POST /home/api/v1/properties/transit",
+        "POST /home/api/v1/properties/assessment"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "property_id": {
+            "type": "integer"
+          },
+          "market_conditions": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "demographics": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "traffic": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "transit": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "assessment": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "property_id",
+          "market_conditions",
+          "demographics",
+          "traffic",
+          "transit",
+          "assessment"
+        ],
+        "additionalProperties": false
+      },
+      "limits": []
+    },
+    {
+      "name": "costar_get_geo_hierarchy",
+      "description": "Read the available continent/country/subcontinent hierarchy used by CoStar geography filters.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "endpoints": [
+        "GET /home/api/v1/search/geo/continents?productId={productId}",
+        "GET /home/api/v1/search/geo/countries?productId={productId}",
+        "GET /home/api/v1/search/geo/subcontinents?productId={productId}"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "integer",
+            "default": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "continents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "subcontinents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "continents",
+          "countries",
+          "subcontinents"
+        ],
+        "additionalProperties": false
+      },
+      "limits": [
+        "Observed productId=1: 4 continents, 222 countries, 15 subcontinents."
+      ]
+    }
+  ]
+}

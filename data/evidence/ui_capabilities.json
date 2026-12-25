@@ -1,0 +1,70 @@
+{
+  "note": "UI capability labels captured from the authenticated Mac Chrome 159 session; no property values.",
+  "top_navigation": [
+    "News",
+    "Properties",
+    "Leasing",
+    "Sales",
+    "Owners",
+    "Tenants",
+    "Directory",
+    "Markets",
+    "Public Record",
+    "Manage Listings",
+    "STR Benchmark"
+  ],
+  "property_search_tabs": [
+    "Properties",
+    "Sale Comps",
+    "Owners",
+    "Demographics"
+  ],
+  "property_view_switchers": [
+    "MAP",
+    "LIST",
+    "ANALYTICS"
+  ],
+  "property_list_toolbar": [
+    "Filters",
+    "Sort",
+    "Save",
+    "Reports",
+    "More"
+  ],
+  "more_menu": [
+    "Add Properties",
+    "Export",
+    "Edit Results",
+    "Confirm Availability",
+    "Added/Removed"
+  ],
+  "filter_tabs": [
+    "Search",
+    "Location",
+    "Primary",
+    "Building",
+    "For Sale",
+    "Loan",
+    "Tenants",
+    "Contacts",
+    "Funds",
+    "More"
+  ],
+  "filter_panel_text_file": "filters_panel.txt",
+  "modify_table_fields_file": "modify_table.txt",
+  "sale_comps_subtabs": [
+    "Sale Comps",
+    "Buyers",
+    "Sellers",
+    "Buyer Brokers",
+    "Listing Brokers",
+    "Lenders"
+  ],
+  "sale_comps_view_switchers": [
+    "MAP",
+    "LIST",
+    "ANALYTICS"
+  ],
+  "add_properties_dialog": "Lookup a property by address or name to add it to your results.",
+  "modify_table_dialog": "Select the columns you would like displayed in your result set. Address is always present."
+}

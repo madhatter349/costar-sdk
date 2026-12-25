@@ -1,0 +1,688 @@
+{
+  "note": "Selected V2 request shapes, values preserved only for filters/pagination metadata. Large id arrays summarized.",
+  "examples": [
+    {
+      "observedAt": "2026-12-25T15:37:52.885Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:37:52.885Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:37:54.807Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:37:54.808Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:40:08.825Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ],
+            "Loan": {
+              "HasLoan": true
+            }
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:40:08.825Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ],
+            "Loan": {
+              "HasLoan": true
+            }
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:42:33.834Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ],
+            "Building": {
+              "ConstructionStatuses": [
+                4
+              ]
+            },
+            "Loan": {
+              "HasLoan": true
+            }
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:42:33.834Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Geography": {
+            "Filter": {
+              "FilterType": 142,
+              "Ids": [
+                5447
+              ]
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ],
+            "Building": {
+              "ConstructionStatuses": [
+                4
+              ]
+            },
+            "Loan": {
+              "HasLoan": true
+            }
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:43:13.807Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:43:13.807Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:44:22.286Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/list/by-ids",
+      "request": {
+        "ids": {
+          "count": 100,
+          "first": [
+            160275,
+            8815927,
+            12709081
+          ]
+        },
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:45:48.220Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/for-sale/pins",
+      "request": {
+        "criteria": {
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:46:37.164Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/count",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:46:37.336Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/owners",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.758161,
+              "Longitude": -74.0082262
+            },
+            "LowerRight": {
+              "Latitude": 40.743452,
+              "Longitude": -73.9840799
+            }
+          },
+          "Property": {
+            "PropertyTypes": [
+              11
+            ]
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "ownerSuperType": 0,
+        "sortOption": {
+          "Order": 1,
+          "SortField": "NumUnits"
+        },
+        "alerts": {
+          "alertedFirst": false,
+          "alertedPropertyIds": []
+        },
+        "productMode": 11
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:46:58.212Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/properties/sale-comps/by-ids",
+      "request": {
+        "propertyIds": {
+          "count": 1074,
+          "first": [
+            10105615,
+            1314918,
+            10293428
+          ]
+        },
+        "pageNumber": 1,
+        "pageSize": 100,
+        "fromDate": "2026-09-26",
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:49:48.420Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/sale-comps/placards",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.85505915350739,
+              "Longitude": -74.13817086352539
+            },
+            "LowerRight": {
+              "Latitude": 40.68266904044628,
+              "Longitude": -73.84806313647461
+            }
+          },
+          "Sale": {
+            "SaleComp": {
+              "ReturnPortfoliosAsIndividuals": true,
+              "ExcludeNonArmsLength": true,
+              "SaleStatuses": [
+                5,
+                4,
+                3,
+                2
+              ],
+              "SoldDate": {
+                "Minimum": "2024-12-25T15:00:00.000Z"
+              }
+            }
+          },
+          "ListingType": 0
+        },
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "pageSize": 100,
+        "pageNumber": 1
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:49:48.420Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/sale-comps/counts",
+      "request": {
+        "criteria": {
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.85505915350739,
+              "Longitude": -74.13817086352539
+            },
+            "LowerRight": {
+              "Latitude": 40.68266904044628,
+              "Longitude": -73.84806313647461
+            }
+          },
+          "Sale": {
+            "SaleComp": {
+              "ReturnPortfoliosAsIndividuals": true,
+              "ExcludeNonArmsLength": true,
+              "SaleStatuses": [
+                5,
+                4,
+                3,
+                2
+              ],
+              "SoldDate": {
+                "Minimum": "2024-12-25T15:00:00.000Z"
+              }
+            }
+          },
+          "ListingType": 0
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:50:15.813Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/sale-comps/list/by-key-ids",
+      "request": {
+        "ids": {
+          "count": 100,
+          "first": [
+            100655841,
+            100655851,
+            100575701
+          ]
+        },
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT",
+          "ChildCompMode": true
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-25T15:50:37.243Z",
+      "method": "POST",
+      "path": "/home/api/v1/search/sale-comps/companies",
+      "request": {
+        "criteria": {
+          "SortOptions": [
+            {
+              "SortField": "SaleValue",
+              "Order": 1
+            }
+          ],
+          "BoundingBox": {
+            "UpperLeft": {
+              "Latitude": 40.85505915350739,
+              "Longitude": -74.13817086352539
+            },
+            "LowerRight": {
+              "Latitude": 40.68266904044628,
+              "Longitude": -73.84806313647461
+            }
+          },
+          "Sale": {
+            "SaleComp": {
+              "ReturnPortfoliosAsIndividuals": true,
+              "ExcludeNonArmsLength": true,
+              "SaleStatuses": [
+                5,
+                4,
+                3,
+                2
+              ],
+              "SoldDate": {
+                "Minimum": "2024-12-25T15:00:00.000Z"
+              }
+            }
+          },
+          "ListingType": 0
+        },
+        "pageSize": 100,
+        "pageNumber": 1,
+        "preferences": {
+          "RateBasis": "year",
+          "CurrencyCode": "USD",
+          "BuildingAreaUnit": "SF",
+          "secondaryAreaUnit": "SF",
+          "AreaUom": "AC",
+          "lengthUnit": "FT"
+        },
+        "associationType": 1
+      }
+    }
+  ]
+}

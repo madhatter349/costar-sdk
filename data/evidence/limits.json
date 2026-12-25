@@ -1,0 +1,69 @@
+{
+  "note": "Observed V2 UI/API limits and counts, no property values.",
+  "property_list_page_size_ui_options": [
+    20,
+    50,
+    75,
+    100
+  ],
+  "property_list_page_size_observed": 100,
+  "property_list_page_size_v1_observed": 20,
+  "property_rows_returned_for_page_size_100": 100,
+  "property_pins_cap_observed": 2000,
+  "property_pins_examples": {
+    "all_multifamily_map_placards": {
+      "total_count": 51486,
+      "pins": 2000
+    },
+    "nyc_viewport_list": {
+      "total_count": 1074,
+      "pins": 1074
+    },
+    "postcode_10001_list": {
+      "total_count": 332,
+      "pins": 332
+    }
+  },
+  "page_2_transport": "POST /home/api/v1/search/properties/list/by-ids",
+  "page_2_ids_source": "searchResult.Pins[100:200] exact match",
+  "owners_search": {
+    "property_count": 1074,
+    "property_owners_count": 584,
+    "formatted_property_owners_page": 100,
+    "property_owner_data_rows": 584,
+    "max_property_owner_page_count": 584,
+    "is_mf_owner_included": true,
+    "page_size": 100,
+    "owner_super_type": 0,
+    "sort_field": "NumUnits"
+  },
+  "sale_comps_search": {
+    "entity_count": 7344,
+    "property_count": 6693,
+    "sold_date_min": "2024-12-25T15:00:00.000Z",
+    "page_size": 100,
+    "placards_page": 100,
+    "pins": 2000,
+    "list_by_key_ids_page": 100,
+    "companies_page": 100,
+    "company_pins": 2000,
+    "association_type": 1
+  },
+  "property_sale_comps_by_ids": {
+    "property_ids_input": 1074,
+    "from_date": "2026-09-26",
+    "sale_comp_count": 6
+  },
+  "for_sale_pins_observed": 1970,
+  "export_limit": 500,
+  "geo_counts": {
+    "continents": 4,
+    "countries": 222,
+    "subcontinents": 15
+  },
+  "ui_modify_table_unique_columns": 80,
+  "map_viewport_implicit_bbox": {
+    "after_clear_explicit_filters_property_count": 1074,
+    "without_bbox_multifamily_count": 51486
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "street": "<string>",
+      "crossStreet": "<string>",
+      "crossStreetDirection": "<string>",
+      "trafficVol": "<string>",
+      "year": "<string>",
+      "distance": "<string>",
+      "provider": null
+    },
+    {
+      "street": "<string>",
+      "crossStreet": "<string>",
+      "crossStreetDirection": "<string>",
+      "trafficVol": "<string>",
+      "year": "<string>",
+      "distance": "<string>",
+      "provider": null
+    }
+  ]
+}

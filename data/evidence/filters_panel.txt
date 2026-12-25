@@ -1,0 +1,337 @@
+Search
+Location
+Primary
+Building
+For Sale
+Loan
+Tenants
+Contacts
+Funds
+More
+Listing Type
+CoStar Rating
+Search on unit attributes for For Sale Condo units
+# of Units
+Select
+Avg Asking Rent
+
+All Beds
+Avg Effective Rent
+
+All Beds
+Market Segment
+Select
+Rent Type
+Select
+Affordable Type
+Select
+Exclusions/Inclusions
+Exclude All
+Condos
+Exclude All
+Co-Ops
+Construction Status
+Existing
+Under Construction
+Under Renovation
+Demolished
+Converted
+Proposed
+Final Planning
+Deferred
+Abandoned
+In an Opportunity Zone
+NNN Investment
+Media
+Matterport 3D Exterior
+Matterport 3D Interior
+Brochures
+Building
+CoStar Rating
+# of Units
+Select
+In an Opportunity Zone
+Avg Asking Rent
+
+All Beds
+Avg Effective Rent
+
+All Beds
+Availability %
+Vacancy %
+Market Segment
+Select
+Rent Type
+Select
+Affordable Type
+Select
+Style
+Single-Family Home
+Townhome
+Garden
+Low-Rise
+Mid-Rise
+Hi-Rise
+Unit Mix
+Studio
+1 Bed
+2 Bed
+3 Bed
+4+ Bed
+Secondary Type
+Apartments
+Dormitory
+Construction Status
+Existing
+Under Construction
+Under Renovation
+Demolished
+Converted
+Proposed
+Final Planning
+Deferred
+Abandoned
+Building Use
+Select
+Building Use Size
+Select
+Year Built
+Land Area
+Building FAR
+Property Size
+Select
+Avg Unit Size
+Class
+Include Unclassified
+A
+B
+C
+F
+Unit Features
+Select
+Community Features
+Select
+Stories
+Parking
+Select
+Year Renovated
+Elevators
+Select
+Construction Type
+Select
+Zoning
+Parcel Numbers
+Property Name
+Property ID
+Green Rating
+LEED Certified
+Energy Star
+BREEAM Rating
+Select
+NABERS Rating
+Select
+Subway / Rail Proximity
+Airport Located Within
+Keyword Search
+Property Notes
+Space Notes
+Sale Notes
+My Data
+Match all keywords
+Match any keywords
+For Sale
+Sale Price
+
+Include Undisclosed Sale Price
+Ten-X Auctions
+Select
+Tenure
+Freehold
+Long Leasehold
+Sale Status
+Active
+Under Contract
+Pending
+Escrow
+Investment Type
+Select
+Sale Type
+Investment
+Owner User
+Sale Method
+Select
+Include Only
+Exclude All
+Exclusions/Inclusions
+Select
+Cap Rate
+Days On Market
+Sale Conditions
+Select
+Loan
+Has a Loan?
+Yes
+No
+Origination Amount
+Origination Date
+Select Date
+Maturity Date
+Select Date
+Include Unknown
+Loan Type
+Select Type
+Term (Months)
+Collateral
+Single
+Multiple
+Originator
+Interest Rate Type
+Fixed
+Variable
+Interest Rate
+Include Unknown
+Advanced CMBS Search
+CMBS Status
+Active
+Includes
+Select
+Pay Status
+Select Status
+Watchlist
+Current
+Previous
+Never
+Modification
+Yes
+No
+Special Servicing
+Current
+Previous
+Never
+Current Balance
+Origination DSCR
+Most Recent DSCR
+Origination LTV
+Most Recent LTV
+Interest Only
+Full
+Partial
+No
+Balloon Maturity
+Yes
+No
+Prepayment
+Select Status
+Date
+Include Changes Only
+Select Date
+Servicer
+Special Servicer
+Tenants
+Tenant
+Retail Advanced Search
+Saved Templates
+Select existing template...
+Delete TemplateSave Template
+Properties
+Proximity
+miles of a
+Contacts
+All Types
+True Owner
+Leasing
+Sales
+Developer
+Property Manager
+Architect
+Recorded Owner
+Owner Type
+Select
+Funds
+Fund
+Status
+Select
+Property Type
+Select
+Strategy
+Select
+Structure
+Select
+Geographic Focus
+Select Geography
+Fund Size
+Dry Powder
+AUM
+Target IRR - Gross
+Target IRR - Net
+Demographics
+Canada
+United Kingdom
+United States
+Find all properties or centers where:
+2023 Avg HH Income
+within
+2023 Population
+within
+Total Employees
+within
+Find all properties or centers where:
+My Data
+My Data allows you to create and filter on customized sets of fields associated with properties in CoStar.
+You don't have any My Data sets created
+
+To create a My Data set:
+Navigate to a property’s Detail Page – My Data tab
+Select ‘Manage Data Sets’
+Select ‘Create New Data Set’
+Sale Comps
+Last Sale Date
+Select Date
+Include no record of prior sales
+Recording Date
+Select Date
+Sale Price
+Publication Date
+Select Date
+Cap Rate
+Financed Sale
+Yes
+No
+Sale Type
+Investment
+Owner User
+Sale Conditions
+Select
+True Seller
+True Buyer
+Exclude
+Bulk Portfolio Sales
+Multi-Property Sales
+Business Park Sales
+Condo Sales
+Sold For Land Value
+Flood Risk
+Flood Risk Area
+Undetermined
+Moderate to Low
+High Risk
+High Risk Coastal
+Flood Risk Zone
+B and X
+C and X
+A
+AE
+A1-30
+AH
+AO
+AR
+A99
+V
+VE, V1-30
+D
+Floodplain Area
+100-year Floodplain
+500-year Floodplain
+Show properties not within a FEMA Flood Risk Zone
+Show Criteria
+Analytic FiltersClearDone

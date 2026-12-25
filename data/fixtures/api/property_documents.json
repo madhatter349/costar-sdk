@@ -1,0 +1,18 @@
+[
+  {
+    "entityType": 0,
+    "entityName": "<string>",
+    "items": [
+      {
+        "name": "<string>",
+        "url": "<string>",
+        "extension": "<string>"
+      },
+      {
+        "name": "<string>",
+        "url": "<string>",
+        "extension": "<string>"
+      }
+    ]
+  }
+]

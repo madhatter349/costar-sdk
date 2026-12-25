@@ -1,0 +1,73 @@
+{
+  "name": "cmbs_property_history",
+  "endpoint": "GET https://product.costar.com/home/api/v1/cmbs/properties/:id/history",
+  "request_schema": null,
+  "response_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "loans": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "dataSourceId": {
+              "type": "integer"
+            },
+            "loanType": {
+              "type": "string"
+            },
+            "dataSource": {
+              "type": "string"
+            },
+            "propertyLoanId": {
+              "type": "integer"
+            },
+            "propertyLoanCollateralId": {
+              "type": "integer"
+            },
+            "loanStatus": {
+              "type": "string"
+            },
+            "originationDate": {
+              "type": "string"
+            },
+            "maturityDate": {
+              "type": "string"
+            },
+            "originationBalance": {
+              "type": "string"
+            },
+            "originator": {
+              "type": "string"
+            },
+            "isActive": {
+              "type": "boolean"
+            },
+            "disposedDate": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dataSource",
+            "dataSourceId",
+            "disposedDate",
+            "isActive",
+            "loanStatus",
+            "loanType",
+            "maturityDate",
+            "originationBalance",
+            "originationDate",
+            "originator",
+            "propertyLoanCollateralId",
+            "propertyLoanId"
+          ]
+        }
+      }
+    },
+    "required": [
+      "loans"
+    ]
+  },
+  "source": "V1"
+}
