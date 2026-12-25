@@ -163,9 +163,9 @@ class CoStarClient:
             "criteria": dict(criteria),
             "pageSize": page_size,
             "pageNumber": page_number,
+            "preferences": dict(preferences or DEFAULT_PREFERENCES),
+            "alerts": {"alertedFirst": False, "alertedPropertyIds": []},
         }
-        if preferences is not None:
-            body["preferences"] = dict(preferences)
         response = self._request("POST", "/home/api/v1/search/properties/list", body)
         data = response.data
         if not isinstance(data, Mapping) or not isinstance(data.get("properties"), list):
@@ -202,9 +202,7 @@ class CoStarClient:
         ids = [int(i) for i in ids]
         if not ids or len(ids) > BY_IDS_MAX:
             raise ValidationError("ids must contain 1..%d values" % BY_IDS_MAX)
-        body = {"ids": ids}
-        if preferences is not None:
-            body["preferences"] = dict(preferences)
+        body = {"ids": ids, "preferences": dict(preferences or DEFAULT_PREFERENCES)}
         response = self._request("POST", "/home/api/v1/search/properties/list/by-ids", body)
         data = response.data
         if not isinstance(data, Mapping) or not isinstance(data.get("properties"), list):

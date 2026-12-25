@@ -96,6 +96,18 @@ class ClientFixtureTest(unittest.TestCase):
         self.assertTrue(geo.countries)
         self.assertTrue(geo.subcontinents)
 
+    def test_observed_list_defaults_and_by_ids_preferences(self):
+        transport = FixtureTransport.from_directory(FIXTURES)
+        client = CoStarClient(transport)
+        client.search_properties(self.criteria, include_count=False)
+        body = transport.calls[0].body
+        self.assertIn("preferences", body)
+        self.assertIn("alerts", body)
+        self.assertEqual(body["preferences"]["CurrencyCode"], "USD")
+        client.get_properties_by_ids([1])
+        by_ids_body = transport.calls[1].body
+        self.assertIn("preferences", by_ids_body)
+
     def test_cache_prevents_duplicate_transport_call(self):
         transport = FixtureTransport.from_directory(FIXTURES)
         cache = TTLCache(ttl_seconds=3600)
