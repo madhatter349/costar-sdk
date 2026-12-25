@@ -56,6 +56,21 @@ page = client.search_properties(property_criteria())
 The bridge is the home-IP, browser-owned adapter. The SDK never holds a CoStar
 cookie or JWT; it sends only a logical `/home/api/v1` request.
 
+## Measured collection limits (Linux live, 2026-12-25)
+
+- `search/properties/list` accepted `pageSize: 2000` (332-row slice in one
+  request; 2,000 global rows in one request). `pageNumber > 1` returned 0 rows
+  on a Pins-capped result, so large scopes need partitioning.
+- `search/properties/list/by-ids` accepted 2,000 ids in one request.
+- `__batch__` accepted 10 subrequests (11+ returned 413), with
+  `orpc-batch: buffered` and a detail-summary referrer.
+- `search/changes/list` is the list-view bulk change feed; status is
+  `OK`, `NoResults`, or `TooMany`; pageSize 100 worked, 1000 was rejected.
+  It does not include ownership or financing changes.
+
+See the canonical repo's `docs/collection-maxx-20261225.md` for full measured
+numbers, field coverage, budgets and refresh frequencies.
+
 ## Modules
 
 | Module | Responsibility |
@@ -63,7 +78,7 @@ cookie or JWT; it sends only a logical `/home/api/v1` request.
 | `transport.py` | `Request`/`Response`, `BridgeTransport`, deterministic `FixtureTransport`, recording wrapper |
 | `errors.py` | stable error codes, HTTP status mapping, no-retry 403 envelope |
 | `criteria.py` | observed filter builders, deep merge, canonical criteria hash |
-| `pagination.py` | page size 100, Pins cap 2,000, by-ids 100, export 500, page-2 pin slicing |
+| `pagination.py` | list page size 2,000, Pins cap 2,000, by-ids 2,000, batch 10, export 500, page-2 pin slicing |
 | `models.py` | typed `PropertySummary`, owner refs, pins, search/detail/aggregate pages |
 | `normalize.py` | raw list row -> canonical property + field provenance |
 | `provenance.py` | `FieldProvenance`, `RecordProvenance`, `FreshnessPolicy` |
