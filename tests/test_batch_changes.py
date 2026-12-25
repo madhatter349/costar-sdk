@@ -70,6 +70,22 @@ class BatchAndChangesTest(unittest.TestCase):
         with self.assertRaises(Exception):
             c.export_properties(list(range(501)), ["2"])
 
+    def test_new_construction_fields_are_canonical(self):
+        from costar_sdk import normalize_property
+        p = normalize_property({
+            "PropertyId": 1, "ConstructionStatus": "Under Construction",
+            "ConstructionBeginDate": "Jan 2025", "MonthBuilt": "Mar",
+            "YearBuilt": 2027, "Units": "120", "DeveloperName": "Dev Co",
+            "PropertyManager": "PM Co", "OriginationAmount": "$10,000,000",
+            "Originator": "Bank", "SalesContact": "Agent", "DaysOnMarket": "12",
+        })
+        self.assertEqual(p.construction_status, "Under Construction")
+        self.assertEqual(p.construction_begin_date, "Jan 2025")
+        self.assertEqual((p.month_built, p.year_built), ("Mar", 2027))
+        self.assertEqual(p.developer_name, "Dev Co")
+        self.assertEqual(p.originator, "Bank")
+        self.assertEqual(p.days_on_market, 12)
+
     def test_units_and_year_criteria_shape(self):
         c = property_criteria(
             bbox=bounding_box((71.428864, -179.625856), (18.9249, -66.940119)),
