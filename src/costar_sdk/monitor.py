@@ -9,6 +9,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from .history import ChangeSet, diff_properties, new_change_set
 from .models import PropertySummary
 from .provenance import isoformat, parse_datetime, utcnow
+from .normalize import normalize_property
 
 
 @dataclass(frozen=True)
@@ -137,3 +138,41 @@ class Monitor:
                 str(pid): isoformat(ts) for pid, ts in sorted(self.last_seen.items())
             },
         }
+
+    def to_dict(self) -> dict:
+        """Full serializable state: raw rows + observation timestamps."""
+        known = {}
+        for pid, prop in sorted(self.known.items()):
+            prov = prop.provenance
+            known[str(pid)] = {
+                "raw": dict(prop.raw),
+                "observed_at": isoformat(prov.observed_at) if prov else isoformat(self.last_seen.get(pid) or utcnow()),
+                "capture_id": prov.capture_id if prov else None,
+                "source": prov.source if prov else "web_api_v1",
+                "endpoint": prov.endpoint if prov else "POST /home/api/v1/search/properties/list",
+            }
+        return {
+            "version": 1,
+            "known": known,
+            "last_seen": {str(pid): isoformat(ts) for pid, ts in sorted(self.last_seen.items())},
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "Monitor":
+        known = {}
+        last_seen = {}
+        for pid, item in (data.get("known") or {}).items():
+            raw = item.get("raw") or {}
+            observed_at = parse_datetime(item.get("observed_at")) or utcnow()
+            prop = normalize_property(
+                raw, source=item.get("source") or "web_api_v1",
+                endpoint=item.get("endpoint") or "POST /home/api/v1/search/properties/list",
+                observed_at=observed_at, capture_id=item.get("capture_id"),
+            )
+            known[int(pid)] = prop
+            last_seen[int(pid)] = observed_at
+        for pid, ts in (data.get("last_seen") or {}).items():
+            parsed = parse_datetime(ts)
+            if parsed is not None:
+                last_seen[int(pid)] = parsed
+        return cls(known=known, last_seen=last_seen)

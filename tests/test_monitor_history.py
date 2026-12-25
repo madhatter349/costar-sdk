@@ -108,6 +108,16 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(removed, (101,))
         self.assertEqual(m.known, {})
 
+    def test_monitor_state_round_trip(self):
+        m = Monitor()
+        m.observe(prop(), now=NOW)
+        restored = Monitor.from_dict(m.to_dict())
+        self.assertEqual(set(restored.known), {101})
+        self.assertEqual(restored.known[101].units, 120)
+        self.assertEqual(restored.known[101].address, "1 Main St")
+        self.assertEqual(restored.last_seen[101], NOW)
+        self.assertEqual(restored.observe(prop(), now=NOW).kind, "unchanged")
+
     def test_history_log_and_rows(self):
         changes = diff_properties(prop(), dataclasses.replace(prop(), units=121), observed_at=NOW)
         log = HistoryLog()

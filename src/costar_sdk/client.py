@@ -68,9 +68,11 @@ class CoStarClient:
                 )
         response = self.transport.request(Request(method.upper(), path, body))
         response.raise_for_status()
-        if response.data is None:
+        if response.data is None and response.status not in (200, 204):
             raise SchemaDrift("empty response from %s %s" % (method, path))
-        if self.cache is not None:
+        if response.data is None and response.status == 200 and (response.text or "").strip() not in ("", "null"):
+            raise SchemaDrift("empty response from %s %s" % (method, path))
+        if self.cache is not None and response.data is not None:
             self.cache.set(key, response.data, endpoint="%s %s" % (method, path),
                            observed_at=response.observed_at,
                            capture_id=response.capture_id)
@@ -233,8 +235,8 @@ class CoStarClient:
         )
         return OwnershipSnapshot(
             property_id=int(property_id),
-            owners=dict(owners_resp.data),
-            contacts=dict(contacts_resp.data),
+            owners=dict(owners_resp.data or {}),
+            contacts=dict(contacts_resp.data or {}),
             provenance=self._record_provenance(owners_resp, ("owners",)),
         )
 
@@ -244,9 +246,9 @@ class CoStarClient:
         multi = self._request("GET", "/home/api/v1/cmbs/properties/%d/multi-loan" % property_id)
         return FinancingSnapshot(
             property_id=int(property_id),
-            overview=dict(overview.data),
-            history=dict(history.data),
-            multi_loan=dict(multi.data),
+            overview=dict(overview.data or {}),
+            history=dict(history.data or {}),
+            multi_loan=dict(multi.data or {}),
             provenance=self._record_provenance(overview, ("overview", "history", "multi_loan")),
         )
 
@@ -270,9 +272,9 @@ class CoStarClient:
         ) if include_nearby_comparables else None
         return SalesSnapshot(
             property_id=int(property_id),
-            sale=dict(sale.data),
-            prior_sales=dict(prior.data) if prior else {},
-            nearby_comparables=dict(nearby.data) if nearby else {},
+            sale=dict(sale.data or {}),
+            prior_sales=dict(prior.data or {}) if prior else {},
+            nearby_comparables=dict(nearby.data or {}) if nearby else {},
             provenance=self._record_provenance(sale, ("sale", "prior_sales", "nearby_comparables")),
         )
 
@@ -293,10 +295,10 @@ class CoStarClient:
         )
         return ConstructionSnapshot(
             property_id=int(property_id),
-            header=dict(header.data),
-            building=dict(building.data),
-            unit_mix=dict(unit_mix.data),
-            land=dict(land.data),
+            header=dict(header.data or {}),
+            building=dict(building.data or {}),
+            unit_mix=dict(unit_mix.data or {}),
+            land=dict(land.data or {}),
             provenance=self._record_provenance(header, ("header", "building", "unit_mix", "land")),
         )
 
@@ -360,11 +362,11 @@ class CoStarClient:
         first = next(iter(responses.values()))
         return MarketContext(
             property_id=int(property_id),
-            market_conditions=dict(responses["market_conditions"].data),
-            demographics=dict(responses["demographics"].data),
-            traffic=dict(responses["traffic"].data),
-            transit=dict(responses["transit"].data),
-            assessment=dict(responses["assessment"].data),
+            market_conditions=dict(responses["market_conditions"].data or {}),
+            demographics=dict(responses["demographics"].data or {}),
+            traffic=dict(responses["traffic"].data or {}),
+            transit=dict(responses["transit"].data or {}),
+            assessment=dict(responses["assessment"].data or {}),
             provenance=self._record_provenance(first, tuple(responses)),
         )
 

@@ -5,6 +5,7 @@ from costar_sdk import (
     CoStarClient,
     FixtureTransport,
     PropertyListPage,
+    Response,
     TTLCache,
 )
 from costar_sdk.criteria import property_criteria, sale_comp_criteria
@@ -104,6 +105,25 @@ class ClientFixtureTest(unittest.TestCase):
         self.assertEqual(first.property_count, second.property_count)
         self.assertEqual(len(transport.calls), 1)
         self.assertEqual(cache.hits, 1)
+
+
+class EmptyDetailTransport:
+    def __init__(self):
+        self.calls = []
+    def request(self, req):
+        self.calls.append(req.endpoint())
+        return Response(status=204, data=None, request=req)
+
+
+class EmptyResponseTest(unittest.TestCase):
+    def test_204_detail_sections_are_valid_empty_objects(self):
+        transport = EmptyDetailTransport()
+        client = CoStarClient(transport)
+        snap = client.get_property_financing(101)
+        self.assertEqual(snap.overview, {})
+        self.assertEqual(snap.history, {})
+        self.assertEqual(snap.multi_loan, {})
+        self.assertEqual(len(transport.calls), 3)
 
 
 if __name__ == "__main__":
