@@ -16,6 +16,7 @@ from .criteria import (
 from .delivery import (
     MAX_WHATSAPP_CHARS,
     delivery_bundle,
+    has_high_signal,
     hub_events,
     property_link,
     whatsapp_message,
@@ -116,5 +117,5 @@ __all__ = [
     "ChangeSet", "FieldChange", "diff_properties", "HistoryLog",
     "BatchResult", "BulkChangesPage", "ExportResult", "parse_xlsx", "PropertySaleCompPage",
     "FieldProvenance", "RecordProvenance", "FreshnessPolicy",
-    "whatsapp_message", "hub_events", "delivery_bundle",
+    "whatsapp_message", "hub_events", "delivery_bundle", "has_high_signal",
 ]

@@ -14,6 +14,7 @@ from costar_sdk import (
     Monitor,
     delivery_bundle,
     diff_properties,
+    has_high_signal,
     hub_events,
     normalize_property,
     whatsapp_message,
@@ -156,6 +157,19 @@ class DeliveryTest(unittest.TestCase):
         )
         text = whatsapp_message([rent, owner])
         self.assertLess(text.index("1 Owner St"), text.index("2 Rent St"))
+
+    def test_high_signal_predicate_ignores_rent_only_churn(self):
+        rent = ChangeSet(
+            property_id=2, observed_at=NOW, address="2 Rent St",
+            changes=(FieldChange("average_asking_per_unit", 1000, 1001),),
+        )
+        owner = ChangeSet(
+            property_id=1, observed_at=NOW, address="1 Owner St",
+            changes=(FieldChange("true_owner", "A", "B"),),
+        )
+        self.assertFalse(has_high_signal([rent]))
+        self.assertTrue(has_high_signal([rent, owner]))
+        self.assertTrue(has_high_signal([new_change_set(prop())]))
 
     def test_new_event_and_truncation(self):
         new = new_change_set(prop())

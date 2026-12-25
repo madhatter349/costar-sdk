@@ -30,6 +30,20 @@ ALERT_PRIORITY_FIELDS = frozenset({
 })
 
 
+def has_high_signal(change_sets: Sequence[ChangeSet]) -> bool:
+    """True when the set contains a new/removed property or a priority field.
+
+    Rent, occupancy and availability churn stays in the Hub feed but does not
+    wake the phone on its own.
+    """
+    for item in change_sets:
+        if item.kind in ("new", "removed"):
+            return True
+        if any(change.field in ALERT_PRIORITY_FIELDS for change in item.changes):
+            return True
+    return False
+
+
 def _alert_rank(item: ChangeSet) -> tuple:
     """New properties first, then high-signal field changes, then the rest."""
     if item.kind == "new":
