@@ -1,5 +1,11 @@
 # CoStar SDK — one shared read-only contract
 
+> **Pinned collection invariant (2026-12-26): exports are forbidden.** Never
+> call CoStar's XLSX/CSV export functionality for collection or enrichment. Use
+> authorized direct application surfaces only; report a field as a limitation
+> if it cannot be collected directly. `/exports/*` remains a capability
+> definition, not a collection path.
+
 Shared Python SDK and authoritative capability registry for CoStar property
 intelligence. It is the single source for:
 
@@ -78,7 +84,7 @@ numbers, field coverage, budgets and refresh frequencies.
 | `transport.py` | `Request`/`Response`, `BridgeTransport`, deterministic `FixtureTransport`, recording wrapper |
 | `errors.py` | stable error codes, HTTP status mapping, no-retry 403 envelope |
 | `criteria.py` | observed filter builders, deep merge, canonical criteria hash |
-| `pagination.py` | list page size 2,000, Pins cap 2,000, by-ids 2,000, batch 10, export 500, page-2 pin slicing |
+| `pagination.py` | list page size 2,000, Pins cap 2,000, by-ids 2,000, batch 10, legacy export 500, page-2 pin slicing |
 | `models.py` | typed `PropertySummary`, owner refs, pins, search/detail/aggregate pages |
 | `normalize.py` | raw list row -> canonical property + field provenance |
 | `provenance.py` | `FieldProvenance`, `RecordProvenance`, `FreshnessPolicy` |

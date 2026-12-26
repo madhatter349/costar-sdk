@@ -148,6 +148,10 @@ surfaces. The captured Properties and Sale Comps view switchers include
 
 ### Customizable tables and supported exports
 
+> Collection invariant (2026-12-26): `/exports/*` is a capability definition
+> only. The live collection engine never calls it; no XLSX/CSV export jobs and
+> no export-based fallbacks.
+
 - `GET /users/me/list-view-layouts` was observed (5 calls) and
   `PUT /users/me/list-view-layouts` is the likely save endpoint; the dialog
   exposed 80 unique column labels, including construction start, loan
