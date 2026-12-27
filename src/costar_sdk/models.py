@@ -114,6 +114,41 @@ class PropertySummary:
     fund_key: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    building_park: Optional[str] = None
+    ceiling_height: Optional[str] = None
+    condo: Optional[str] = None
+    continent: Optional[str] = None
+    country_name: Optional[str] = None
+    docks: Optional[str] = None
+    drive_ins: Optional[str] = None
+    electric_utility: Optional[str] = None
+    fema_map_date: Optional[str] = None
+    fema_map_identifier: Optional[str] = None
+    firm_id: Optional[str] = None
+    firm_panel_number: Optional[str] = None
+    flood_plain_area: Optional[str] = None
+    green_rating: Optional[Mapping[str, Any]] = None
+    hotel_expansion_number_of_rooms: Optional[str] = None
+    hotel_scale: Optional[str] = None
+    institution_name: Optional[str] = None
+    is_power_listing: Optional[bool] = None
+    location_type: Optional[str] = None
+    map_page: Optional[str] = None
+    num_of_beds: Optional[str] = None
+    percent_four_bed: Optional[str] = None
+    percent_one_bed: Optional[str] = None
+    percent_studios: Optional[str] = None
+    percent_three_bed: Optional[str] = None
+    percent_two_bed: Optional[str] = None
+    sewer: Optional[str] = None
+    sfha: Optional[str] = None
+    style: Optional[str] = None
+    subcontinent: Optional[str] = None
+    submarket_cluster: Optional[str] = None
+    tmi: Optional[str] = None
+    total_buildings: Optional[str] = None
+    typical_floor_size_sf: Optional[str] = None
+    year_built_renovated: Optional[str] = None
     raw: Mapping[str, Any] = field(default_factory=dict, compare=False)
     provenance: Optional[RecordProvenance] = field(default=None, compare=False)
 

@@ -79,6 +79,24 @@ class NormalizationTest(unittest.TestCase):
         self.assertEqual(rows[0]["run_id"], "run-1")
         self.assertEqual(rows[0]["layer"], "canonical")
 
+    def test_unmapped_native_fields_are_canonical(self):
+        row = copy.deepcopy(ROW)
+        row.update({
+            "InstitutionName": "University of Delaware",
+            "IsPowerListing": True,
+            "GreenRating": {"isEnergyStar": True, "isLeed": False},
+            "SubmarketCluster": "Central",
+            "YearBuiltRenovated": "2018",
+            "PercentOneBed": "45.0",
+        })
+        p = normalize_property(row, observed_at=NOW)
+        self.assertEqual(p.institution_name, "University of Delaware")
+        self.assertTrue(p.is_power_listing)
+        self.assertEqual(p.green_rating["isEnergyStar"], True)
+        self.assertEqual(p.submarket_cluster, "Central")
+        self.assertEqual(p.year_built_renovated, "2018")
+        self.assertEqual(p.percent_one_bed, "45.0")
+
     def test_unchanged_diff_has_no_changes(self):
         changes = diff_properties(prop(), prop(), observed_at=NOW)
         self.assertFalse(changes.changed)
@@ -173,6 +191,9 @@ class DeliveryTest(unittest.TestCase):
 
     def test_new_event_and_truncation(self):
         new = new_change_set(prop())
+        self.assertEqual(new.kind, "new")
+        self.assertEqual(new.changes[0].field, "new")
+        self.assertEqual(new.changes[0].new, "1 Main St")
         events = hub_events([new])
         self.assertEqual(events[0]["field"], "new")
         self.assertEqual(events[0]["new"], "1 Main St")

@@ -139,10 +139,14 @@ def diff_properties(
 
 
 def new_change_set(prop: PropertySummary) -> ChangeSet:
+    observed_at = prop.provenance.observed_at if prop.provenance else utcnow()
     return ChangeSet(
         property_id=prop.property_id,
-        observed_at=prop.provenance.observed_at if prop.provenance else utcnow(),
-        changes=(),
+        observed_at=observed_at,
+        changes=(FieldChange(
+            field="new", old=None, new=prop.display_name,
+            source="web_api_v1", endpoint="coverage", observed_at=observed_at,
+        ),),
         kind="new",
         address=prop.display_name,
     )

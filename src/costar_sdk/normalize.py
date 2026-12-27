@@ -87,6 +87,41 @@ PROPERTY_FIELD_MAP = {
     "fund_key": "FundKey",
     "latitude": "Latitude",
     "longitude": "Longitude",
+    "building_park": "BuildingPark",
+    "ceiling_height": "CeilingHeight",
+    "condo": "Condo",
+    "continent": "Continent",
+    "country_name": "CountryName",
+    "docks": "Docks",
+    "drive_ins": "DriveIns",
+    "electric_utility": "ElectricUtility",
+    "fema_map_date": "FemaMapDate",
+    "fema_map_identifier": "FemaMapIdentifier",
+    "firm_id": "FirmId",
+    "firm_panel_number": "FirmPanelNumber",
+    "flood_plain_area": "FloodPlainArea",
+    "green_rating": "GreenRating",
+    "hotel_expansion_number_of_rooms": "HotelExpansionNumberOfRooms",
+    "hotel_scale": "HotelScale",
+    "institution_name": "InstitutionName",
+    "is_power_listing": "IsPowerListing",
+    "location_type": "LocationType",
+    "map_page": "MapPage",
+    "num_of_beds": "NumOfBeds",
+    "percent_four_bed": "PercentFourBed",
+    "percent_one_bed": "PercentOneBed",
+    "percent_studios": "PercentStudios",
+    "percent_three_bed": "PercentThreeBed",
+    "percent_two_bed": "PercentTwoBed",
+    "sewer": "Sewer",
+    "sfha": "Sfha",
+    "style": "Style",
+    "subcontinent": "Subcontinent",
+    "submarket_cluster": "SubmarketCluster",
+    "tmi": "TMI",
+    "total_buildings": "TotalBuildings",
+    "typical_floor_size_sf": "TypicalFloorSizeSF",
+    "year_built_renovated": "YearBuiltRenovated",
 }
 
 _NUMBER_RE = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?")
@@ -116,6 +151,18 @@ def _number(value: Any) -> Optional[float]:
 def _int(value: Any) -> Optional[int]:
     number = _number(value)
     return int(number) if number is not None else None
+
+
+def _bool(value: Any) -> Optional[bool]:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in ("true", "1", "yes", "y"):
+            return True
+        if text in ("false", "0", "no", "n"):
+            return False
+    return None
 
 
 def _owners(value: Any) -> Tuple[OwnerRef, ...]:
@@ -197,8 +244,18 @@ def normalize_property(
         "sale_status", "last_sale_date", "origination_date", "maturity_date",
         "interest_rate_type", "collateral_type", "fund", "flood_risk",
         "flood_zone", "zoning", "property_manager", "loan_type", "country_code", "fund_key",
+        "building_park", "ceiling_height", "condo", "continent", "country_name", "docks",
+        "drive_ins", "electric_utility", "fema_map_date", "fema_map_identifier", "firm_id",
+        "firm_panel_number", "flood_plain_area", "hotel_expansion_number_of_rooms",
+        "hotel_scale", "institution_name", "location_type", "map_page", "num_of_beds",
+        "percent_four_bed", "percent_one_bed", "percent_studios", "percent_three_bed",
+        "percent_two_bed", "sewer", "sfha", "style", "subcontinent", "submarket_cluster",
+        "tmi", "total_buildings", "typical_floor_size_sf", "year_built_renovated",
     ):
         values[canonical] = _text(values.get(canonical))
+    values["is_power_listing"] = _bool(values.get("is_power_listing"))
+    if not isinstance(values.get("green_rating"), Mapping):
+        values["green_rating"] = None
     values["true_owner"] = _owners(row.get("TrueOwner"))
     values["recorded_owner"] = _owners(row.get("RecordedOwner"))
 
