@@ -97,6 +97,33 @@ class NormalizationTest(unittest.TestCase):
         self.assertEqual(p.year_built_renovated, "2018")
         self.assertEqual(p.percent_one_bed, "45.0")
 
+    def test_new_fields_do_not_fire_on_baseline_reload(self):
+        row = copy.deepcopy(ROW)
+        row.update({
+            "InstitutionName": "Baseline Institution",
+            "YearBuiltRenovated": "2018",
+            "SubmarketCluster": "Baseline Cluster",
+        })
+        monitor = Monitor.from_dict({"known": {"101": {
+            "raw": row, "observed_at": isoformat(NOW),
+            "source": "web_api_v1", "endpoint": "POST /x",
+        }}})
+        current = normalize_property(row, observed_at=NOW)
+        changes = diff_properties(monitor.known[101], current, observed_at=NOW)
+        self.assertFalse(changes.changed, [c.field for c in changes.changes])
+
+    def test_new_field_change_is_detected(self):
+        row = copy.deepcopy(ROW)
+        row.update({"InstitutionName": "Old Institution", "YearBuiltRenovated": "2018"})
+        before = normalize_property(row, observed_at=NOW)
+        row2 = copy.deepcopy(row)
+        row2["InstitutionName"] = "New Institution"
+        row2["YearBuiltRenovated"] = "2019"
+        after = normalize_property(row2, observed_at=NOW)
+        changes = diff_properties(before, after, observed_at=NOW)
+        self.assertEqual({c.field for c in changes.changes},
+                         {"institution_name", "year_built_renovated"})
+
     def test_unchanged_diff_has_no_changes(self):
         changes = diff_properties(prop(), prop(), observed_at=NOW)
         self.assertFalse(changes.changed)
