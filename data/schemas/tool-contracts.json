@@ -23,7 +23,7 @@
           "criteria": {
             "type": "object",
             "additionalProperties": true,
-            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Building.Multifamily {Condos, Cooperative}, Property.Loan.HasLoan, Sale.SaleComp {SoldDate.Minimum, SaleStatuses, ExcludeNonArmsLength, ReturnPortfoliosAsIndividuals}, and ListingType. SoldDate supports Minimum only (no Maximum). Do not invent enum values that were not observed."
           },
           "page_size": {
             "type": "integer",
@@ -660,7 +660,7 @@
           "criteria": {
             "type": "object",
             "additionalProperties": true,
-            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Building.Multifamily {Condos, Cooperative}, Property.Loan.HasLoan, Sale.SaleComp {SoldDate.Minimum, SaleStatuses, ExcludeNonArmsLength, ReturnPortfoliosAsIndividuals}, and ListingType. SoldDate supports Minimum only (no Maximum). Do not invent enum values that were not observed."
           },
           "page_size": {
             "type": "integer",
@@ -774,12 +774,12 @@
           "criteria": {
             "type": "object",
             "additionalProperties": true,
-            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Building.Multifamily {Condos, Cooperative}, Property.Loan.HasLoan, Sale.SaleComp {SoldDate.Minimum, SaleStatuses, ExcludeNonArmsLength, ReturnPortfoliosAsIndividuals}, and ListingType. SoldDate supports Minimum only (no Maximum). Do not invent enum values that were not observed."
           },
           "page_size": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 100,
+            "maximum": 2000,
             "default": 100
           },
           "page_number": {
@@ -909,12 +909,12 @@
         "additionalProperties": false
       },
       "limits": [
-        "page_size 100 and Pins cap 2,000 observed"
+        "page_size 2,000 accepted; Pins cap 2,000 observed"
       ]
     },
     {
       "name": "costar_get_sale_comps_by_key_ids",
-      "description": "Hydrate up to 100 sale-comp key ids with full sale-comp rows.",
+      "description": "Hydrate up to 2,000 sale-comp key ids with full sale-comp rows.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -933,7 +933,7 @@
               "type": "integer"
             },
             "minItems": 1,
-            "maxItems": 100
+            "maxItems": 2000
           },
           "preferences": {
             "type": "object",
@@ -999,7 +999,7 @@
         "additionalProperties": false
       },
       "limits": [
-        "Observed 100 ids → 100 saleComp rows"
+        "Observed 100 ids → 100 rows; 2026-12-30 live accepted 2,000 ids → 2,227 rows"
       ]
     },
     {
@@ -1020,7 +1020,7 @@
           "criteria": {
             "type": "object",
             "additionalProperties": true,
-            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Loan.HasLoan, and ListingType. Do not invent enum values that were not observed."
+            "description": "CoStar search criteria. Observed fields include BoundingBox {UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] (Under Construction), Property.Building.Multifamily {Condos, Cooperative}, Property.Loan.HasLoan, Sale.SaleComp {SoldDate.Minimum, SaleStatuses, ExcludeNonArmsLength, ReturnPortfoliosAsIndividuals}, and ListingType. SoldDate supports Minimum only (no Maximum). Do not invent enum values that were not observed."
           },
           "association_type": {
             "type": "integer",

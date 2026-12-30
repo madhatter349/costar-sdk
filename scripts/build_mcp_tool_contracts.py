@@ -80,8 +80,11 @@ CRITERIA = {
         "CoStar search criteria. Observed fields include BoundingBox "
         "{UpperLeft,LowerRight}, Geography.Filter {FilterType,Ids}, "
         "Property.PropertyTypes [11], Property.Building.ConstructionStatuses [4] "
-        "(Under Construction), Property.Loan.HasLoan, and ListingType. "
-        "Do not invent enum values that were not observed."
+        "(Under Construction), Property.Building.Multifamily {Condos, Cooperative}, "
+        "Property.Loan.HasLoan, Sale.SaleComp {SoldDate.Minimum, SaleStatuses, "
+        "ExcludeNonArmsLength, ReturnPortfoliosAsIndividuals}, and ListingType. "
+        "SoldDate supports Minimum only (no Maximum). Do not invent enum values "
+        "that were not observed."
     ),
 }
 
@@ -322,7 +325,7 @@ tools = [
         obj(
             {
                 "criteria": CRITERIA,
-                "page_size": {"type": "integer", "minimum": 1, "maximum": 100, "default": 100},
+                "page_size": {"type": "integer", "minimum": 1, "maximum": 2000, "default": 100},
                 "page_number": {"type": "integer", "minimum": 1, "default": 1},
                 "preferences": PREFERENCES,
                 "include_counts": {"type": "boolean", "default": True},
@@ -339,15 +342,15 @@ tools = [
             },
             required=["placards", "pins", "search_result", "pagination"],
         ),
-        ["page_size 100 and Pins cap 2,000 observed"],
+        ["page_size 2,000 accepted; Pins cap 2,000 observed"],
     ),
     tool(
         "costar_get_sale_comps_by_key_ids",
-        "Hydrate up to 100 sale-comp key ids with full sale-comp rows.",
+        "Hydrate up to 2,000 sale-comp key ids with full sale-comp rows.",
         ["POST /home/api/v1/search/sale-comps/list/by-key-ids"],
         obj(
             {
-                "ids": array({"type": "integer"}, minItems=1, maxItems=100),
+                "ids": array({"type": "integer"}, minItems=1, maxItems=2000),
                 "preferences": PREFERENCES,
             },
             required=["ids"],
@@ -356,7 +359,7 @@ tools = [
             {"sale_comps": array(OBJECT), "result_id": nullable(STRING)},
             required=["sale_comps"],
         ),
-        ["Observed 100 ids → 100 saleComp rows"],
+        ["Observed 100 ids → 100 rows; 2026-12-30 live accepted 2,000 ids → 2,227 rows"],
     ),
     tool(
         "costar_search_sale_comp_companies",

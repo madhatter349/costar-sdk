@@ -598,7 +598,7 @@ class CoStarClient:
         preferences: Optional[Mapping[str, Any]] = None,
         include_counts: bool = True,
     ) -> SaleCompSearchPage:
-        assert_bounds(page_size=page_size)
+        assert_bounds(page_size=page_size, page_size_max=SALE_COMP_PAGE_SIZE_MAX)
         if page_number < 1:
             raise ValidationError("page_number must be >= 1")
         body = {

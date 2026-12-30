@@ -104,7 +104,25 @@ def sale_comp_criteria(
     listing_type: int = 0,
     exclude_non_arms_length: bool = True,
     return_portfolios_as_individuals: bool = True,
+    property_types: Optional[Sequence[int]] = None,
+    condos: Optional[bool] = None,
+    cooperative: Optional[bool] = None,
 ) -> dict:
+    """Build a Sale Comps search criteria object.
+
+    ``SoldDate`` only supports ``Minimum`` in the observed schema (there is no
+    maximum), so a bounded window is done by pulling since the start and
+    filtering the rows by date.
+
+    ``property_types`` adds ``Property.PropertyTypes`` (11 = Multifamily).
+    ``condos`` / ``cooperative`` add
+    ``Property.Building.Multifamily.Condos`` / ``Cooperative``.  On the
+    sale-comps endpoint those two flags behaved as exclusions in the
+    2026-12-30 NYC probe: ``Condos:1`` removed 78 of 2,691 multifamily comps,
+    ``Cooperative:1`` removed 8, and both removed 86 (2,691 -> 2,605).  A
+    residual handful of condo rows can remain, so also check the placard's
+    ``IsAllCondos``.
+    """
     sale_comp: dict = {
         "ReturnPortfoliosAsIndividuals": bool(return_portfolios_as_individuals),
         "ExcludeNonArmsLength": bool(exclude_non_arms_length),
@@ -116,6 +134,16 @@ def sale_comp_criteria(
         "Sale": {"SaleComp": sale_comp},
         "ListingType": int(listing_type),
     }
+    if property_types is not None:
+        prop: dict = {"PropertyTypes": [int(x) for x in property_types]}
+        if condos is not None or cooperative is not None:
+            mf: dict = {}
+            if condos is not None:
+                mf["Condos"] = 1 if condos else 0
+            if cooperative is not None:
+                mf["Cooperative"] = 1 if cooperative else 0
+            prop["Building"] = {"Multifamily": mf}
+        criteria["Property"] = prop
     if geography:
         criteria["Geography"] = copy.deepcopy(dict(geography))
     if bbox:
