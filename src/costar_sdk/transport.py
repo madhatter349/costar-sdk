@@ -106,6 +106,14 @@ class BridgeTransport:
         self.refresh_path = refresh_path
         self.batch_referrer = batch_referrer
         self._context_ready = not auto_refresh
+        # Measured bridge HTTP accounting. The bridge is the local external
+        # interface; these are actual request/response bytes for each POST.
+        self.metrics = {
+            "http_requests": 0, "request_http": 0, "refresh_http": 0,
+            "request_bytes": 0, "response_bytes": 0,
+            "app_context_http": 0, "app_context_response_bytes": 0,
+            "failed_requests": 0,
+        }
 
     def _headers(self) -> dict:
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
@@ -114,25 +122,48 @@ class BridgeTransport:
         return headers
 
     def _post(self, path: str, payload: Mapping[str, Any], timeout: Optional[float] = None) -> Any:
+        body = json.dumps(payload).encode()
         req = urllib.request.Request(
             self.base_url + path,
-            data=json.dumps(payload).encode(),
+            data=body,
             headers=self._headers(),
             method="POST",
         )
+        self.metrics["request_bytes"] += len(body)
         try:
             with urllib.request.urlopen(req, timeout=timeout or self.timeout) as resp:
-                return json.loads(resp.read().decode() or "{}")
+                raw = resp.read()
+                self.metrics["response_bytes"] += len(raw)
+                out = json.loads(raw.decode() or "{}")
         except urllib.error.HTTPError as exc:
+            self.metrics["failed_requests"] += 1
             raw = exc.read().decode()[:400]
             if exc.code in (401, 403):
                 raise AuthRequired("bridge auth failed: HTTP %s" % exc.code,
                                    http_status=exc.code) from exc
             raise BridgeUnavailable("bridge HTTP %s: %s" % (exc.code, raw)) from exc
         except (urllib.error.URLError, OSError) as exc:
+            self.metrics["failed_requests"] += 1
             raise BridgeUnavailable("bridge unreachable at %s: %s" % (self.base_url, exc)) from exc
         except ValueError as exc:
+            self.metrics["failed_requests"] += 1
             raise UpstreamError("bridge returned invalid JSON") from exc
+        self.metrics["http_requests"] += 1
+        if path == self.request_path:
+            self.metrics["request_http"] += 1
+        elif path == self.refresh_path:
+            self.metrics["refresh_http"] += 1
+            calls = out.get("web_calls") or []
+            if isinstance(calls, list):
+                self.metrics["app_context_http"] += len(calls)
+                for call in calls:
+                    if isinstance(call, Mapping):
+                        try:
+                            self.metrics["app_context_response_bytes"] += int(
+                                call.get("bytes") or call.get("encoded_data_length") or 0)
+                        except (TypeError, ValueError):
+                            pass
+        return out
 
     def refresh_context(self) -> dict:
         out = self._post(self.refresh_path, {}, timeout=max(self.timeout, 90))
